@@ -1,0 +1,183 @@
+[
+  {
+    "kind": "services",
+    "slug": "consulting",
+    "title": "Consulting",
+    "category": "Strategi",
+    "summary": "Perencanaan program lingkungan, penyusunan strategi, dan pendampingan implementasi.",
+    "body": "Pemetaan kebutuhan, penyusunan tujuan dan indikator, rancangan kegiatan, serta rekomendasi evaluasi.",
+    "image": "assets/kegiatan-1.jpg"
+  },
+  {
+    "kind": "services",
+    "slug": "research",
+    "title": "Research",
+    "category": "Riset",
+    "summary": "Riset sosial dan lingkungan untuk mendukung program berbasis data lapangan.",
+    "body": "Perumusan pertanyaan, rancangan pengumpulan data, analisis dan penyusunan rekomendasi.",
+    "image": "assets/kegiatan-2.jpg"
+  },
+  {
+    "kind": "services",
+    "slug": "training",
+    "title": "Training & Workshop",
+    "category": "Edukasi",
+    "summary": "Pelatihan, kelas, modul, worksheet, dan materi edukasi lingkungan.",
+    "body": "Materi dapat disesuaikan dengan peserta, tujuan belajar dan konteks lingkungan setempat.",
+    "image": "assets/kegiatan-3.jpg"
+  },
+  {
+    "kind": "services",
+    "slug": "campaign",
+    "title": "Campaign Development",
+    "category": "Komunikasi",
+    "summary": "Kampanye digital, aktivasi publik, dan komunikasi perubahan perilaku.",
+    "body": "Pengembangan pesan, rencana kanal komunikasi dan indikator partisipasi.",
+    "image": "assets/kegiatan-4.jpg"
+  },
+  {
+    "kind": "services",
+    "slug": "community",
+    "title": "Community Engagement",
+    "category": "Komunitas",
+    "summary": "Program aksi seperti clean-up, tanam pohon, pilah sampah, dan biopori.",
+    "body": "Perencanaan aksi, koordinasi peserta, keselamatan dan dokumentasi kegiatan.",
+    "image": "assets/kegiatan-5.jpg"
+  },
+  {
+    "kind": "services",
+    "slug": "reporting",
+    "title": "Impact Reporting",
+    "category": "Dampak",
+    "summary": "Dokumentasi, visualisasi data, laporan kegiatan, dan publikasi dampak.",
+    "body": "Penyusunan indikator, inventarisasi bukti dan pelaporan dengan pemisahan antara target dan realisasi.",
+    "image": "assets/kegiatan-6.jpg"
+  },
+  {
+    "kind": "expertise",
+    "slug": "climate",
+    "title": "Climate Action",
+    "category": "Iklim",
+    "summary": "Adaptasi, mitigasi, emisi, dan perilaku rendah karbon.",
+    "body": "Identifikasi peluang aksi iklim dan edukasi perilaku rendah karbon.",
+    "image": "assets/kegiatan-4.jpg"
+  },
+  {
+    "kind": "expertise",
+    "slug": "waste",
+    "title": "Waste & Circular Economy",
+    "category": "Sampah",
+    "summary": "Pilah sampah, kompos, bank sampah, dan ekonomi sirkular.",
+    "body": "Pemetaan aliran sampah dan pengembangan aksi pemilahan serta pengurangan.",
+    "image": "assets/kegiatan-2.jpg"
+  },
+  {
+    "kind": "expertise",
+    "slug": "water",
+    "title": "Water & Resilience",
+    "category": "Air",
+    "summary": "Konservasi air, biopori, resapan, dan kesiapsiagaan.",
+    "body": "Edukasi konservasi dan pemetaan peluang intervensi sesuai kondisi lokasi.",
+    "image": "assets/kegiatan-5.jpg"
+  },
+  {
+    "kind": "expertise",
+    "slug": "communication",
+    "title": "Sustainability Communication",
+    "category": "Komunikasi",
+    "summary": "Narasi publik, media kreatif, dan edukasi.",
+    "body": "Pengembangan pesan berbasis bukti dan komunikasi kepada pemangku kepentingan.",
+    "image": "assets/kegiatan-3.jpg"
+  },
+  {
+    "kind": "programs",
+    "slug": "academy",
+    "title": "OxyGen Academy",
+    "category": "Program",
+    "summary": "Kanal edukasi, kelas, kurikulum, dan pelatihan lingkungan.",
+    "body": "Format yang dapat dikembangkan: kelas tematik, modul dan lokakarya.",
+    "image": "assets/kegiatan-1.jpg"
+  },
+  {
+    "kind": "programs",
+    "slug": "reaction",
+    "title": "Oxygen Reaction",
+    "category": "Program",
+    "summary": "Sub-gerakan aksi nyata yang cepat, sederhana, dan dapat direplikasi.",
+    "body": "Format yang dapat dikembangkan: aksi bersih lingkungan dan pemilahan sampah.",
+    "image": "assets/kegiatan-2.jpg"
+  },
+  {
+    "kind": "programs",
+    "slug": "lab",
+    "title": "OxyGen Lab",
+    "category": "Program",
+    "summary": "Ruang eksperimen, citizen science, audit lingkungan, dan observasi data.",
+    "body": "Format yang dapat dikembangkan: observasi lapangan, pencatatan data dan eksperimen edukatif.",
+    "image": "assets/kegiatan-3.jpg"
+  },
+  {
+    "kind": "projects",
+    "slug": "dokumentasi-1",
+    "title": "Edukasi lingkungan",
+    "category": "Dokumentasi",
+    "summary": "Dokumentasi foto dari website awal OxyGen.",
+    "body": "Tanggal, lokasi, mitra, jumlah peserta dan hasil kegiatan belum tersedia; lengkapi setelah verifikasi.",
+    "image": "assets/kegiatan-1.jpg"
+  },
+  {
+    "kind": "projects",
+    "slug": "dokumentasi-2",
+    "title": "Aksi komunitas",
+    "category": "Dokumentasi",
+    "summary": "Dokumentasi foto dari website awal OxyGen.",
+    "body": "Tanggal, lokasi, mitra, jumlah peserta dan hasil kegiatan belum tersedia; lengkapi setelah verifikasi.",
+    "image": "assets/kegiatan-2.jpg"
+  },
+  {
+    "kind": "projects",
+    "slug": "dokumentasi-3",
+    "title": "Pelatihan dan workshop",
+    "category": "Dokumentasi",
+    "summary": "Dokumentasi foto dari website awal OxyGen.",
+    "body": "Tanggal, lokasi, mitra, jumlah peserta dan hasil kegiatan belum tersedia; lengkapi setelah verifikasi.",
+    "image": "assets/kegiatan-3.jpg"
+  },
+  {
+    "kind": "projects",
+    "slug": "dokumentasi-4",
+    "title": "Kampanye hijau",
+    "category": "Dokumentasi",
+    "summary": "Dokumentasi foto dari website awal OxyGen.",
+    "body": "Tanggal, lokasi, mitra, jumlah peserta dan hasil kegiatan belum tersedia; lengkapi setelah verifikasi.",
+    "image": "assets/kegiatan-4.jpg"
+  },
+  {
+    "kind": "projects",
+    "slug": "dokumentasi-5",
+    "title": "Tanam pohon",
+    "category": "Dokumentasi",
+    "summary": "Dokumentasi foto dari website awal OxyGen.",
+    "body": "Tanggal, lokasi, mitra, jumlah peserta dan hasil kegiatan belum tersedia; lengkapi setelah verifikasi.",
+    "image": "assets/kegiatan-5.jpg"
+  },
+  {
+    "kind": "projects",
+    "slug": "dokumentasi-6",
+    "title": "Clean-up movement",
+    "category": "Dokumentasi",
+    "summary": "Dokumentasi foto dari website awal OxyGen.",
+    "body": "Tanggal, lokasi, mitra, jumlah peserta dan hasil kegiatan belum tersedia; lengkapi setelah verifikasi.",
+    "image": "assets/kegiatan-6.jpg"
+  },
+  {
+    "kind": "publications",
+    "slug": "checklist",
+    "title": "Checklist perencanaan aksi lingkungan",
+    "category": "Template",
+    "summary": "Template kerja awal untuk dokumentasi program.",
+    "body": "Unduh dan lengkapi sesuai kondisi aktual. Template ini merupakan materi baru, bukan publikasi resmi organisasi.",
+    "image": "",
+    "url": "resources/checklist-aksi.txt"
+  }
+]
