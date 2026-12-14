@@ -142,22 +142,19 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 .hub-nav nav a:not(.nav-cta) { padding: .35rem .45rem; border-radius: var(--control-radius); }
 .menu-button, .nav-search { background: rgb(255 255 255 / .56); }
 .menu-button span { background: var(--primary); }
-.nav-search { display: grid; place-items: center; width: 44px; height: 44px; font-size: 0; border-radius: var(--control-radius); }
-.nav-search::before {
-  content: "";
-  width: .8rem;
-  height: .8rem;
-  border: 2px solid currentColor;
+.nav-actions { flex: none; }
+.nav-actions :is(.nav-search, .theme-toggle, .menu-button) {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border-radius: 50%;
-  transform: translate(-2px, -2px);
 }
-.nav-search::after {
-  content: "";
-  position: absolute;
-  width: .47rem;
-  height: 2px;
-  background: currentColor;
-  transform: translate(6px, 6px) rotate(45deg);
+.nav-search { display: grid; place-items: center; }
+.nav-search svg { display: block; }
+@media (max-width: 360px) {
+  .nav-inner .brand-text small { display: none; }
+  .nav-inner .brand { gap: 6px; }
 }
 .nav-search:hover, .menu-button:hover { background: white; }
 .has-dark-hero .navbar :is(.nav-link:hover, .nav-link.active, .dropdown-button:hover, .dropdown-button[aria-expanded="true"]),

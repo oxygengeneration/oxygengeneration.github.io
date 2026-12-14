@@ -1,5 +1,10 @@
 # Riwayat perubahan OxyGen
 
+## 15 Desember 2026 — Pencarian di navigasi beranda
+
+- Ikon pencarian memakai SVG. Tombol tema, cari, dan menu berukuran 44 × 44 piksel. Pada layar hingga 360 piksel, teks pendamping di bawah nama OxyGen disembunyikan.
+- Chrome lokal dengan opsi `-Insights` lulus pada mode normal dan pengurangan animasi, termasuk uji posisi kontrol pada lebar 320, 360, 390 dan 430 piksel. Belum diuji di ponsel fisik.
+
 ## 15 Desember 2026 — Foto Tentang Kami
 
 - Beranda memakai turunan WebP 640 dan 1600 piksel dari LCA.JPG karena JPG tidak tercatat di Git. Kredit foto diperbarui.

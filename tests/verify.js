@@ -800,6 +800,23 @@ async function verify() {
       });
     }
   }
+  await run('posisi ikon pencarian dan kontrol navigasi ponsel', async () => {
+    for (const width of [320, 360, 390, 430]) {
+      const doc = await frame('index.html', {width});
+      const rect = selector => doc.querySelector(selector).getBoundingClientRect();
+      const search = rect('.nav-search');
+      const icon = rect('.nav-search svg');
+      check(search.width === 44 && search.height === 44 &&
+        Math.abs(icon.left + icon.width / 2 - search.left - 22) < 1 &&
+        Math.abs(icon.top + icon.height / 2 - search.top - 22) < 1, 'Ikon pencarian ' + width);
+      let edge = rect('.nav-inner .brand').right;
+      for (const selector of ['.nav-actions .theme-toggle', '.nav-search', '#menuButton']) {
+        const box = rect(selector);
+        check(box.left >= edge && box.right <= width && box.top === search.top, selector + ' ' + width);
+        edge = box.right;
+      }
+    }
+  });
   await run('batas elemen hero dan menu pada viewport ponsel', async () => {
     const doc = await frame('index.html', {width: 390});
     const viewport = doc.documentElement.clientWidth;
