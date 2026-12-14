@@ -1,5 +1,10 @@
 # Riwayat perubahan OxyGen
 
+## 15 Desember 2026 — Foto Tentang Kami
+
+- Beranda memakai turunan WebP 640 dan 1600 piksel dari LCA.JPG karena JPG tidak tercatat di Git. Kredit foto diperbarui.
+- Pengujian Chrome lokal dengan opsi `-Insights` lulus dalam mode normal dan pengurangan animasi. Dimensi kedua berkas diperiksa. Live Server dan GitHub Pages belum diuji. Node tidak tersedia di PATH.
+
 ## 15 Desember 2026 — Rilis OxyGen Insights
 
 - Lima tulisan kegiatan dengan kredit penerbit OxyGen, tanggal penerbitan 15 Desember 2026, halaman statis, indeks pencarian, sitemap dan RSS. Tanggal tersebut tidak menyatakan waktu pelaksanaan kegiatan.

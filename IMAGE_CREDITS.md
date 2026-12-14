@@ -22,7 +22,7 @@ Nama fotografer, tanggal pengambilan, sumber asli, dan izin publikasi belum terc
 | File lokal | URL sumber asli | Fotografer | Platform penyedia | Lisensi atau izin | Tanggal pengambilan | Penggunaan di website |
 |---|---|---|---|---|---|---|
 | `assets/foto-1.webp` | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | Arsip hero awal |
-| `assets/LCA.JPG` | Disediakan pengguna | Belum tercatat | Aset lokal | Penggunaan diminta pengguna | Tidak diketahui | Tentang Kami di beranda |
+| `assets/insights/diskusi-lapangan-{640,1600}w.webp` | Disediakan pengguna | Belum tercatat | Turunan lokal dari `LCA.JPG` | Penggunaan diminta pengguna | Tidak diketahui | Tentang Kami di beranda dan Insights |
 | `Logo-o2.png` | Belum tercatat | Tidak berlaku | Belum tercatat | Belum tercatat | Tidak berlaku | Header, drawer, dan favicon |
 | `logo-oxygen-full.png` | Belum tercatat | Tidak berlaku | Belum tercatat | Belum tercatat | Tidak berlaku | Cadangan di repositori |
 
