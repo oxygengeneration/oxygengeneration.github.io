@@ -1,5 +1,52 @@
 # Riwayat perubahan OxyGen
 
+## 15 Desember 2026 — Rilis OxyGen Insights
+
+- Lima tulisan kegiatan dengan kredit penerbit OxyGen, tanggal penerbitan 15 Desember 2026, halaman statis, indeks pencarian, sitemap dan RSS. Tanggal tersebut tidak menyatakan waktu pelaksanaan kegiatan.
+- Foto sumber, pratinjau kegiatan, dan draf rahasia tetap lokal. Penghapusan foto lama memutus tautan langsung lama.
+- Uji Node dan Chrome headless lulus pada mode normal dan pengurangan animasi dengan katalog terbit. Pengujian perangkat fisik dan berbagi native masih terbatas.
+
+## 15 Desember 2026 — Beranda ringkas dan foto pirolisis
+
+- Mengurangi ruang vertikal bagian beranda menjadi 28–52 px per sisi. Judul Artikel Terbaru maksimal 33,6 px dan lebar foto maksimal 216 px.
+- Mengganti enam foto galeri beserta salinan animasi dan entri katalog. Tombol tutup membersihkan foto besar dan mengembalikan fokus sebelum foto berikutnya dibuka.
+- Menghapus enam JPG bernama kegiatan dari assets atas permintaan pemilik. Kode dan katalog lokal sudah tidak merujuk ke berkas tersebut. Tautan eksternal lama berisiko putus setelah rilis.
+- Menambahkan pratinjau esai foto alat pirolisis berdasarkan konfirmasi pemilik dan melengkapi galeri artikel laboratorium, iklim serta pengolahan sampah. Tidak ada data penelitian atau tanggal baru yang diterbitkan.
+- Node dan Chrome headless lulus dalam mode normal dan pengurangan animasi, termasuk enam foto galeri dan lima artikel lokal. Tangkapan layar dibuat pada desktop dan simulasi ponsel. Perangkat fisik, Live Server dan GitHub Pages belum diuji.
+
+## 15 Desember 2026 — Dokumentasi kegiatan di beranda
+
+- Memindahkan Artikel Terbaru sebelum Keahlian. Tiga baris berisi foto dan ringkasan menuju halaman penuh. Empat tulisan tinjauan lokal memakai templat Insights dan delapan foto asli dalam 16 varian WebP. Lihat PHOTO_MAPPING.md untuk konteks yang belum pasti dan dua nomor berkas yang tidak ditemukan.
+- Pratinjau hanya dimuat di loopback saat indeks terbit kosong. Urutan sementara mengikuti nama berkas. Tanggal publikasi, penulis, dan izin penggunaan foto belum dikonfirmasi. Indeks publik tetap kosong.
+- Uji Node serta Chrome lokal normal dan pengurangan animasi lulus. Pemeriksaan gambar dalam iframe awal tidak konsisten. Uji akhir memeriksa respons HTTP dan dimensi WebP kedua varian pada empat halaman. Tangkapan layar beranda dan artikel laboratorium diperiksa secara visual. Belum diuji di Live Server, perangkat fisik atau GitHub Pages.
+
+## 15 Desember 2026 — Halaman artikel, development
+
+- Daftar isi menandai bagian aktif. Metadata artikel mencakup teks alternatif sampul, kategori, tag, tanggal, bahasa, dan durasi baca.
+- Empat draf lokal dan templat draf baru ditandai rahasia. Generator menolak naskah rahasia dan mewajibkan konfirmasi eksplisit untuk riset. Indeks publik tetap kosong.
+- Uji Node dan Chrome headless lulus dalam pengujian lokal, termasuk mode pengurangan animasi. Tangkapan layar demo terang dan gelap diperbarui pada 1440 × 3588 dan 390 × 5091. Integrasi artikel menggunakan data simulasi. Clipboard dan berbagi memakai simulasi. Perangkat fisik, Live Server dan GitHub Pages belum diuji.
+
+## 14 Desember 2026 — Halaman artikel lengkap, development
+
+- Menyatukan target judul, foto dan Baca selengkapnya, memperbarui halaman baca dengan header gradasi, salin tautan, galeri opsional dan profil penulis. Empat kerangka draft lokal dikecualikan dari Git dan indeks publik.
+- Chrome headless lulus 57 pemeriksaan per mode normal dan pengurangan animasi. Semua 33 tujuan kartu demo dan enam gambar dapat diakses secara lokal. Empat tangkapan layar halaman penuh tersedia di docs. Berbagi dan clipboard diuji melalui simulasi. Perangkat fisik dan deployment belum diuji.
+
+## 14 Desember 2026 — Formulir Oxy AI, lokal
+
+- Kolom pesan dan tombol Kirim lebih ringkas dengan tinggi minimum 32 px atau 36 px pada layar sentuh. Chrome headless lulus di kedua mode, termasuk pemeriksaan ukuran pada lebar 390 dan 1440 px. Belum diuji pada perangkat sentuh fisik.
+
+## 14 Desember 2026 — Foto Tentang Kami, lokal
+
+- Beranda memakai `assets/LCA.JPG` (2811 × 2064) dengan bingkai 4:3. Foto lama tetap di galeri. Server pratinjau mendukung ekstensi kapital.
+- Foto merespons HTTP 200 secara lokal. Chrome headless lulus dalam mode normal dan pengurangan gerak. Belum diuji di GitHub Pages.
+
+## V2.4 — 14 Desember 2026, pengembangan lokal
+
+- Menambahkan OxyGen Insights dengan arsip lintas kategori, filter, halaman baca statis, sitasi, berbagi, bookmark, program terkait dan enam kerangka Markdown. Menyediakan delapan demo terpisah dari indeks terbit.
+- Menghubungkan katalog, beranda, menu, footer, pencarian dan Oxy AI ke artikel terbit. Menambahkan dua varian WebP, RSS, metadata artikel dan pembaruan sitemap.
+- Chrome headless lulus 56 pemeriksaan per mode normal dan pengurangan animasi. Uji build sementara dan tautan lokal lulus. Integrasi artikel terbit diuji memakai data simulasi. Belum ada artikel publik, uji perangkat fisik, pembaca layar, penyedia AI langsung, atau deployment.
+- Enam salinan lama `kegiatan-1.jpg` hingga `kegiatan-6.jpg` di root tercatat terhapus di luar perubahan editorial. Aset utama tetap ada. Periksa kompatibilitas URL sebelum rilis.
+
 ## 14 Desember 2026 — Rilis aksen daun beranda
 
 - Memindahkan motif transparan dari belakang judul ke sudut kanan atas foto hutan. Edge headless lulus dalam mode normal dan pengurangan gerak. Posisi dan kontras diperiksa di Live Server pada desktop dan simulasi ponsel. Belum diuji pada perangkat fisik.

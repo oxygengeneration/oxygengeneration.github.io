@@ -104,7 +104,8 @@ function trustedLink(value) {
   if (typeof value !== 'string') return null;
   try {
     const url = new URL(value, base);
-    return url.origin === base.origin && ['about.html', 'hub.html'].some(file => url.pathname === new URL(file, base).pathname)
+    return url.origin === base.origin && (['about.html', 'hub.html'].some(file => url.pathname === new URL(file, base).pathname)
+      || /^insights\/[a-z0-9-]+\.html$/.test(url.pathname.slice(base.pathname.length)))
       ? url.href : null;
   } catch { return null; }
 }
@@ -192,7 +193,12 @@ function dismiss() {
 function loadCatalog() {
   catalogRequest ??= fetch(new URL('data/content.json', base), {
     signal: AbortSignal.timeout(4000)
-  }).then(response => response.ok ? response.json() : []).catch(() => {
+  }).then(response => response.ok ? response.json() : []).then(async rows => {
+    try {
+      const {publishedArticles} = await import('./article-index.js');
+      return rows.concat(await publishedArticles());
+    } catch { return rows; }
+  }).catch(() => {
     catalogRequest = undefined;
     return [];
   });

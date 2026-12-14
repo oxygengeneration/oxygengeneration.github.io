@@ -1,5 +1,12 @@
 # Roadmap pengembangan OxyGen
 
+## V2.4 — Platform editorial
+
+- Selesai lokal di development — generator Markdown, enam templat, delapan kategori, arsip, halaman baca, pencarian, program, indeks publik untuk Oxy AI, RSS, sitemap. Lihat [laporan](LAPORAN_PENGEMBANGAN_V2.4.md).
+- Rilis 15 Desember 2026 — lima artikel kegiatan OxyGen, galeri baru dan tata letak beranda ringkas.
+- Tindak lanjut — uji perangkat fisik dan pembaca layar. Tautan langsung ke foto kegiatan lama tidak lagi berlaku.
+- Tahap berikutnya — CMS privat, autentikasi editor dan ekspor melalui alur peninjauan sesuai [panduan](ARTICLE_PUBLISHING_GUIDE.md).
+
 ## Pelaksanaan V2.2
 
 | Fase | Kriteria penerimaan | Status |

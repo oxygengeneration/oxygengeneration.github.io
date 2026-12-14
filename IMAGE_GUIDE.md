@@ -15,7 +15,7 @@
 
 Foto dokumentasi lama masih berada langsung di `assets/`. `Logo-o2.png` dan `logo-oxygen-full.png` berada di root. Pertahankan foto dokumentasi dan periksa seluruh referensi serta URL publik lama sebelum mengubah jalurnya.
 
-Gunakan `assets/foto-1.webp` untuk arsip hero awal dan `assets/kegiatan-1.jpg` sampai `assets/kegiatan-6.jpg` untuk arsip kegiatan. Salinan identik di root dipertahankan untuk kompatibilitas URL lama. Hero aktif tetap memakai `assets/hero/` dan gambar ketiga program memakai `assets/programs/`. Kelima WebP stok memiliki referensi aktif.
+Arsip hero awal tetap tersedia di assets/foto-1.webp. Galeri berjalan menggunakan thumbnail 640 piksel dengan tautan ke foto penuh di assets/insights/. Saat mengganti gambar, sesuaikan juga salinan animasi tanpa fokus dan kedua katalog JSON. Lihat PHOTO_MAPPING.md.
 
 Hero V2.2 menggunakan `assets/hero/hero-main.webp` dan varian `hero-main-960w.webp`. Foto program berada di `assets/programs/`. Untuk menggantinya, gunakan nama yang sama atau ubah rujukan beranda dan entri program di katalog. Perbarui dimensi intrinsik, kredit, dan label ilustrasi sesuai foto pengganti.
 

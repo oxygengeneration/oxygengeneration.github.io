@@ -32,7 +32,7 @@
 <link href="editorial.css" rel="stylesheet"/>
   <link rel="stylesheet" href="oxy-ai.css">
   <script type="module" src="oxy-ai.js"></script>
-</head>
+<link rel="alternate" type="application/rss+xml" title="OxyGen Insights" href="feed.xml"/></head>
 <body class="has-dark-hero">
 <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 <header class="navbar" id="navbar" data-site-header>
@@ -123,7 +123,7 @@
 </div>
 <a class="nav-link" href="#program">Program</a>
 <a class="nav-link" href="#activity">Kegiatan</a>
-<div class="dropdown-wrap"><button aria-controls="insightMenu" aria-expanded="false" class="dropdown-button" type="button">Insights <span aria-hidden="true">▾</span></button><div class="mega-menu" id="insightMenu"><div class="mega-grid"><div class="mega-list"><a class="mega-item" href="hub.html?section=news"><b>→</b><div><h4>Artikel</h4></div></a><a class="mega-item" href="hub.html?section=events"><b>→</b><div><h4>Agenda</h4></div></a><a class="mega-item" href="hub.html?section=publications"><b>→</b><div><h4>Publikasi</h4></div></a><a class="mega-item" href="hub.html?section=projects"><b>→</b><div><h4>Portofolio</h4></div></a><a class="mega-item" href="hub.html?section=impact"><b>→</b><div><h4>Laporan dampak</h4></div></a><a class="mega-item" href="hub.html?section=assessment"><b>→</b><div><h4>Assessment</h4></div></a><a class="mega-item" href="hub.html?section=team"><b>→</b><div><h4>Tim</h4></div></a><a class="mega-item" href="hub.html?section=careers"><b>→</b><div><h4>Relawan &amp; karier</h4></div></a></div></div></div></div>
+<div class="dropdown-wrap"><button aria-controls="insightMenu" aria-expanded="false" class="dropdown-button" type="button">Insights <span aria-hidden="true">▾</span></button><div class="mega-menu" id="insightMenu"><div class="mega-grid"><div class="mega-list"><a class="mega-item" href="insights.html"><b>→</b><div><h4>Semua Insights</h4></div></a><a class="mega-item" href="insights.html?category=Research%20%26%20Innovation"><h4>Research &amp; Innovation</h4></a><a class="mega-item" href="insights.html?category=Environmental%20Guides"><h4>Environmental Guides</h4></a><a class="mega-item" href="hub.html?section=events"><b>→</b><div><h4>Agenda</h4></div></a><a class="mega-item" href="hub.html?section=publications"><b>→</b><div><h4>Publikasi</h4></div></a><a class="mega-item" href="hub.html?section=projects"><b>→</b><div><h4>Portofolio</h4></div></a><a class="mega-item" href="hub.html?section=impact"><b>→</b><div><h4>Laporan dampak</h4></div></a><a class="mega-item" href="hub.html?section=assessment"><b>→</b><div><h4>Assessment</h4></div></a><a class="mega-item" href="hub.html?section=team"><b>→</b><div><h4>Tim</h4></div></a><a class="mega-item" href="hub.html?section=careers"><b>→</b><div><h4>Relawan &amp; karier</h4></div></a></div></div></div></div>
 <a class="nav-link" href="#contact">Kontak</a>
 </nav>
 <div class="nav-actions"><a aria-label="Cari konten" class="nav-search" href="hub.html?section=search">⌕</a>
@@ -158,7 +158,7 @@
 <a href="#activity">Kegiatan</a>
 <a href="#impact">Impact</a>
 <a href="#contact">Kontak</a>
-<a href="hub.html?section=news">Artikel</a><a href="hub.html?section=events">Agenda</a><a href="hub.html?section=publications">Publikasi</a><a href="hub.html?section=projects">Portofolio</a><a href="hub.html?section=assessment">Assessment</a><a href="hub.html?section=team">Tim</a><a href="hub.html?section=careers">Relawan &amp; karier</a></nav>
+<a href="insights.html">Artikel</a><a href="hub.html?section=events">Agenda</a><a href="hub.html?section=publications">Publikasi</a><a href="hub.html?section=projects">Portofolio</a><a href="hub.html?section=assessment">Assessment</a><a href="hub.html?section=team">Tim</a><a href="hub.html?section=careers">Relawan &amp; karier</a></nav>
 </aside>
 <main id="main-content">
 <section class="hero-section" id="home">
@@ -184,7 +184,7 @@
 <section class="section-band band-cream" id="about">
 <div class="container about-layout">
 <div class="about-image reveal">
-<img alt="Dokumentasi kegiatan OxyGen dari arsip awal" decoding="async" loading="lazy" src="assets/kegiatan-5.jpg" width="421" height="305"/>
+<img alt="Sekelompok orang mengenakan helm dan rompi keselamatan di depan gedung" decoding="async" loading="lazy" src="assets/LCA.JPG" width="2811" height="2064"/>
 
 </div>
 <div class="about-copy reveal">
@@ -200,6 +200,7 @@
 </div>
 </div>
 </section>
+<section id="latest-articles" class="section-band band-cream" hidden><div class="container"><div class="section-top"><div><h2>Artikel Terbaru</h2></div><a class="text-link" href="insights.html">Semua Insights →</a></div><div class="activity-list"></div></div></section>
 <section class="section-band band-light" id="expertise">
 <div class="container">
 <div class="section-top reveal">
@@ -308,30 +309,18 @@
 <div class="container gallery-controls"><a class="text-link" href="hub.html?section=projects">Lihat portofolio →</a><button type="button" id="gallery-toggle" class="action" aria-controls="activity-gallery" hidden>Jeda galeri</button></div>
 <div id="activity-gallery" aria-label="Galeri dokumentasi kegiatan OxyGen" class="activity-marquee" role="region" tabindex="0">
 <div class="activity-track">
-<a class="activity-card" data-title="Edukasi lingkungan" href="assets/kegiatan-1.jpg" aria-label="Lihat foto: Edukasi lingkungan"><img alt="Edukasi lingkungan" decoding="async" loading="lazy" src="assets/kegiatan-1.jpg" width="678" height="452"/></a>
-<a class="activity-card" data-title="Aksi komunitas" href="assets/kegiatan-2.jpg" aria-label="Lihat foto: Aksi komunitas"><img alt="Aksi komunitas" decoding="async" loading="lazy" src="assets/kegiatan-2.jpg" width="643" height="476"/></a>
-<a class="activity-card" data-title="Pelatihan dan workshop" href="assets/kegiatan-3.jpg" aria-label="Lihat foto: Pelatihan dan workshop"><img alt="Pelatihan dan workshop" decoding="async" loading="lazy" src="assets/kegiatan-3.jpg" width="738" height="414"/></a>
-<a class="activity-card" data-title="Kampanye hijau" href="assets/kegiatan-4.jpg" aria-label="Lihat foto: Kampanye hijau"><img alt="Kampanye hijau" decoding="async" loading="lazy" src="assets/kegiatan-4.jpg" width="738" height="414"/></a>
-<a class="activity-card" data-title="Tanam pohon" href="assets/kegiatan-5.jpg" aria-label="Lihat foto: Tanam pohon"><img alt="Tanam pohon" decoding="async" loading="lazy" src="assets/kegiatan-5.jpg" width="421" height="305"/></a>
-<a class="activity-card" data-title="Clean-up movement" href="assets/kegiatan-6.jpg" aria-label="Lihat foto: Clean-up movement"><img alt="Clean-up movement" decoding="async" loading="lazy" src="assets/kegiatan-6.jpg" width="630" height="366"/></a>
-<div aria-hidden="true" class="activity-card" data-title="Edukasi lingkungan">
-<img alt="Edukasi lingkungan" decoding="async" loading="lazy" src="assets/kegiatan-1.jpg" width="678" height="452"/>
-</div>
-<div aria-hidden="true" class="activity-card" data-title="Aksi komunitas">
-<img alt="Aksi komunitas" decoding="async" loading="lazy" src="assets/kegiatan-2.jpg" width="643" height="476"/>
-</div>
-<div aria-hidden="true" class="activity-card" data-title="Pelatihan dan workshop">
-<img alt="Pelatihan dan workshop" decoding="async" loading="lazy" src="assets/kegiatan-3.jpg" width="738" height="414"/>
-</div>
-<div aria-hidden="true" class="activity-card" data-title="Kampanye hijau">
-<img alt="Kampanye hijau" decoding="async" loading="lazy" src="assets/kegiatan-4.jpg" width="738" height="414"/>
-</div>
-<div aria-hidden="true" class="activity-card" data-title="Tanam pohon">
-<img alt="Tanam pohon" decoding="async" loading="lazy" src="assets/kegiatan-5.jpg" width="421" height="305"/>
-</div>
-<div aria-hidden="true" class="activity-card" data-title="Clean-up movement">
-<img alt="Clean-up movement" decoding="async" loading="lazy" src="assets/kegiatan-6.jpg" width="630" height="366"/>
-</div>
+<a class="activity-card" data-title="Kunjungan lingkungan" href="assets/insights/kunjungan-warga-1448w.webp" aria-label="Lihat foto: Kunjungan lingkungan"><img alt="Warga mengamati deretan tanaman di tepi jalan permukiman." decoding="async" loading="lazy" src="assets/insights/kunjungan-warga-640w.webp" width="640" height="480"/></a>
+<a class="activity-card" data-title="Di meja laboratorium" href="assets/insights/gelas-ukur-1600w.webp" aria-label="Lihat foto: Di meja laboratorium"><img alt="Gelas ukur tinggi dan beberapa wadah kaca di meja laboratorium." decoding="async" loading="lazy" src="assets/insights/gelas-ukur-640w.webp" width="640" height="480"/></a>
+<a class="activity-card" data-title="Kebun warga" href="assets/insights/kebun-berlabel-1600w.webp" aria-label="Lihat foto: Kebun warga"><img alt="Petak tanaman dengan papan nama kecil di bawah pohon." decoding="async" loading="lazy" src="assets/insights/kebun-berlabel-640w.webp" width="640" height="480"/></a>
+<a class="activity-card" data-title="Peralatan pengolahan air" href="assets/insights/tangki-pengolahan-1600w.webp" aria-label="Lihat foto: Peralatan pengolahan air"><img alt="Tiga tangki biru dengan pipa dan unit pengaduk di atasnya." decoding="async" loading="lazy" src="assets/insights/tangki-pengolahan-640w.webp" width="640" height="480"/></a>
+<a class="activity-card" data-title="Pertemuan warga" href="assets/insights/paparan-warga-1600w.webp" aria-label="Lihat foto: Pertemuan warga"><img alt="Peserta duduk menghadap layar di bawah kanopi." decoding="async" loading="lazy" src="assets/insights/paparan-warga-640w.webp" width="640" height="480"/></a>
+<a class="activity-card" data-title="Kunjungan lapangan" href="assets/insights/kunjungan-lapangan-1600w.webp" aria-label="Lihat foto: Kunjungan lapangan"><img alt="Kelompok berhelm dan berompi di dekat deretan panel." decoding="async" loading="lazy" src="assets/insights/kunjungan-lapangan-640w.webp" width="640" height="360"/></a>
+<div aria-hidden="true" class="activity-card" data-title="Kunjungan lingkungan"><img alt="" decoding="async" loading="lazy" src="assets/insights/kunjungan-warga-640w.webp" width="640" height="480"/></div>
+<div aria-hidden="true" class="activity-card" data-title="Di meja laboratorium"><img alt="" decoding="async" loading="lazy" src="assets/insights/gelas-ukur-640w.webp" width="640" height="480"/></div>
+<div aria-hidden="true" class="activity-card" data-title="Kebun warga"><img alt="" decoding="async" loading="lazy" src="assets/insights/kebun-berlabel-640w.webp" width="640" height="480"/></div>
+<div aria-hidden="true" class="activity-card" data-title="Peralatan pengolahan air"><img alt="" decoding="async" loading="lazy" src="assets/insights/tangki-pengolahan-640w.webp" width="640" height="480"/></div>
+<div aria-hidden="true" class="activity-card" data-title="Pertemuan warga"><img alt="" decoding="async" loading="lazy" src="assets/insights/paparan-warga-640w.webp" width="640" height="480"/></div>
+<div aria-hidden="true" class="activity-card" data-title="Kunjungan lapangan"><img alt="" decoding="async" loading="lazy" src="assets/insights/kunjungan-lapangan-640w.webp" width="640" height="360"/></div>
 </div>
 </div>
 </section>
@@ -366,7 +355,7 @@
 </div>
 </div>
 </section>
-<section class="section-band band-cream" id="insights"><div class="container"><div class="section-top"><div><span class="section-label">OxyGen Insights</span><h2>Belajar, terhubung, dan mulai bertindak.</h2></div><a class="text-link" href="hub.html?section=search">Cari seluruh konten →</a></div><div class="feature-grid"><a class="feature-card" href="hub.html?section=projects"><h3>Portofolio</h3><p>Dokumentasi kegiatan dan aksi lingkungan.</p><span class="text-link">Jelajahi →</span></a><a class="feature-card" href="hub.html?section=news"><h3>Artikel</h3><p>Panduan edukasi dan pengetahuan lingkungan.</p><span class="text-link">Jelajahi →</span></a><a class="feature-card" href="hub.html?section=events"><h3>Agenda</h3><p>Ruang informasi kegiatan dan webinar.</p><span class="text-link">Jelajahi →</span></a><a class="feature-card" href="hub.html?section=publications"><h3>Publikasi</h3><p>Template, modul dan laporan.</p><span class="text-link">Jelajahi →</span></a><a class="feature-card" href="hub.html?section=assessment"><h3>OxyGen Action Finder</h3><p>Temukan rekomendasi awal program.</p><span class="text-link">Jelajahi →</span></a><a class="feature-card" href="hub.html?section=careers"><h3>Relawan &amp; karier</h3><p>Jelajahi kesempatan berkontribusi.</p><span class="text-link">Jelajahi →</span></a></div></div></section><section class="section-band band-light" id="latest"><div class="container"><div class="section-top"><div><span class="section-label">Pengetahuan &amp; kegiatan</span><h2>Jelajahi konten terbaru OxyGen.</h2></div><a class="text-link" href="hub.html?section=search">Jelajahi katalog →</a></div><div id="latest-content" class="feature-grid" aria-live="polite"><a class="text-link" href="hub.html?section=publications">Lihat materi publikasi →</a></div></div></section><section class="section-band action-finder-band" id="action-finder"><div class="container editorial-split"><div><h2>Temukan langkah awal program Anda</h2><p>Pilih tujuan dan tahap program untuk mendapatkan rekomendasi yang bisa diunduh.</p></div><a class="btn btn-dark" href="hub.html?section=assessment">Mulai Action Finder</a></div></section>
+<section class="section-band band-cream" id="insights"><div class="container"><div class="section-top"><div><span class="section-label">OxyGen Insights</span><h2>Belajar, terhubung, dan mulai bertindak.</h2></div><a class="text-link" href="hub.html?section=search">Cari seluruh konten →</a></div><div class="feature-grid"><a class="feature-card" href="hub.html?section=projects"><h3>Portofolio</h3><p>Dokumentasi kegiatan dan aksi lingkungan.</p><span class="text-link">Jelajahi →</span></a><a class="feature-card" href="insights.html"><h3>Artikel</h3><p>Panduan edukasi dan pengetahuan lingkungan.</p><span class="text-link">Jelajahi →</span></a><a class="feature-card" href="hub.html?section=events"><h3>Agenda</h3><p>Ruang informasi kegiatan dan webinar.</p><span class="text-link">Jelajahi →</span></a><a class="feature-card" href="hub.html?section=publications"><h3>Publikasi</h3><p>Template, modul dan laporan.</p><span class="text-link">Jelajahi →</span></a><a class="feature-card" href="hub.html?section=assessment"><h3>OxyGen Action Finder</h3><p>Temukan rekomendasi awal program.</p><span class="text-link">Jelajahi →</span></a><a class="feature-card" href="hub.html?section=careers"><h3>Relawan &amp; karier</h3><p>Jelajahi kesempatan berkontribusi.</p><span class="text-link">Jelajahi →</span></a></div></div></section><section class="section-band band-light" id="latest"><div class="container"><div class="section-top"><div><span class="section-label">Pengetahuan &amp; kegiatan</span><h2>Jelajahi konten terbaru OxyGen.</h2></div><a class="text-link" href="hub.html?section=search">Jelajahi katalog →</a></div><div id="latest-content" class="feature-grid" aria-live="polite"><a class="text-link" href="hub.html?section=publications">Lihat materi publikasi →</a></div></div></section><section class="section-band action-finder-band" id="action-finder"><div class="container editorial-split"><div><h2>Temukan langkah awal program Anda</h2><p>Pilih tujuan dan tahap program untuk mendapatkan rekomendasi yang bisa diunduh.</p></div><a class="btn btn-dark" href="hub.html?section=assessment">Mulai Action Finder</a></div></section>
 <section class="contact-section" id="contact">
 <div class="container contact-card reveal">
 <div>
@@ -398,7 +387,7 @@
 <a href="hub.html?section=programs&amp;item=reaction">Oxygen Reaction</a>
 <a href="hub.html?section=programs&amp;item=lab">OxyGen Lab</a>
 <a href="#activity">Dokumentasi</a>
-<a href="#impact">Impact</a>
+<a href="#impact">Impact</a><a href="insights.html">Insights</a><a href="feed.xml">RSS</a>
 </div>
 <div>
 <h4>Contact</h4>

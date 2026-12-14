@@ -182,9 +182,12 @@
 
         event.preventDefault();
         galleryTrigger = trigger;
-        const image = trigger.querySelector('img').cloneNode();
+        const image = new Image();
+        image.alt = trigger.querySelector('img').alt;
+        image.src = trigger.href;
         image.loading = 'eager';
         caption.textContent = trigger.dataset.title;
+        figure.querySelector('img')?.remove();
         figure.insertBefore(image, caption);
         if (gallery.classList.contains('is-animated') && !paused) {
           paused = true;
@@ -192,10 +195,18 @@
         }
         dialog.showModal();
       });
-      dialog.addEventListener('close', () => {
+      function restoreGallery() {
+        if (dialog.open || !galleryTrigger) return;
         figure.querySelector('img')?.remove();
-        galleryTrigger?.focus({preventScroll: true});
+        galleryTrigger.focus({preventScroll: true});
+        galleryTrigger = null;
+      }
+      dialog.querySelector('form').addEventListener('submit', event => {
+        event.preventDefault();
+        dialog.close();
+        restoreGallery();
       });
+      dialog.addEventListener('close', restoreGallery);
     }
   }
 })();

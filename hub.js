@@ -5,7 +5,7 @@ const root=document.getElementById('content');
 function el(tag,txt,cls){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n}
 function link(text,href,cls){const a=el('a',text,cls);a.href=href;return a}
 function safeUrl(v){try{const u=new URL(v,document.baseURI);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null}catch{return null}}
-function detailUrl(i){return 'hub.html?section='+encodeURIComponent(i.kind)+'&item='+encodeURIComponent(i.slug)}
+function detailUrl(i){return i.articlePath || 'hub.html?section='+encodeURIComponent(i.kind)+'&item='+encodeURIComponent(i.slug)}
 function notice(text){return el('p',text,'notice')}
 
 function catalogImage(item, isDetail = false) {
@@ -40,10 +40,15 @@ function card(item) {
   );
   if (item.status) body.append(el('p', item.status, 'small'));
   if (item.date) body.append(el('p', item.date, 'small'));
-  const detail = link('Lihat detail →', detailUrl(item), 'text-link');
-  detail.setAttribute('aria-label', 'Lihat detail ' + item.title);
+  const detail = item.articlePath ? el('span','Baca selengkapnya →','text-link') : link('Lihat detail →', detailUrl(item), 'text-link');
+  if (!item.articlePath) detail.setAttribute('aria-label', 'Lihat detail ' + item.title);
   body.append(detail);
   article.append(body);
+  if (item.articlePath) {
+    const target=link('',item.articlePath,'article-result');
+    target.append(...article.childNodes);
+    article.append(target);
+  }
   return article;
 }
 
@@ -134,6 +139,18 @@ function renderDetail(item, items) {
   }
 
   const related = items.filter(entry => entry.kind === item.kind && entry.slug !== item.slug);
+  if (item.kind === 'programs') {
+    const articles = items.filter(entry => entry.articlePath && entry.program === item.slug);
+    const section = el('section', null, 'hub-related');
+    section.append(el('h3', 'Bacaan program'));
+    for (const entry of articles.slice(0, 3)) {
+      const row = el('p');
+      row.append(link(entry.title, detailUrl(entry), 'text-link'));
+      section.append(row);
+    }
+    section.append(link('Jelajahi Insights →', 'insights.html?program='+encodeURIComponent(item.slug), 'text-link'));
+    box.append(section);
+  }
   if (related.length) {
     const nearby = related.filter(entry => entry.category === item.category);
     const suggestions = [...new Set([...nearby, ...related])].slice(0, 3);
@@ -197,6 +214,9 @@ async function start() {
   }
 
   root.replaceChildren();
+  if (section === 'news' && !slug) {
+    root.append(link('Buka arsip OxyGen Insights →', 'insights.html', 'action'));
+  }
   if (section === 'contact' || section === 'partnership') {
     if (section === 'partnership') {
       updateMetadata(heading, intro, 'hub.html?section=partnership', true);
@@ -237,6 +257,10 @@ async function start() {
   if (slug) {
     const item = items.find(entry => entry.slug === slug);
     if (item) {
+      if (item.articlePath) {
+        root.append(link(item.title, item.articlePath, 'text-link'));
+        return;
+      }
       const detailsIndexable = ['services', 'expertise', 'programs', 'publications', 'news'].includes(item.kind);
       updateMetadata(item.title, item.summary || intro, detailUrl(item), detailsIndexable);
       const crumb = document.getElementById('crumb');

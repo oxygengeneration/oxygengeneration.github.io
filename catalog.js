@@ -48,7 +48,11 @@ const OxyGenCatalog = (() => {
     } catch {
       throw new Error('Data katalog kosong atau tidak dapat dibaca. Hubungi OxyGen jika masalah berlanjut.');
     }
-    return validate(data);
+    const rows = validate(data);
+    try {
+      const {publishedArticles} = await import('./article-index.js');
+      return rows.concat(await publishedArticles());
+    } catch { return rows; }
   }
 
   return {load, validate};

@@ -1,5 +1,30 @@
 # Pengujian OxyGen
 
+## Halaman artikel lengkap
+
+Gunakan perintah V2.4 dengan opsi `-Insights -Screenshots` di bawah. Runner juga menangkap seluruh halaman contoh dari header hingga footer di `docs/v2.4-story-full-*.png`. Frame diperpanjang untuk mengambil seluruh isi dan bilah progres merepresentasikan area yang terlihat dalam frame tersebut.
+
+Periksa judul, gambar dan Baca selengkapnya sebagai satu tautan per kartu. Uji browser membuka artikel dari ketiga area dan kembali melalui breadcrumb, membuka URL langsung tanpa JavaScript, memeriksa tujuan kartu beranda dan pencarian dengan data simulasi, serta menguji penyalinan URL, sitasi dan Web Share melalui simulasi. Uji Node memeriksa semua kartu HTML yang dihasilkan, sumber gambar, anchor, canonical, Open Graph, JSON-LD, tabel dan grafik.
+
+Pengujian lokal tambahan memeriksa 33 tautan kartu pada arsip dan delapan halaman demo, serta enam aset gambar yang dirujuk. Periksa lagi setelah artikel asli tersedia. Menu berbagi sistem operasi dan navigasi di perangkat fisik belum diuji.
+
+## Insights V2.4
+
+Jalankan dari root. Gunakan Node.js 22 atau versi kompatibel. Sesuaikan jalur Node apabila tidak ada di PATH. Tidak ada dependensi npm.
+
+```powershell
+node tools/build-insights.mjs
+node tools/build-insights.mjs --demo
+node tests/insights-build.mjs
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\verify.ps1 -Insights -Screenshots -Browser "C:\Program Files\Google\Chrome\Application\chrome.exe"
+```
+
+Tanpa `-Browser`, runner memakai Edge. Tanpa `-Screenshots`, gambar di docs tidak diganti. Opsi `-Insights` memerlukan hasil build demo. Jangan gunakan pratinjau sebagai sumber terbit. Pengujian Node menjalankan generator di folder sementara, memeriksa penolakan draft dan jalur tidak sah, escape HTML, JSON-LD, pembaruan RSS serta sitemap, hasil build berulang dan penghapusan keluaran artikel yang ditarik. Pemeriksaan lokal mencakup target tautan dan anchor demo.
+
+Chrome headless pada 14 Desember 2026 meluluskan 56 pemeriksaan normal dan 56 pemeriksaan pengurangan animasi. Cakupan tambahan meliputi indeks dan RSS, integrasi artikel simulasi dan penyaringan draft, pencarian, filter gabungan, urutan, pagination, tampilan 320/390/820/1440, fokus, bookmark, sitasi dengan clipboard simulasi, progres, kontras teks dan tema. Tangkapan layar di docs memakai desktop 1440 × 1040 dan iframe ponsel 390 × 900.
+
+Periksa manual dengan Tab dan Shift+Tab hingga filter, hasil, simpan dan daftar isi. Gunakan Enter, Space serta tombol panah pada kontrol asli. Uji pembesaran 200%, pembaca layar, keluaran cetak, berbagi native, persistensi bookmark setelah membuka ulang browser, PDF dan video saat tersedia. Pemeriksaan otomatis belum mencakup perangkat fisik, semua kombinasi kontras, izin berbagi, atau aksesibilitas PDF. Verifikasi domain dan URL lama setelah rilis disetujui.
+
 ## Pemeriksaan otomatis
 
 Prasyaratnya Windows PowerShell dan Microsoft Edge yang sudah terpasang. Runner juga menerima Chrome melalui parameter `-Browser` dengan jalur lengkap menuju executable. Dari root repositori, jalankan:
@@ -104,3 +129,7 @@ Percobaan awal menunjukkan fokus dapat tertunda karena transisi visibilitas. Pen
 ## Batas cakupan
 
 Suite menggunakan DOM, peristiwa keyboard sintetis, dan viewport iframe, bukan pemeriksaan visual atau perangkat fisik. Validasi HTML belum menggunakan validator kesesuaian HTML5 lengkap. Unduhan rekomendasi diperiksa pada tahap pembuatan file dan tautan, tanpa menyimpan file unduhan. Pengiriman email dan penggunaan URL lama oleh pihak luar belum diverifikasi.
+
+## Artikel kegiatan lokal
+
+Jika lima naskah tinjauan tersedia, jalankan juga `node tools/build-insights.mjs --review` sebelum uji Node dan Chrome Insights. Saat indeks publik kosong, periksa tiga baris sebelum Keahlian dan lima halaman kegiatan. Runner memeriksa pemuatan gambar sampul dan galeri. Opsi Screenshots menyertakan halaman laboratorium, artikel pirolisis, dan bagian beranda.

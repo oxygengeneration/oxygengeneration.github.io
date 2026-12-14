@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Pratinjau Insights</title>
+<style>body{margin:0}iframe{border:0;display:block}</style>
+<iframe title="Pratinjau"></iframe>
+<script>
+if (['127.0.0.1','localhost'].includes(location.hostname)) {
+  const q = new URLSearchParams(location.search);
+  const frame = document.querySelector('iframe');
+  frame.width = q.has('mobile') ? 390 : 1440;
+  frame.height = q.has('mobile') ? 900 : 1040;
+  const original=localStorage.getItem('oxygen-theme');
+  localStorage.setItem('oxygen-theme',q.has('dark')?'dark':'light');
+  frame.onload = () => {
+    if (original===null) localStorage.removeItem('oxygen-theme');
+    else localStorage.setItem('oxygen-theme',original);
+    if (q.has('full')) {
+      document.body.style.background='#ff00ff';
+      const doc=frame.contentDocument;
+      for (const img of doc.images) img.loading='eager';
+      doc.fonts.ready.then(()=>{ frame.height=doc.documentElement.scrollHeight; });
+    }
+  };
+  if (q.has('activities')) {
+    frame.onload = () => {
+      const doc = frame.contentDocument;
+      const section = doc.querySelector('#latest-articles');
+      function show() {
+        if (section.hidden) return;
+        observer.disconnect();
+        doc.documentElement.style.scrollBehavior='auto';
+        for (const img of section.querySelectorAll('img')) img.loading='eager';
+        doc.fonts.ready.then(()=>frame.contentWindow.scrollTo(0, section.offsetTop-80));
+      }
+      const observer = new MutationObserver(show);
+      observer.observe(section,{attributes:true,childList:true,subtree:true});
+      show();
+    };
+    frame.src='../index.html';
+  } else frame.src = q.has('pyro')?'../preview-activities/alat-pirolisis.html':q.has('lab')?'../preview-activities/catatan-laboratorium.html':'../preview-insights/' + (q.has('story')?'membaca-aliran-air.html':'index.html');
+}
+</script></html>

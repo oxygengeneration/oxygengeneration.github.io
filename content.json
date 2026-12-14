@@ -6,7 +6,10 @@
     "category": "Strategi",
     "summary": "Perencanaan program lingkungan, penyusunan strategi, dan pendampingan implementasi.",
     "body": "Pemetaan kebutuhan, penyusunan tujuan dan indikator, rancangan kegiatan, serta rekomendasi evaluasi.",
-    "image": "assets/kegiatan-1.jpg"
+    "image": "assets/insights/kunjungan-lapangan-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 901,
+    "imageAlt": "Kelompok berhelm dan berompi di dekat deretan panel."
   },
   {
     "kind": "services",
@@ -15,7 +18,10 @@
     "category": "Riset",
     "summary": "Riset sosial dan lingkungan untuk mendukung program berbasis data lapangan.",
     "body": "Perumusan pertanyaan, rancangan pengumpulan data, analisis dan penyusunan rekomendasi.",
-    "image": "assets/kegiatan-2.jpg"
+    "image": "assets/insights/gelas-ukur-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1200,
+    "imageAlt": "Gelas ukur tinggi dan beberapa wadah kaca di meja laboratorium."
   },
   {
     "kind": "services",
@@ -24,7 +30,10 @@
     "category": "Edukasi",
     "summary": "Pelatihan, kelas, modul, worksheet, dan materi edukasi lingkungan.",
     "body": "Materi dapat disesuaikan dengan peserta, tujuan belajar dan konteks lingkungan setempat.",
-    "image": "assets/kegiatan-3.jpg"
+    "image": "assets/insights/paparan-warga-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1200,
+    "imageAlt": "Peserta duduk menghadap layar di bawah kanopi."
   },
   {
     "kind": "services",
@@ -33,7 +42,10 @@
     "category": "Komunikasi",
     "summary": "Kampanye digital, aktivasi publik, dan komunikasi perubahan perilaku.",
     "body": "Pengembangan pesan, rencana kanal komunikasi dan indikator partisipasi.",
-    "image": "assets/kegiatan-4.jpg"
+    "image": "assets/insights/kebun-berlabel-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1200,
+    "imageAlt": "Petak tanaman dengan papan nama kecil di bawah pohon."
   },
   {
     "kind": "services",
@@ -42,7 +54,10 @@
     "category": "Komunitas",
     "summary": "Program aksi seperti clean-up, tanam pohon, pilah sampah, dan biopori.",
     "body": "Perencanaan aksi, koordinasi peserta, keselamatan dan dokumentasi kegiatan.",
-    "image": "assets/kegiatan-5.jpg"
+    "image": "assets/insights/kunjungan-warga-1448w.webp",
+    "imageWidth": 1448,
+    "imageHeight": 1086,
+    "imageAlt": "Warga mengamati deretan tanaman di tepi jalan permukiman."
   },
   {
     "kind": "services",
@@ -51,7 +66,10 @@
     "category": "Dampak",
     "summary": "Dokumentasi, visualisasi data, laporan kegiatan, dan publikasi dampak.",
     "body": "Penyusunan indikator, inventarisasi bukti dan pelaporan dengan pemisahan antara target dan realisasi.",
-    "image": "assets/kegiatan-6.jpg"
+    "image": "assets/insights/tangki-pengolahan-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1200,
+    "imageAlt": "Tiga tangki biru dengan pipa dan unit pengaduk di atasnya."
   },
   {
     "kind": "expertise",
@@ -60,7 +78,10 @@
     "category": "Iklim",
     "summary": "Adaptasi, mitigasi, emisi, dan perilaku rendah karbon.",
     "body": "Identifikasi peluang aksi iklim dan edukasi perilaku rendah karbon.",
-    "image": "assets/kegiatan-4.jpg"
+    "image": "assets/insights/kebun-berlabel-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1200,
+    "imageAlt": "Petak tanaman dengan papan nama kecil di bawah pohon."
   },
   {
     "kind": "expertise",
@@ -69,7 +90,10 @@
     "category": "Sampah",
     "summary": "Pilah sampah, kompos, bank sampah, dan ekonomi sirkular.",
     "body": "Pemetaan aliran sampah dan pengembangan aksi pemilahan serta pengurangan.",
-    "image": "assets/kegiatan-2.jpg"
+    "image": "assets/insights/tangki-pengolahan-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1200,
+    "imageAlt": "Tiga tangki biru dengan pipa dan unit pengaduk di atasnya."
   },
   {
     "kind": "expertise",
@@ -78,7 +102,10 @@
     "category": "Air",
     "summary": "Konservasi air, biopori, resapan, dan kesiapsiagaan.",
     "body": "Edukasi konservasi dan pemetaan peluang intervensi sesuai kondisi lokasi.",
-    "image": "assets/kegiatan-5.jpg"
+    "image": "assets/insights/tangki-pengolahan-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1200,
+    "imageAlt": "Tiga tangki biru dengan pipa dan unit pengaduk di atasnya."
   },
   {
     "kind": "expertise",
@@ -87,7 +114,10 @@
     "category": "Komunikasi",
     "summary": "Narasi publik, media kreatif, dan edukasi.",
     "body": "Pengembangan pesan berbasis bukti dan komunikasi kepada pemangku kepentingan.",
-    "image": "assets/kegiatan-3.jpg"
+    "image": "assets/insights/paparan-warga-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1200,
+    "imageAlt": "Peserta duduk menghadap layar di bawah kanopi."
   },
   {
     "kind": "programs",
@@ -96,7 +126,10 @@
     "category": "Program",
     "summary": "Kanal edukasi, kelas, kurikulum, dan pelatihan lingkungan.",
     "body": "Format yang dapat dikembangkan: kelas tematik, modul dan lokakarya.",
-    "image": "assets/kegiatan-1.jpg"
+    "image": "assets/insights/paparan-warga-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1200,
+    "imageAlt": "Peserta duduk menghadap layar di bawah kanopi."
   },
   {
     "kind": "programs",
@@ -105,7 +138,10 @@
     "category": "Program",
     "summary": "Sub-gerakan aksi nyata yang cepat, sederhana, dan dapat direplikasi.",
     "body": "Format yang dapat dikembangkan: aksi bersih lingkungan dan pemilahan sampah.",
-    "image": "assets/kegiatan-2.jpg"
+    "image": "assets/insights/kunjungan-warga-1448w.webp",
+    "imageWidth": 1448,
+    "imageHeight": 1086,
+    "imageAlt": "Warga mengamati deretan tanaman di tepi jalan permukiman."
   },
   {
     "kind": "programs",
@@ -114,61 +150,82 @@
     "category": "Program",
     "summary": "Ruang eksperimen, citizen science, audit lingkungan, dan observasi data.",
     "body": "Format yang dapat dikembangkan: observasi lapangan, pencatatan data dan eksperimen edukatif.",
-    "image": "assets/kegiatan-3.jpg"
+    "image": "assets/insights/gelas-ukur-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1200,
+    "imageAlt": "Gelas ukur tinggi dan beberapa wadah kaca di meja laboratorium."
   },
   {
     "kind": "projects",
     "slug": "dokumentasi-1",
-    "title": "Edukasi lingkungan",
+    "title": "Kunjungan lingkungan",
     "category": "Dokumentasi",
-    "summary": "Dokumentasi foto dari website awal OxyGen.",
-    "body": "Tanggal, lokasi, mitra, jumlah peserta dan hasil kegiatan belum tersedia; lengkapi setelah verifikasi.",
-    "image": "assets/kegiatan-1.jpg"
+    "summary": "Warga mengamati deretan tanaman di tepi jalan permukiman.",
+    "body": "Dokumentasi OxyGen. Warga mengamati deretan tanaman di tepi jalan permukiman.",
+    "image": "assets/insights/kunjungan-warga-1448w.webp",
+    "imageWidth": 1448,
+    "imageHeight": 1086,
+    "imageAlt": "Warga mengamati deretan tanaman di tepi jalan permukiman."
   },
   {
     "kind": "projects",
     "slug": "dokumentasi-2",
-    "title": "Aksi komunitas",
+    "title": "Di meja laboratorium",
     "category": "Dokumentasi",
-    "summary": "Dokumentasi foto dari website awal OxyGen.",
-    "body": "Tanggal, lokasi, mitra, jumlah peserta dan hasil kegiatan belum tersedia; lengkapi setelah verifikasi.",
-    "image": "assets/kegiatan-2.jpg"
+    "summary": "Gelas ukur tinggi dan beberapa wadah kaca di meja laboratorium.",
+    "body": "Dokumentasi OxyGen. Gelas ukur tinggi dan beberapa wadah kaca di meja laboratorium.",
+    "image": "assets/insights/gelas-ukur-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1200,
+    "imageAlt": "Gelas ukur tinggi dan beberapa wadah kaca di meja laboratorium."
   },
   {
     "kind": "projects",
     "slug": "dokumentasi-3",
-    "title": "Pelatihan dan workshop",
+    "title": "Kebun warga",
     "category": "Dokumentasi",
-    "summary": "Dokumentasi foto dari website awal OxyGen.",
-    "body": "Tanggal, lokasi, mitra, jumlah peserta dan hasil kegiatan belum tersedia; lengkapi setelah verifikasi.",
-    "image": "assets/kegiatan-3.jpg"
+    "summary": "Petak tanaman dengan papan nama kecil di bawah pohon.",
+    "body": "Dokumentasi OxyGen. Petak tanaman dengan papan nama kecil di bawah pohon.",
+    "image": "assets/insights/kebun-berlabel-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1200,
+    "imageAlt": "Petak tanaman dengan papan nama kecil di bawah pohon."
   },
   {
     "kind": "projects",
     "slug": "dokumentasi-4",
-    "title": "Kampanye hijau",
+    "title": "Peralatan pengolahan air",
     "category": "Dokumentasi",
-    "summary": "Dokumentasi foto dari website awal OxyGen.",
-    "body": "Tanggal, lokasi, mitra, jumlah peserta dan hasil kegiatan belum tersedia; lengkapi setelah verifikasi.",
-    "image": "assets/kegiatan-4.jpg"
+    "summary": "Tiga tangki biru dengan pipa dan unit pengaduk di atasnya.",
+    "body": "Dokumentasi OxyGen. Tiga tangki biru dengan pipa dan unit pengaduk di atasnya.",
+    "image": "assets/insights/tangki-pengolahan-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1200,
+    "imageAlt": "Tiga tangki biru dengan pipa dan unit pengaduk di atasnya."
   },
   {
     "kind": "projects",
     "slug": "dokumentasi-5",
-    "title": "Tanam pohon",
+    "title": "Pertemuan warga",
     "category": "Dokumentasi",
-    "summary": "Dokumentasi foto dari website awal OxyGen.",
-    "body": "Tanggal, lokasi, mitra, jumlah peserta dan hasil kegiatan belum tersedia; lengkapi setelah verifikasi.",
-    "image": "assets/kegiatan-5.jpg"
+    "summary": "Peserta duduk menghadap layar di bawah kanopi.",
+    "body": "Dokumentasi OxyGen. Peserta duduk menghadap layar di bawah kanopi.",
+    "image": "assets/insights/paparan-warga-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1200,
+    "imageAlt": "Peserta duduk menghadap layar di bawah kanopi."
   },
   {
     "kind": "projects",
     "slug": "dokumentasi-6",
-    "title": "Clean-up movement",
+    "title": "Kunjungan lapangan",
     "category": "Dokumentasi",
-    "summary": "Dokumentasi foto dari website awal OxyGen.",
-    "body": "Tanggal, lokasi, mitra, jumlah peserta dan hasil kegiatan belum tersedia; lengkapi setelah verifikasi.",
-    "image": "assets/kegiatan-6.jpg"
+    "summary": "Kelompok berhelm dan berompi di dekat deretan panel.",
+    "body": "Dokumentasi OxyGen. Kelompok berhelm dan berompi di dekat deretan panel.",
+    "image": "assets/insights/kunjungan-lapangan-1600w.webp",
+    "imageWidth": 1600,
+    "imageHeight": 901,
+    "imageAlt": "Kelompok berhelm dan berompi di dekat deretan panel."
   },
   {
     "kind": "publications",

@@ -110,16 +110,26 @@
 .oxy-ai-user { margin-left: .8rem; background: var(--chat-user); color: white; }
 .oxy-ai-message-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-top: .25rem; color: var(--chat-muted); font-size: 11px; }
 .oxy-ai-message-tools small { font-size: inherit; }
-.oxy-ai-form { display: flex; gap: .35rem; padding: .45rem .65rem .65rem; }
+.oxy-ai-form { display: flex; gap: 8px; padding: 6px 10px 9px; }
+.oxy-ai-form input, .oxy-ai-form button {
+  min-height: 32px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  line-height: 1.3;
+}
+.oxy-ai-form button { font-size: 12px; font-weight: 600; }
 .oxy-ai-form input {
   min-width: 0;
   flex: 1;
-  font-size: 16px;
-  padding: .45rem .55rem;
+  font-size: 13px;
   border: 1px solid var(--chat-outline);
-  border-radius: 9px;
   color: var(--chat-ink);
   background: var(--chat-control);
+}
+@media (pointer: coarse) {
+  .oxy-ai-form input, .oxy-ai-form button { min-height: 36px; }
+  .oxy-ai-form input { font-size: 16px; }
+  .oxy-ai-form input::placeholder { font-size: 13px; }
 }
 .oxy-ai-form input::placeholder { color: var(--chat-muted); opacity: 1; }
 .oxy-ai-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

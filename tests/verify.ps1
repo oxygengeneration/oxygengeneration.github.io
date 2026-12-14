@@ -1,6 +1,7 @@
 param(
     [string]$Browser = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
-    [switch]$Screenshots
+    [switch]$Screenshots,
+    [switch]$Insights
 )
 
 $ErrorActionPreference = 'Stop'
@@ -79,7 +80,8 @@ try {
             "--user-data-dir=$profile", '--dump-dom'
         )
         if ($mode -eq 'reduced-motion') { $arguments += '--force-prefers-reduced-motion' }
-        $dom = (& $Browser @arguments "$fixture`?mode=$mode" | Out-String)
+        $extra = if ($Insights) { '&insights=1' } else { '' }
+        $dom = (& $Browser @arguments "$fixture`?mode=$mode$extra" | Out-String)
         $result = [regex]::Match($dom, '(?s)<pre id="results" data-status="([^"]+)">(.*?)</pre>')
         if (-not $result.Success) { throw 'Browser tidak mengembalikan hasil pengujian.' }
         Write-Output "Mode $mode"
@@ -97,15 +99,47 @@ try {
             @{Name='mobile-before'; Size='600,900'; Path='/tests/preview-header.html?mobile'; Mobile=$true},
             @{Name='mobile-after'; Size='600,900'; Path='/tests/preview-header.html?mobile&scrolled'; Mobile=$true}
         )
+        $prefix = 'header'
+        $mobileHeight = 850
+        if ($Insights) {
+            $prefix = 'v2.4'
+            $mobileHeight = 900
+            $capture += '--hide-scrollbars','--run-all-compositor-stages-before-draw','--disable-threaded-animation'
+            $pages = @('archive','story','story-full')
+            if (Test-Path 'preview-activities/catatan-laboratorium.html') { $pages += 'activities','lab-full','pyro-full' }
+            $screenshotsToTake = foreach ($page in $pages) {
+                foreach ($size in 'desktop','mobile') {
+                    foreach ($theme in 'light','dark') {
+                        @{
+                            Name = "$page-$size-$theme"
+                            Size = if ($page.EndsWith('-full')) { if ($size -eq 'mobile') { '600,7200' } else { '1440,5600' } }
+                                elseif ($size -eq 'mobile') { '600,940' } else { '1440,1040' }
+                            Path = "/tests/preview-insights.html?$($page.Replace('-','&'))&${size}&${theme}"
+                            Full = $page.EndsWith('-full')
+                            Mobile = $size -eq 'mobile'
+                        }
+                    }
+                }
+            }
+        }
         foreach ($shot in $screenshotsToTake) {
             $name = $shot.Name
-            $target = Join-Path $screens "header-$name.png"
-            & $Browser @capture "--window-size=$($shot.Size)" "--screenshot=$target" "http://127.0.0.1:$port$($shot.Path)" | Out-Null
+            $target = Join-Path $screens "$prefix-$name.png"
+            $tempShot = Join-Path $profile "$name.png"
+            & $Browser @capture "--window-size=$($shot.Size)" "--screenshot=$tempShot" "http://127.0.0.1:$port$($shot.Path)" | Out-Null
+            Copy-Item -LiteralPath $tempShot -Destination $target
             if (-not (Test-Path -LiteralPath $target)) { throw "Screenshot $name tidak tersedia." }
-            if ($shot.Mobile) {
+            if ($shot.Mobile -or $shot.Full) {
                 $image = [Drawing.Bitmap]::new($target)
                 try {
-                    $area = [Drawing.Rectangle]::new(0, 0, 390, 850)
+                    $width = if ($shot.Mobile) { 390 } else { 1440 }
+                    $height = $mobileHeight
+                    if ($shot.Full) {
+                        $height = $image.Height
+                        while ($height -gt 0 -and $image.GetPixel(0,$height-1).ToArgb() -eq [Drawing.Color]::Magenta.ToArgb()) { $height-- }
+                        if ($height -eq $image.Height -or $height -lt 1200) { throw "Periksa tinggi screenshot $name" }
+                    }
+                    $area = [Drawing.Rectangle]::new(0, 0, $width, $height)
                     $cropped = $image.Clone($area, $image.PixelFormat)
                 } finally {
                     $image.Dispose()

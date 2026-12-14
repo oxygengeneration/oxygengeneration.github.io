@@ -124,6 +124,10 @@ async function verify() {
       const panel = doc.querySelector('.oxy-ai-panel');
       const css = doc.defaultView.getComputedStyle(panel);
       const bounds = panel.getBoundingClientRect();
+      const input = panel.querySelector('.oxy-ai-form input');
+      const submit = panel.querySelector('.oxy-ai-form button');
+      check(input.offsetHeight >= 32 && input.offsetHeight <= 36 && input.offsetHeight === submit.offsetHeight
+        && submit.offsetWidth < 60, 'Ukuran kolom pesan dan Kirim pada ' + width);
       check(bounds.left >= 0 && bounds.right <= doc.documentElement.clientWidth &&
         bounds.height < 850 && bounds.bottom <= 850, 'Panel terpotong pada lebar ' + width);
       check(css.borderTopLeftRadius === '18px' && css.color === 'rgb(225, 242, 233)', 'Token glass tidak terpasang');
@@ -307,7 +311,8 @@ async function verify() {
   await run('pencarian global dan tautan dokumen publikasi', async () => {
     const doc = await frame('hub.html?section=search');
     await waitFor(() => doc.querySelector('.hub-card'));
-    check(doc.querySelectorAll('.hub-card').length === catalog.length, 'Pencarian global tidak mencakup katalog');
+    const articles = JSON.parse(await read('data/articles.json'));
+    check(doc.querySelectorAll('.hub-card').length === catalog.length + articles.length, 'Pencarian global tidak mencakup katalog dan artikel');
     const detail = await frame('hub.html?section=publications&item=checklist');
     const link = await waitFor(() => detail.querySelector('.detail .action'));
     check(link.href.endsWith('/resources/checklist-aksi.txt'), 'Tujuan dokumen keliru');
@@ -325,13 +330,17 @@ async function verify() {
   });
   await run('lightbox dokumentasi dan pemulihan fokus', async () => {
     const doc = await frame('index.html');
-    const trigger = doc.querySelector('a.activity-card');
-    trigger.focus();
-    trigger.click();
-    const dialog = doc.getElementById('gallery-dialog');
-    check(dialog.open && dialog.querySelector('img').src === trigger.href, 'Foto lightbox berbeda');
-    dialog.querySelector('button').click();
-    await waitFor(() => !dialog.open && doc.activeElement === trigger);
+    const cards=[...doc.querySelectorAll('a.activity-card')];
+    check(cards.length===6 && new Set(cards.map(a=>a.href)).size===6,'Foto galeri unik');
+    check(cards.every(a=>a.href.endsWith('.webp') && a.querySelector('img').alt),'Foto galeri baru');
+    for (const trigger of cards) {
+      trigger.focus();
+      trigger.click();
+      const dialog = doc.getElementById('gallery-dialog');
+      check(dialog.open && dialog.querySelector('img').src === trigger.href, 'Foto lightbox berbeda');
+      dialog.querySelector('button').click();
+      await waitFor(() => !dialog.open && !dialog.querySelector('img') && doc.activeElement === trigger);
+    }
   });
   await run('semua bagian hub dan detail katalog dapat digunakan', async () => {
     for (const section of sections) {
@@ -620,6 +629,176 @@ async function verify() {
         check(doc.documentElement.scrollWidth <= width, path + ' melampaui viewport');
       }
     });
+  }
+  const releases=JSON.parse(await read('data/articles.json'));
+  if (releases.length>=3 || (!releases.length && (await fetch('../preview-activities/articles.json')).ok)) {
+    await run('Artikel sebelum Keahlian dan halaman dokumentasi',async()=>{
+      const doc=await frame('index.html');
+      const section=doc.querySelector('#latest-articles');
+      await waitFor(()=>section.querySelectorAll('.feature-card').length===3).catch(()=>{throw Error('Kartu '+section.innerText)});
+      check(section.nextElementSibling.id==='expertise','Urutan artikel');
+      for(const card of section.querySelectorAll('.feature-card')){
+        check(card.querySelector('img') && card.querySelector('h3') && card.querySelector('.text-link') && !card.target,'Kartu artikel');
+      }
+      const entries=releases.length ? releases : JSON.parse(await read('preview-activities/articles.json'));
+      check(entries.slice(0,3).every((a,i)=>section.querySelectorAll('.feature-card')[i].getAttribute('href')===a.path),'Urutan tautan');
+      for(const entry of entries.filter(a=>['alat-pirolisis','catatan-laboratorium','iklim-dan-warga','pengolahan-sampah','perencanaan-lca'].includes(a.slug))){
+        const detail=await frame(entry.path,{width:390});
+        check(detail.querySelector('h1').textContent===entry.title && detail.documentElement.scrollWidth<=390,'Detail '+entry.slug);
+        const photos=[...detail.querySelectorAll('.cover img, .story-gallery img')];
+        check(photos.length>=2 && photos.every(img=>img.alt && img.srcset),'Foto '+entry.slug);
+        for(const img of photos) {
+          for(const candidate of img.srcset.split(',')) {
+            const [path,size]=candidate.trim().split(' ');
+            const response=await fetch(new URL(path,detail.baseURI));
+            const bytes=new DataView(await response.arrayBuffer());
+            const width=bytes.getUint32(12)===0x56503858
+              ? 1+bytes.getUint16(24,true)+65536*bytes.getUint8(26)
+              : bytes.getUint16(26,true)&0x3fff;
+            check(response.ok && bytes.getUint32(8)===0x57454250 && width===parseInt(size,10),'Varian '+path);
+          }
+        }
+      }
+    });
+  }
+  await run('Insights publik dan RSS hanya memuat artikel terbit', async () => {
+    const entries = JSON.parse(await read('data/articles.json'));
+    const rss = new DOMParser().parseFromString(await read('feed.xml'),'application/xml');
+    const doc = await frame('insights.html');
+    check(!rss.querySelector('parsererror') && rss.querySelectorAll('item').length === entries.length, 'RSS');
+    check(entries.every(x => x.status === 'published') && !doc.querySelector('.demo-label'), 'Status terbit');
+    check(doc.querySelector('h1').textContent === 'OxyGen Insights', 'Judul arsip');
+    check(![await read('feed.xml'),await read('sitemap.xml'),await read('data/articles.json')].join('').includes('preview-insights/'), 'Pratinjau bocor');
+  });
+  if (new URLSearchParams(location.search).has('insights')) {
+    await run('Navigasi penuh artikel, tautan langsung dan kembali ke arsip', async () => {
+      const archive='preview-insights/index.html';
+      const doc=await frame(archive);
+      const iframe=doc.defaultView.frameElement;
+      const follow=async node=>{
+        const destination=node.closest('a').href;
+        node.click();
+        return waitFor(()=>{
+          const next=iframe.contentDocument;
+          return next?.URL===destination && next.readyState==='complete' && next;
+        });
+      };
+      let current=doc;
+      for(const selector of ['img','h3','.read-more']) {
+        const target=current.querySelector('#choice '+selector);
+        const title=current.querySelector('#choice h3').textContent;
+        const story=await follow(target);
+        check(story.querySelector('h1').textContent===title,'Judul tujuan '+selector);
+        check(story.querySelector('.cover img').naturalWidth>0,'Sampul tidak dimuat');
+        current=await follow(story.querySelector('.crumb a:nth-child(2)'));
+      }
+      const direct=await frame('preview-insights/membaca-aliran-air.html',{scripts:false});
+      check(direct.querySelector('.prose h2') && direct.querySelector('.related a'),'Artikel statis tanpa JavaScript');
+    });
+    await run('Integrasi artikel terbit di beranda, program, pencarian dan Oxy AI', async () => {
+      const entry = {title:'TEST sungai',slug:'uji-artikel',path:'insights/uji-artikel.html',
+        status:'published',category:'Environmental Guides',tags:['ujiunik'],program:'lab',
+        datePublished:'2025-01-01',excerpt:'TEST',coverImage:'assets/services/water-river.webp',imageAlt:'Sungai'};
+      const sample = [entry,{...entry,slug:'privat',status:'draft',path:'insights/privat.html'}];
+      const inject = '<script>const nativeFetch=window.fetch.bind(window);window.fetch=(url,options)=>String(url).endsWith("data/articles.json")?Promise.resolve(Response.json('+
+        JSON.stringify(sample)+')):nativeFetch(url,options);<\/script>';
+      const source = (html,search='') => html.replace('</head>',inject+
+        '<script>const NativeParams=URLSearchParams;window.URLSearchParams=class extends NativeParams{constructor(v){super(v||'+JSON.stringify(search)+')}};<\/script></head>');
+      const home=await frame('index.html',{html:source(index)});
+      await waitFor(()=>home.querySelector('#latest-articles a.feature-card'));
+      check(home.querySelectorAll('#latest-articles a.feature-card').length===1,'Draft di beranda');
+      for (const selector of ['img','h3','.text-link']) {
+        const a=home.querySelector('#latest-articles .feature-card '+selector).closest('a');
+        check(a.getAttribute('href')===entry.path && !a.target,'Tautan beranda '+selector);
+      }
+      const program=await frame('hub.html',{html:source(hub,'?section=programs&item=lab')});
+      await waitFor(()=>program.querySelector('.hub-related a[href="insights/uji-artikel.html"]'));
+      const search=await frame('hub.html',{html:source(hub,'?section=search&q=ujiunik')});
+      await waitFor(()=>search.querySelector('.hub-card'));
+      check(search.querySelectorAll('.hub-card').length===1,'Draft di pencarian');
+      check(search.querySelector('.article-result h3').closest('a').getAttribute('href')===entry.path,'Tujuan pencarian');
+      const knowledge=await import('../oxy-knowledge.js');
+      check(knowledge.searchKnowledge('sungai',[{...entry,summary:entry.excerpt,kind:'news',articlePath:entry.path}])[0].href===entry.path,'Sumber artikel AI');
+    });
+    await run('Insights demo, filter, pencarian dan pagination', async () => {
+      const doc = await frame('preview-insights/index.html');
+      const form = doc.querySelector('.facets');
+      const change = (name,value) => {
+        const input = form.elements.namedItem(name);
+        input.value = value;
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+      };
+      const grid = doc.querySelector('#results');
+      check(!form.hidden && grid.children.length===6, 'Isi halaman pertama');
+      doc.querySelector('.pages button:last-child').click();
+      check(grid.children.length===1, 'Halaman kedua');
+      change('category','Environmental Guides');
+      change('tag','Air');
+      change('program','lab');
+      change('year','2026');
+      change('q','hujan');
+      check(grid.children.length===1 && grid.querySelector('a').href.endsWith('/membaca-aliran-air.html'), 'Filter gabungan');
+      change('q','zzzzzz');
+      check(!grid.children.length && form.querySelector('output').textContent.includes('Tidak ada'), 'Hasil kosong');
+      form.reset();
+      await waitFor(()=>grid.children.length===6);
+      change('order','old');
+      check(grid.firstElementChild.dataset.year==='2025','Urutan tahun');
+      change('order','az');
+      check(grid.firstElementChild.querySelector('h3').textContent.startsWith('Apa'),'Urutan judul');
+    });
+    for (const width of [320,390,820,1440]) {
+      await run('Layout Insights dan artikel '+width, async () => {
+        const doc = await frame('preview-insights/index.html',{width});
+        const view = doc.defaultView;
+        await doc.fonts.ready;
+        check(view.getComputedStyle(doc.querySelector('#results')).gridTemplateColumns.split(' ').length === (width<700?1:width<1051?2:3),'Kolom arsip');
+        check(doc.documentElement.scrollWidth<=width,'Lebar arsip');
+        const hero = doc.querySelector('.journal-hero').offsetHeight;
+        check(hero>=200 && hero<=280,'Tinggi hero arsip '+hero);
+        const story = await frame('preview-insights/membaca-aliran-air.html',{width});
+        await story.fonts.ready;
+        check(story.documentElement.scrollWidth<=width && story.querySelector('.reading').offsetWidth<=800,'Lebar baca');
+        check(story.querySelector('table th') && story.querySelector('.science') && story.querySelector('.related a'),'Komponen artikel');
+        for (const a of story.querySelectorAll('details a')) check(story.getElementById(a.hash.slice(1)), 'Target daftar isi');
+        const button = story.querySelector('#bookmark');
+        button.focus();
+        check(story.activeElement===button,'Fokus simpan');
+        const before = button.getAttribute('aria-pressed');
+        button.click();
+        check(button.getAttribute('aria-pressed')!==before,'Simpan');
+        button.click();
+        const copy = story.querySelector('#copy');
+        let citation;
+        Object.defineProperty(story.defaultView.navigator,'clipboard',{configurable:true,value:{writeText:async text=>{citation=text;}}});
+        copy.click();
+        check(citation.includes('Ke mana air hujan'), 'Sitasi');
+        const url=story.URL;
+        story.querySelector('#copy-link').click();
+        check(citation===url,'Tautan langsung');
+        let shared;
+        Object.defineProperty(story.defaultView.navigator,'share',{configurable:true,value:async payload=>{shared=payload;}});
+        story.querySelector('#share').click();
+        check(shared?.url===url && shared.title===story.title,'Berbagi artikel');
+        delete story.defaultView.navigator.share;
+        story.defaultView.scrollTo({top:story.body.scrollHeight,behavior:'instant'});
+        story.defaultView.dispatchEvent(new Event('scroll'));
+        check(story.querySelector('progress').value===100,'Kemajuan baca');
+        for (const theme of ['light','dark']) {
+          story.documentElement.dataset.theme=theme;
+          const style=story.defaultView.getComputedStyle(story.body);
+          const luminance = rgb => rgb.match(/\d+/g).slice(0,3).reduce((sum,n,i)=>{
+            const x=Number(n)/255;
+            return sum+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+          },0);
+          const bg=luminance(style.backgroundColor);
+          for (const selector of ['.byline','.prose p','.kicker']) {
+            const fg=luminance(story.defaultView.getComputedStyle(story.querySelector(selector)).color);
+            check((Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)>=4.5,'Kontras '+selector+' '+theme);
+          }
+        }
+      });
+    }
   }
   await run('batas elemen hero dan menu pada viewport ponsel', async () => {
     const doc = await frame('index.html', {width: 390});

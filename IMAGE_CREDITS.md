@@ -1,5 +1,14 @@
 # Kredit gambar OxyGen
 
+## Insights V2.4
+
+| File | Sumber | Fotografer | Lisensi | Tanggal pengambilan | Penggunaan |
+|---|---|---|---|---|---|
+| `assets/insights/water-river-640w.webp` | [Unsplash, sungai di hutan](https://unsplash.com/photos/an-aerial-view-of-a-river-running-through-a-forest-1oEnl6GQxWE) | Mori M | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Varian 640 × 400 dari water-river.webp untuk kartu, sampul dan galeri |
+| `assets/insights/climate-wind-640w.webp` | [Unsplash, turbin angin](https://unsplash.com/photos/wind-turbines-on-green-hill--Y95h1xlzRM) | Ella Esguerra | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Varian 640 × 400 dari climate-wind.webp untuk kartu dan sampul |
+
+Varian diunduh 14 Desember 2026. Arsip dan demo juga memakai kembali foto sungai dan turbin ukuran penuh, hero hutan Tomas Williams, catatan Jakub Żerdzicki, pantai Kylli Kittus dan laboratorium National Cancer Institute. Rujukan asli dan lisensi tercatat pada tabel stok di bawah. Semua adalah ilustrasi.
+
 `assets/icons/oxygen-mark.svg` merupakan gambar ulang vektor dari lambang pada lampiran pengguna `Bahan OxyGen (3).png`. Dipakai pada header dan menu ponsel dengan latar transparan.
 
 Motif dua daun pada latar hero beranda memakai `assets/original/oxygen-dua-daun.png`, salinan lampiran pengguna `Bahan OxyGen (2).png`. Aksen kecil pada halaman katalog memakai logo situs `Logo-o2.png`.
@@ -13,16 +22,11 @@ Nama fotografer, tanggal pengambilan, sumber asli, dan izin publikasi belum terc
 | File lokal | URL sumber asli | Fotografer | Platform penyedia | Lisensi atau izin | Tanggal pengambilan | Penggunaan di website |
 |---|---|---|---|---|---|---|
 | `assets/foto-1.webp` | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | Arsip hero awal |
-| `assets/kegiatan-1.jpg` | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | Galeri; `services/consulting`, `projects/dokumentasi-1` |
-| `assets/kegiatan-2.jpg` | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | Galeri beranda; `services/research`, `projects/dokumentasi-2` |
-| `assets/kegiatan-3.jpg` | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | Galeri beranda; `services/training`, `projects/dokumentasi-3` |
-| `assets/kegiatan-4.jpg` | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | Galeri beranda; `services/campaign`, `projects/dokumentasi-4` |
-| `assets/kegiatan-5.jpg` | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | About Us dan galeri; `services/community`, `projects/dokumentasi-5` |
-| `assets/kegiatan-6.jpg` | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | Belum tercatat | Galeri; `services/reporting`, `projects/dokumentasi-6` |
+| `assets/LCA.JPG` | Disediakan pengguna | Belum tercatat | Aset lokal | Penggunaan diminta pengguna | Tidak diketahui | Tentang Kami di beranda |
 | `Logo-o2.png` | Belum tercatat | Tidak berlaku | Belum tercatat | Belum tercatat | Tidak berlaku | Header, drawer, dan favicon |
 | `logo-oxygen-full.png` | Belum tercatat | Tidak berlaku | Belum tercatat | Belum tercatat | Tidak berlaku | Cadangan di repositori |
 
-Salinan lama `foto-1.webp` dan `kegiatan-1.jpg` hingga `kegiatan-6.jpg` di root telah dihapus setelah verifikasi SHA-256. File dokumentasi di `assets/` tetap tersedia. `assets/foto-1.webp` adalah arsip hero lama. Gambar program aktif tercatat pada bagian stok.
+Enam foto galeri lama dihapus atas permintaan pemilik. Gambar program aktif tercatat pada bagian stok.
 
 ## Stok foto
 
@@ -38,3 +42,11 @@ Diakses dan diunduh pada 13 Desember 2026. Halaman tiap aset menyatakan foto ter
 | `assets/services/water-river.webp` | [Sungai di tengah hutan](https://unsplash.com/photos/an-aerial-view-of-a-river-running-through-a-forest-1oEnl6GQxWE) | Mori M | Unsplash | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Kartu katalog, `expertise/water` |
 
 Dua foto di `assets/services/` diunduh 14 Desember 2026 dalam format WebP 1440 × 960. Semua foto stok Keahlian berlabel “Foto ilustrasi”.
+
+## Dokumentasi kegiatan OxyGen, 15 Desember 2026
+
+Kredit untuk kedelapan pasangan WebP baru di assets/insights/ adalah Dokumentasi OxyGen, berdasarkan keterangan pemilik repositori. Lihat [pemetaan foto](PHOTO_MAPPING.md) untuk nama berkas sumber, posisi, dan konteks yang perlu dikonfirmasi sebelum rilis. Versi WebP yang dipilih digunakan dalam rilis 15 Desember 2026.
+
+## Galeri baru dan alat pirolisis
+
+Dokumentasi OxyGen dari unggahan bernomor 1, 2, 4, 6, 7, 8, dan 9. Pemilik mengonfirmasi alat pirolisis pada dua foto pertama. [Pemetaan foto](PHOTO_MAPPING.md) mencatat judul, penggunaan, dan nama varian. Tidak ada atribusi individu yang ditambahkan.

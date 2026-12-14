@@ -14,4 +14,12 @@
   <url><loc>https://oxygenreaction.github.io/hub.html?section=impact</loc></url>
   <url><loc>https://oxygenreaction.github.io/hub.html?section=contact</loc></url>
   <url><loc>https://oxygenreaction.github.io/hub.html?section=partnership</loc></url>
+  <!-- insights:start -->
+  <url><loc>https://oxygenreaction.github.io/insights.html</loc></url>
+  <url><loc>https://oxygenreaction.github.io/insights/alat-pirolisis.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://oxygenreaction.github.io/insights/catatan-laboratorium.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://oxygenreaction.github.io/insights/iklim-dan-warga.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://oxygenreaction.github.io/insights/pengolahan-sampah.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://oxygenreaction.github.io/insights/perencanaan-lca.html</loc><lastmod>2026-12-15</lastmod></url>
+  <!-- insights:end -->
 </urlset>

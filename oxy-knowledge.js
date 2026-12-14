@@ -52,7 +52,8 @@ export function searchKnowledge(question, catalog = []) {
   ).map(item => ({
     id: item.kind + ':' + item.slug,
     terms: item.title + ' ' + item.slug + ' ' + (typeof item.category === 'string' ? item.category : ''),
-    href: 'hub.html?section=' + item.kind + '&item=' + item.slug,
+    href: item.kind === 'news' && item.articlePath === 'insights/'+item.slug+'.html'
+      ? item.articlePath : 'hub.html?section=' + item.kind + '&item=' + item.slug,
     text: {
       id: item.title + ' — ' + item.summary,
       en: 'The OxyGen catalogue lists “' + item.title + '”. Open the official entry for its description in Indonesian.'

@@ -1,0 +1,102 @@
+[
+  {
+    "slug": "alat-pirolisis",
+    "title": "Melihat lebih dekat alat pirolisis OxyGen",
+    "excerpt": "Dua sudut pandang memperlihatkan rangka beroda dan detail indikator pada alat pirolisis OxyGen.",
+    "category": "Research & Innovation",
+    "tags": [
+      "Pirolisis",
+      "Rekayasa"
+    ],
+    "author": "OxyGen",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "program": "lab",
+    "coverImage": "assets/insights/rangka-biru-1200w.webp",
+    "imageAlt": "Tabung biru dan bak logam di atas rangka beroda dengan dua pipa hitam.",
+    "illustration": false,
+    "minutes": 1,
+    "path": "insights/alat-pirolisis.html",
+    "status": "published"
+  },
+  {
+    "slug": "catatan-laboratorium",
+    "title": "Dari pipet ke timbangan, catatan dari laboratorium OxyGen",
+    "excerpt": "Dua foto dari meja kerja memperlihatkan sisi riset yang jarang terlihat saat hasilnya dibaca orang lain.",
+    "category": "Research & Innovation",
+    "tags": [
+      "Laboratorium",
+      "Riset"
+    ],
+    "author": "OxyGen",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "program": "lab",
+    "coverImage": "assets/insights/pipet-laboratorium-1600w.webp",
+    "imageAlt": "Tangan bersarung memegang pipet di atas wadah kecil di depan kabinet kaca.",
+    "illustration": false,
+    "minutes": 1,
+    "path": "insights/catatan-laboratorium.html",
+    "status": "published"
+  },
+  {
+    "slug": "iklim-dan-warga",
+    "title": "Membicarakan iklim bersama warga",
+    "excerpt": "Bagaimana membuka percakapan tentang iklim dari pengalaman yang dekat dengan rumah?",
+    "category": "Community Stories",
+    "tags": [
+      "Iklim",
+      "Edukasi"
+    ],
+    "author": "OxyGen",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "program": "academy",
+    "coverImage": "assets/insights/paparan-warga-1600w.webp",
+    "imageAlt": "Warga duduk menghadap layar proyeksi di bawah kanopi dengan hiasan merah putih.",
+    "illustration": false,
+    "minutes": 1,
+    "path": "insights/iklim-dan-warga.html",
+    "status": "published"
+  },
+  {
+    "slug": "pengolahan-sampah",
+    "title": "Mengikuti jejak sampah di ruang pengolahan",
+    "excerpt": "Tumpukan material dan mesin di bawah satu atap mengajak kita melihat lebih dekat perjalanan sampah setelah dikumpulkan.",
+    "category": "Field Stories",
+    "tags": [
+      "Sampah",
+      "Pengolahan"
+    ],
+    "author": "OxyGen",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "program": "reaction",
+    "coverImage": "assets/insights/ruang-pengolahan-1600w.webp",
+    "imageAlt": "Mesin silinder dengan rangka hijau di samping tumpukan material dalam bangunan beratap tinggi.",
+    "illustration": false,
+    "minutes": 1,
+    "path": "insights/pengolahan-sampah.html",
+    "status": "published"
+  },
+  {
+    "slug": "perencanaan-lca",
+    "title": "Merencanakan kajian daur hidup dari lapangan",
+    "excerpt": "Sebelum menghitung dampak lingkungan, ada keputusan awal tentang apa yang dikaji dan data mana yang dibutuhkan.",
+    "category": "Field Stories",
+    "tags": [
+      "LCA",
+      "Daur hidup"
+    ],
+    "author": "OxyGen",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "program": "reaction",
+    "coverImage": "assets/insights/diskusi-lapangan-1600w.webp",
+    "imageAlt": "Sekelompok orang berhelm dan berompi berdiri bersama di samping dinding logam.",
+    "illustration": false,
+    "minutes": 1,
+    "path": "insights/perencanaan-lca.html",
+    "status": "published"
+  }
+]
