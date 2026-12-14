@@ -152,6 +152,19 @@ button {
   gap: 10px;
 }
 
+.navigation-fallback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 12px 0;
+}
+
+.navigation-ready .navigation-fallback,
+html:not(.navigation-ready) .desktop-menu,
+html:not(.navigation-ready) .menu-button {
+  display: none;
+}
+
 .nav-cta {
   background: var(--yellow);
   color: #0b3f2f;
@@ -183,7 +196,7 @@ button {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  transition: opacity 0.2s ease, transform 0.2s ease;
   z-index: 10;
 }
 
@@ -280,7 +293,7 @@ button {
   height: 100vh;
   background: #fff;
   transform: translateX(105%);
-  transition: 0.32s ease;
+  transition: transform 0.32s ease;
   padding: 22px;
   overflow-y: auto;
   box-shadow: -24px 0 70px rgba(0, 0, 0, 0.22);
@@ -841,7 +854,20 @@ body.drawer-open {
 
 .activity-marquee {
   position: relative;
+  overflow-x: auto;
+}
+
+.activity-marquee.is-animated {
   overflow: hidden;
+}
+
+.gallery-controls {
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.gallery-controls [hidden] {
+  display: none;
 }
 
 .activity-marquee::before,
@@ -853,6 +879,11 @@ body.drawer-open {
   height: 100%;
   z-index: 5;
   pointer-events: none;
+}
+
+.activity-marquee:not(.is-animated)::before,
+.activity-marquee:not(.is-animated)::after {
+  display: none;
 }
 
 .activity-marquee::before {
@@ -869,11 +900,18 @@ body.drawer-open {
   display: flex;
   gap: 26px;
   width: max-content;
+}
+
+.activity-marquee.is-animated .activity-track {
   animation: activityScroll 34s linear infinite;
 }
 
-.activity-marquee:hover .activity-track {
+.activity-marquee.is-paused .activity-track {
   animation-play-state: paused;
+}
+
+.activity-marquee:not(.is-animated) .activity-card[aria-hidden="true"] {
+  display: none;
 }
 
 .activity-card {
@@ -1035,25 +1073,6 @@ body.drawer-open {
   font-size: 13px;
 }
 
-/* ANIMATION */
-
-.js .reveal {
-  opacity: 0;
-  transform: translateY(36px);
-  filter: blur(8px);
-  transition:
-    opacity 0.75s ease,
-    transform 0.75s cubic-bezier(.22, .61, .36, 1),
-    filter 0.75s ease;
-  transition-delay: var(--delay, 0ms);
-}
-
-.js .reveal.show {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
-}
-
 /* RESPONSIVE */
 
 @media (max-width: 1100px) {
@@ -1160,7 +1179,6 @@ body.drawer-open {
 
   .activity-track {
     gap: 18px;
-    animation-duration: 28s;
   }
 
   .contact-card {
@@ -1224,7 +1242,7 @@ body.drawer-open {
     padding: 8px 16px 18px;
     scrollbar-width: thin;
   }
-  .activity-track {
+  .activity-marquee.is-animated .activity-track {
     animation: none;
   }
   .activity-card {
@@ -1240,11 +1258,10 @@ body.drawer-open {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; filter: none; }
-  .activity-marquee { overflow-x: auto; }
-  .activity-track { animation: none; }
+  .activity-marquee.is-animated { overflow-x: auto; }
+  .activity-marquee.is-animated .activity-track { animation: none; }
 }

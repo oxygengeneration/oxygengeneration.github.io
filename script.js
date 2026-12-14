@@ -14,7 +14,6 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const desktopQuery = window.matchMedia('(min-width: 1101px)');
 
-  let previousFocus = null;
   let scrollQueued = false;
 
   function setDropdownOpen(target, open) {
@@ -33,17 +32,12 @@
     button.addEventListener('click', () => {
       setDropdownOpen(dropdown, !dropdown.classList.contains('is-open'));
     });
-    dropdown.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse') setDropdownOpen(dropdown, true);
-    });
-    dropdown.addEventListener('pointerleave', (event) => {
-      if (event.pointerType === 'mouse') setDropdownOpen(dropdown, false);
-    });
     button.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowDown') {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault();
         setDropdownOpen(dropdown, true);
-        dropdown.querySelector('.mega-item')?.focus();
+        const items = [...dropdown.querySelectorAll('.mega-item')];
+        items.at(event.key === 'ArrowDown' ? 0 : -1)?.focus();
       }
     });
     dropdown.addEventListener('focusout', (event) => {
@@ -63,7 +57,6 @@
     const alreadyOpen = drawer.classList.contains('open');
     if (alreadyOpen === open) return;
 
-    if (open) previousFocus = document.activeElement;
     drawer.classList.toggle('open', open);
     drawerOverlay.classList.toggle('open', open);
     document.body.classList.toggle('drawer-open', open);
@@ -75,8 +68,7 @@
       closeDrawerButton?.focus();
       setDropdownOpen(null, false);
     } else if (restoreFocus) {
-      const target = previousFocus?.isConnected ? previousFocus : menuButton;
-      target.focus({preventScroll: true});
+      menuButton.focus({preventScroll: true});
     }
   }
 
@@ -93,8 +85,14 @@
       if (drawer?.classList.contains('open')) {
         event.preventDefault();
         setDrawerOpen(false);
+        return;
       }
-      setDropdownOpen(null, false);
+      const openDropdown = dropdowns.find(dropdown => dropdown.classList.contains('is-open'));
+      if (openDropdown) {
+        event.preventDefault();
+        setDropdownOpen(null, false);
+        openDropdown.querySelector('.dropdown-button')?.focus();
+      }
       return;
     }
 
@@ -116,11 +114,10 @@
     setDropdownOpen(null, false);
     if (desktopQuery.matches) setDrawerOpen(false, false);
   });
+  document.documentElement.classList.add('navigation-ready');
 
   // Gunakan navigasi hash asli browser agar Back/Forward dan deep-link bekerja.
   function updateNavigation() {
-    navbar?.classList.toggle('scrolled', window.scrollY > 12);
-
     let active = 'home';
     const threshold = (navbar?.offsetHeight || 74) + 80;
     for (const section of sections) {
@@ -152,22 +149,53 @@
   window.addEventListener('hashchange', scheduleNavigationUpdate);
   updateNavigation();
 
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduceMotion.matches) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {threshold: 0.08, rootMargin: '0px 0px 24px 0px'});
+  const gallery = document.getElementById('activity-gallery');
+  const galleryToggle = document.getElementById('gallery-toggle');
+  if (gallery && galleryToggle) {
+    const wideGallery = window.matchMedia('(min-width: 761px)');
+    let paused = false;
 
-    reveals.forEach((element, index) => {
-      element.style.setProperty('--delay', `${(index % 4) * 65}ms`);
-      observer.observe(element);
+    function updateGallery() {
+      const canAnimate = wideGallery.matches && !reduceMotion.matches;
+      gallery.classList.toggle('is-animated', canAnimate);
+      gallery.classList.toggle('is-paused', paused);
+      galleryToggle.hidden = !canAnimate;
+      galleryToggle.textContent = paused ? 'Putar galeri' : 'Jeda galeri';
+    }
+
+    galleryToggle.addEventListener('click', () => {
+      paused = !paused;
+      updateGallery();
     });
-  } else {
-    reveals.forEach((element) => element.classList.add('show'));
+    wideGallery.addEventListener('change', updateGallery);
+    reduceMotion.addEventListener('change', updateGallery);
+    updateGallery();
+
+    const dialog = document.getElementById('gallery-dialog');
+    if (typeof dialog?.showModal === 'function') {
+      const figure = document.getElementById('gallery-figure');
+      const caption = document.getElementById('gallery-caption');
+      let galleryTrigger;
+      gallery.addEventListener('click', event => {
+        const trigger = event.target.closest('a.activity-card');
+        if (!trigger || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        galleryTrigger = trigger;
+        const image = trigger.querySelector('img').cloneNode();
+        image.loading = 'eager';
+        caption.textContent = trigger.dataset.title;
+        figure.insertBefore(image, caption);
+        if (gallery.classList.contains('is-animated') && !paused) {
+          paused = true;
+          updateGallery();
+        }
+        dialog.showModal();
+      });
+      dialog.addEventListener('close', () => {
+        figure.querySelector('img')?.remove();
+        galleryTrigger?.focus({preventScroll: true});
+      });
+    }
   }
 })();

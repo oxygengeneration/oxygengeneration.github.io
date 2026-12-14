@@ -1,0 +1,26 @@
+name = "oxygen-assistant"
+main = "assistant.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+PROVIDER = "disabled"
+ALLOWED_ORIGINS = "https://oxygenreaction.github.io"
+DAILY_LIMIT = "100"
+WORKERS_AI_MODEL = ""
+OPENAI_MODEL = ""
+
+[ai]
+binding = "AI"
+
+[[ratelimits]]
+name = "CHAT_RATE"
+namespace_id = "23001"
+simple = { limit = 6, period = 60 }
+
+[[durable_objects.bindings]]
+name = "DAILY_QUOTA"
+class_name = "DailyQuota"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DailyQuota"]

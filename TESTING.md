@@ -1,0 +1,106 @@
+# Pengujian OxyGen
+
+## Pemeriksaan otomatis
+
+Prasyaratnya Windows PowerShell dan Microsoft Edge yang sudah terpasang. Runner juga menerima Chrome melalui parameter `-Browser` dengan jalur lengkap menuju executable. Dari root repositori, jalankan:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\verify.ps1
+```
+
+Opsi eksekusi berlaku untuk proses PowerShell tersebut. Runner membuka server HTTP pada loopback dengan port sementara dan menjalankan browser headless dengan profil sementara di bawah `tests/`. Browser menjalankan mode normal dan pengurangan animasi. Profil dan server dibersihkan saat runner berakhir. Tidak diperlukan npm, paket tambahan, atau koneksi internet.
+
+Pemeriksaan meliputi struktur dasar HTML, ID dan target kontrol, sintaks skrip, skema dan slug JSON, aset, anchor, rute katalog, kategori, pencarian, detail layanan, Action Finder, isi Blob unduhan, tautan checklist, draf email, respons katalog bermasalah, beranda tanpa JavaScript, simulasi skrip utama gagal, dropdown, galeri, drawer, dan lebar layout. Pemeriksaan struktur HTML menggunakan DOM browser dan aturan proyek.
+
+## Dark Glassmorphism Oxy AI
+
+Edge headless meluluskan 47 pemeriksaan pada mode normal dan 47 pada mode pengurangan animasi.
+
+Pemeriksaan tampilan Edge headless memakai viewport 1440 dan 390 piksel. Pemeriksaan mencakup batas panel, radius 18 piksel, blur dan saturasi, tipografi judul, durasi transisi 250 ms, preferensi pengurangan gerak, dan pengembalian fokus saat panel ditutup. Warna header situs dibandingkan sebelum dan setelah panel dibuka untuk memeriksa pemisahan tema.
+
+Pada perhitungan komposisi di atas latar putih, teks utama pada panel mencapai sekitar 9,65:1 dan teks sekunder pada lapisan disclaimer mencapai 5,43:1. Bubble pengguna memakai teks putih untuk rasio sekitar 4,96:1 terhadap `#087F65`. Fallback CSS menyediakan warna solid di luar blok dukungan backdrop-filter.
+
+## Oxy AI pada 13 Desember 2026
+
+Edge headless meluluskan 46 pemeriksaan dalam mode normal dan 46 dalam mode pengurangan animasi. Pengujian mencakup panel di seluruh halaman publik, kecocokan viewport ponsel, fokus dan Escape, pertanyaan cepat, indikator pencarian, bahasa Indonesia dan Inggris, sumber resmi, penolakan klaim tanpa sumber, salin, riwayat sesi lintas halaman, dan reset.
+
+Worker diuji melalui simulasi permintaan di browser. Cakupannya meliputi allowlist origin, preflight, mode nonaktif, batas karakter dan ukuran request, rate limit, penolakan Turnstile, pembatas kuota harian, penolakan keluaran bebas, serta pemilihan sumber dengan adapter Workers AI dan OpenAI. Pengujian ini tidak memanggil layanan asli. Validasi Turnstile, binding Worker, dan model melalui akun Cloudflare atau OpenAI masih menunggu konfigurasi dan persetujuan.
+
+## Pengujian setelah pembersihan struktur pada 13 Desember 2026
+
+- Edge headless meluluskan seluruh 42 pemeriksaan dalam mode normal dan 42 dalam mode pengurangan animasi.
+- Pemeriksaan rute, gambar, unduhan, katalog, header saat scroll, keyboard, responsivitas, dan fallback tetap lulus. Tidak ditemukan referensi aktif ke delapan salinan root yang dihapus. Katalog aktif dan checklist dimuat dari jalur utamanya.
+- Jumlah dan nama file yang dihapus cocok dengan daftar delapan pasangan identik. `git diff --check` lulus. Pengujian berjalan melalui HTTP loopback.
+
+## Penyempurnaan header dan hero pada 13 Desember 2026
+
+Edge headless meluluskan 42 pemeriksaan dalam mode normal dan 42 dalam mode pengurangan animasi. Pemeriksaan memakai posisi scroll aktual dan event sintetis pada iframe agar hasil stabil. Tangkapan layar memperlihatkan hasil pada posisi awal dan setelah scroll.
+
+Suite memeriksa keadaan transparan sebelum ambang, perubahan antara 49 dan 55 piksel, blur 14 piksel, durasi transisi 300 ms, pengembalian state saat kembali ke atas, dan posisi hero serta tinggi header yang tetap. Kasus tersebut dijalankan pada beranda dan hub di lebar 1440 dan 390 piksel. Halaman Tentang dan Privasi diperiksa dengan latar terang dan teks gelap.
+
+Kontras minimum teks putih terhadap titik gradasi header awal adalah 6,92:1. Sesudah scroll, kontras minimumnya 5,04:1 dengan asumsi latar putih penuh di balik lapisan semi-transparan. Pengukuran ini menghitung pasangan token warna dan komposisi transparansi.
+
+| Viewport | Sebelum scroll | Sesudah scroll 110 piksel |
+|---|---|---|
+| Desktop 1440 × 1000 | [Sebelum](docs/header-desktop-before.png) | [Sesudah](docs/header-desktop-after.png) |
+| Ponsel 390 × 850 | [Sebelum](docs/header-mobile-before.png) | [Sesudah](docs/header-mobile-after.png) |
+
+## Hasil V2.3 sebelum penyempurnaan header pada 13 Desember 2026
+
+Edge headless meluluskan 39 pemeriksaan pada mode animasi normal dan 39 pada mode pengurangan animasi. Pengujian tetap mencakup seluruh rute katalog, fallback, dan layout pada viewport 360–1920 piksel. Pemeriksaan baru memastikan Outfit dan Plus Jakarta Sans berhasil dimuat dari WOFF2 lokal dengan bobot yang sesuai, header beranda dan katalog ponsel tetap sticky setelah scroll, serta Escape mengembalikan fokus ke tombol dropdown dengan outline yang terlihat. Render nominal tidak mencatat exception JavaScript, promise rejection, atau panggilan `console.error` dari kode situs.
+
+| Pasangan warna yang diuji | Rasio kontras |
+|---|---|
+| Teks navigasi terhadap tiga titik gradasi, dengan asumsi latar hitam di balik header transparan | 11,15:1–11,86:1 |
+| Cincin fokus gelap terhadap tiga titik gradasi pada asumsi yang sama | 7,47:1–7,94:1 |
+| CTA putih di atas Forest | 9,72:1 |
+| Teks gelap di atas Lime | 9,62:1 |
+| Teks sekunder di atas latar utama | 7,37:1 |
+| Teks terang terhadap titik paling terang gradasi gelap hero dan footer | 8,07:1 |
+
+| Viewport | Sebelum · V2.2 | Sesudah · V2.3 |
+|---|---|---|
+| Desktop 1440 × 1000 | [Sebelum](docs/v2.2-desktop.png) | [Sesudah](docs/v2.3-desktop.png) |
+| Ponsel 390 × 850 | [Sebelum](docs/v2.2-mobile.png) | [Sesudah](docs/v2.3-mobile.png) |
+
+Rasio dihitung untuk kombinasi token yang tercantum. Pemeriksaan perangkat fisik, browser selain Edge, dan pembaca layar belum dijalankan untuk V2.3.
+
+## Hasil V2.2 pada 13 Desember 2026
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Edge headless, animasi normal | 37 lulus, 0 gagal |
+| Edge headless, pengurangan animasi | 37 lulus, 0 gagal |
+| Layout beranda, katalog dan halaman Tentang | Lebar yang diminta 360, 390, 768, 1024, 1366, 1440, dan 1920 piksel diperiksa; suite juga menggunakan 820 dan 1280 piksel untuk alur menu |
+| Rute dan SEO | Semua bagian hub, seluruh detail katalog, 14 URL sitemap, canonical, robots, dan halaman statis lulus |
+| Aset | Referensi HTTP lokal lulus. Lima WebP baru diperiksa ukuran pikselnya melalui header file |
+| Runtime | Tidak ada exception JavaScript pada pengujian render nominal. Log internal Edge untuk fitur browser yang memakai jaringan eksternal muncul karena suite mengisolasi akses ke loopback |
+| Git dan dokumentasi | `git diff --check` serta tautan dokumentasi lokal yang diperiksa lulus |
+
+Screenshot diambil dengan opsi `-Screenshots` dan ditinjau sebagai cuplikan area awal beranda. [Desktop 1440 × 1000](docs/v2.2-desktop.png) · [Ponsel 390 × 850](docs/v2.2-mobile.png)
+
+Validasi visual pada perangkat nyata, pembaca layar, pengiriman email, dan GitHub Pages untuk V2.2 belum dijalankan.
+
+## Hasil historis V2.1 pada 13 Desember 2026
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Edge headless, preferensi animasi normal | 22 lulus, 0 gagal |
+| Edge headless, preferensi pengurangan animasi | 22 lulus, 0 gagal |
+| Lebar viewport beranda | 1280, 820, dan 390 piksel lulus pemeriksaan lebar layout |
+| Lebar viewport katalog | 820 dan 390 piksel lulus pemeriksaan lebar layout |
+| Pemeriksaan whitespace Git | `git diff --check` lulus |
+
+Percobaan awal menunjukkan fokus dapat tertunda karena transisi visibilitas. Pengujian akhir lulus setelah transisi visibilitas dilepas dan transisi dimatikan sepenuhnya pada mode pengurangan animasi. Pemeriksaan tautan dokumen dijalankan lewat HTTP loopback agar sesuai dengan cara situs dihosting.
+
+## Pemeriksaan manual sebelum rilis
+
+1. Pada desktop, jalankan navigasi dengan Tab, Shift+Tab, Enter, Space, panah, dan Escape. Pastikan fokus terlihat dan urutannya wajar. Uji drawer pada tablet dan ponsel.
+2. Periksa beranda dan katalog pada perangkat nyata serta saat zoom. Tinjau keterbacaan menu, pemotongan foto, kontras, dan area sentuh. Uji juga dengan pembaca layar.
+3. Jeda dan putar galeri. Aktifkan pengurangan animasi dari sistem dan periksa bahwa galeri dapat digeser tanpa gerakan otomatis.
+4. Buka draf konsultasi dan relawan pada aplikasi email terpasang. Periksa alamat, subjek, isi draf, dan perilaku tanpa aplikasi email. Situs ini menggunakan `mailto:` dan tidak mengirim pesan dari server.
+5. Klik checklist dan unduh rekomendasi Action Finder. Pastikan aplikasi dan browser perangkat dapat membuka file. Periksa tujuan dan status publik setelah deployment mendapat persetujuan.
+
+## Batas cakupan
+
+Suite menggunakan DOM, peristiwa keyboard sintetis, dan viewport iframe, bukan pemeriksaan visual atau perangkat fisik. Validasi HTML belum menggunakan validator kesesuaian HTML5 lengkap. Unduhan rekomendasi diperiksa pada tahap pembuatan file dan tautan, tanpa menyimpan file unduhan. Pengiriman email dan penggunaan URL lama oleh pihak luar belum diverifikasi.

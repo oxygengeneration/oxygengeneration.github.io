@@ -9,3 +9,16 @@ Versi ini tidak memiliki backend/admin. Kontak membuka draf email, tidak menyimp
 ## Development
 
 Website OxyGen terintegrasi dengan Visual Studio Code dan GitHub.
+
+Untuk preview, buka `index.html` dengan Live Server pada folder proyek. Untuk QA dan alur persetujuan rilis, lihat [TESTING.md](TESTING.md) dan [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md).
+
+Oxy AI tersedia di tombol mengambang dan `ai-assistant.html`. Untuk mode FAQ lokal atau konfigurasi provider opsional, lihat [AI_SETUP_GUIDE.md](AI_SETUP_GUIDE.md).
+
+| Yang ingin diubah | Lokasi |
+|---|---|
+| Logo dan favicon | `Logo-o2.png` dirujuk oleh header dan favicon. Pertahankan kedua logo dan perbarui referensi lintas halaman bila jalur tayang berubah. |
+| Warna dan tipografi | Token V2.2 di `editorial.css`; komponen dasar di `style.css` dan `extra.css`. |
+| Hero dan foto program | Hero dan kartu beranda di `index.html`, gambar program katalog di `data/content.json`. Ikuti [IMAGE_GUIDE.md](IMAGE_GUIDE.md). |
+| Layanan, keahlian, portofolio, artikel, dan publikasi | `data/content.json` menggunakan `kind` serta `slug` untuk menentukan rute. Foto asli untuk portofolio tetap berada di `assets/`. |
+| Kontak dan privasi | Draf email di `hub.js`, tautan kontak cadangan di HTML, kebijakan di `privacy.html`. |
+| Metadata dan indeks | [SEO_GUIDE.md](SEO_GUIDE.md). |

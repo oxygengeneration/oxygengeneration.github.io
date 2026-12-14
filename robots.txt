@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /tests/
+Sitemap: https://oxygenreaction.github.io/sitemap.xml
