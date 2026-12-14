@@ -214,8 +214,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
   letter-spacing: .015em;
 }
 .hero-copy .eyebrow { color: var(--accent); }
-.hero-visual { margin: 0; border: 0; border-radius: var(--edge-radius); box-shadow: none; }
-.hero-visual img { width: 100%; height: auto; max-height: 400px; aspect-ratio: 3 / 2; object-fit: cover; }
+.hero-visual { margin: 0; border: 0; border-radius: var(--edge-radius); box-shadow: none; overflow: visible; }
+.hero-visual img { width: 100%; height: auto; max-height: 400px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: inherit; }
 .hero-visual figcaption, .editorial-program figcaption {
   background: var(--cream);
   color: var(--muted);
@@ -397,17 +397,21 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
   padding-block: 1.4rem;
   background: radial-gradient(ellipse at 82% 70%, var(--hero-glow), transparent 48%), var(--hero-gradient);
 }
-.hero-section::after {
+.hero-visual::after {
   content: "";
   position: absolute;
-  inset: 0 auto 0 1%;
-  width: min(36%, 340px);
-  z-index: -1;
-  background: url("assets/original/oxygen-dua-daun.png") center / 160% auto no-repeat;
-  filter: grayscale(1) contrast(4);
+  top: -2.5rem;
+  right: -1rem;
+  width: min(42%, 220px);
+  aspect-ratio: 1.15;
+  background: url("assets/original/oxygen-dua-daun.png") 60% 40% / 164% auto no-repeat;
+  filter: grayscale(1) contrast(8);
   mix-blend-mode: screen;
-  opacity: .07;
+  opacity: .16;
   pointer-events: none;
+}
+@media (max-width: 900px) {
+  .hero-visual::after { top: -1.1rem; right: -.7rem; width: min(35%, 148px); }
 }
 .hub-hero nav { font-size: .8rem; color: #d4f6e4; }
 .hub-hero .container { position: relative; padding-right: 92px; }

@@ -1,5 +1,9 @@
 # Riwayat perubahan OxyGen
 
+## 14 Desember 2026 — Rilis aksen daun beranda
+
+- Memindahkan motif transparan dari belakang judul ke sudut kanan atas foto hutan. Edge headless lulus dalam mode normal dan pengurangan gerak. Posisi dan kontras diperiksa di Live Server pada desktop dan simulasi ponsel. Belum diuji pada perangkat fisik.
+
 ## Rilis GitHub Pages 14 Desember 2026
 
 - Menggabungkan perubahan desain, katalog, logo dan Oxy AI lokal yang dirinci dalam catatan pengembangan di bawah. Integrasi penyedia AI eksternal tetap nonaktif.
