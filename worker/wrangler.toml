@@ -4,7 +4,7 @@ compatibility_date = "2026-01-01"
 
 [vars]
 PROVIDER = "disabled"
-ALLOWED_ORIGINS = "https://oxygenreaction.github.io"
+ALLOWED_ORIGINS = "https://oxygengeneration.github.io"
 DAILY_LIMIT = "100"
 WORKERS_AI_MODEL = ""
 OPENAI_MODEL = ""

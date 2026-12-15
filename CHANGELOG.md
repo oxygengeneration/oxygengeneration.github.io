@@ -1,5 +1,11 @@
 # Riwayat perubahan OxyGen
 
+## 15 Desember 2026 — Migrasi alamat situs
+
+- Perbarui URL publik ke https://oxygengeneration.github.io/ pada metadata SEO, artikel, RSS, sitemap, robots.txt, generator, konfigurasi CORS Oxy AI, pengujian dan dokumentasi.
+- Uji Node serta Chrome headless dengan Insights lulus dalam mode normal dan pengurangan animasi. Pemeriksaan target lokal dan pemindaian pola kredensial umum tidak menemukan masalah.
+- Pengujian tidak mencakup perangkat fisik, menu berbagi OS, seluruh layanan eksternal atau penerapan Worker Cloudflare. Pemindaian pola tidak menjamin semua jenis rahasia terdeteksi.
+
 ## 15 Desember 2026 — Pencarian di navigasi beranda
 
 - Ikon pencarian memakai SVG. Tombol tema, cari, dan menu berukuran 44 × 44 piksel. Pada layar hingga 360 piksel, teks pendamping di bawah nama OxyGen disembunyikan.

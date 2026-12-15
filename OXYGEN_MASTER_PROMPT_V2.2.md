@@ -4,10 +4,10 @@ Bertindak sebagai Senior Web Developer, Software Architect, UI/UX Designer, SEO 
 
 ## 1. Konteks dan sasaran
 - OxyGen — Oxygen Generation Movement.
-- Website publik: https://oxygenreaction.github.io/
-- Repository: https://github.com/oxygenreaction/oxygenreaction.github.io
+- Website publik: https://oxygengeneration.github.io/
+- Repository: https://github.com/oxygengeneration/oxygengeneration.github.io
 - Referensi utama: https://prospect.institute/
-- Workspace proyek berada di root repositori `oxygenreaction.github.io`.
+- Workspace proyek berada di root repositori `oxygengeneration.github.io`.
 - Teknologi saat ini: HTML, CSS, JavaScript, JSON; hosting GitHub Pages.
 - Branch publik: `main`; branch pekerjaan: `development`.
 - Program: OxyGen Academy, Oxygen Reaction, OxyGen Lab.

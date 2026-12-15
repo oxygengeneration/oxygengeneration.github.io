@@ -185,7 +185,7 @@ async function verify() {
   });
   await run('Oxy AI Worker menolak permintaan tidak sah dan memverifikasi kandidat', async () => {
     const {default: worker, DailyQuota} = await import('../worker/assistant.js');
-    const origin = 'https://oxygenreaction.github.io';
+    const origin = 'https://oxygengeneration.github.io';
     const env = {
       PROVIDER: 'cloudflare', WORKERS_AI_MODEL: 'mock-model', TURNSTILE_SECRET: 'mock',
       ALLOWED_ORIGINS: origin, DAILY_LIMIT: '2',
@@ -221,7 +221,7 @@ async function verify() {
         return Response.json({success: false});
       };
       check((await worker.fetch(request(data), env)).status === 403, 'Turnstile gagal tidak ditolak');
-      window.fetch = async () => Response.json({success: true, hostname: 'oxygenreaction.github.io', action: 'oxy_ai'});
+      window.fetch = async () => Response.json({success: true, hostname: 'oxygengeneration.github.io', action: 'oxy_ai'});
       check((await worker.fetch(request({...data, question: 'Give statistics'}), env)).status === 200 && storage.size === 0, 'Pertanyaan tanpa sumber memakai kuota');
       const assisted = await (await worker.fetch(request(data), env)).json();
       check(assisted.mode === 'assisted' && assisted.id === 'programs', 'Pilihan sumber valid ditolak');
@@ -233,7 +233,7 @@ async function verify() {
       storage.clear();
       window.fetch = async (url, options) => {
         if (String(url).startsWith('https://challenges.cloudflare.com/')) {
-          return Response.json({success: true, hostname: 'oxygenreaction.github.io', action: 'oxy_ai'});
+          return Response.json({success: true, hostname: 'oxygengeneration.github.io', action: 'oxy_ai'});
         }
         check(url === 'https://api.openai.com/v1/responses', 'Endpoint alternatif tidak sesuai');
         const sent = JSON.parse(options.body);
@@ -388,14 +388,14 @@ async function verify() {
     const seen = new Set();
     for (const loc of sitemap.getElementsByTagName('loc')) {
       const url = new URL(loc.textContent);
-      check(url.origin === 'https://oxygenreaction.github.io' && !seen.has(url.href), 'URL sitemap tidak valid atau ganda');
+      check(url.origin === 'https://oxygengeneration.github.io' && !seen.has(url.href), 'URL sitemap tidak valid atau ganda');
       seen.add(url.href);
       const doc = await frame(url.pathname.slice(1) + url.search);
       const canonical = await waitFor(() => doc.querySelector('link[rel=canonical]'));
       check(canonical.href === url.href && !doc.querySelector('meta[name=robots]')?.content.includes('noindex'), 'Rute sitemap tidak layak diindeks ' + url.href);
       fixtures.replaceChildren();
     }
-    check(seen.size > 3 && (await read('robots.txt')).includes('Sitemap: https://oxygenreaction.github.io/sitemap.xml'), 'Sitemap tidak ditemukan dari robots');
+    check(seen.size > 3 && (await read('robots.txt')).includes('Sitemap: https://oxygengeneration.github.io/sitemap.xml'), 'Sitemap tidak ditemukan dari robots');
   });
   await run('render nominal tanpa exception JavaScript', async () => {
     const errors = '<script>window.renderErrors = []; console.error = (...args) => window.renderErrors.push(args.join(" ")); window.addEventListener("error", e => window.renderErrors.push(e.message)); window.addEventListener("unhandledrejection", e => window.renderErrors.push(String(e.reason)));<\/script>';

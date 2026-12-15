@@ -52,7 +52,7 @@ try {
   assert.equal(schema.url,schema.mainEntityOfPage);
   assert(detail.includes('property="og:image:alt"') && detail.includes('property="article:published_time"'));
   assert.equal(schema['@type'],'Article');
-  assert.equal(schema.mainEntityOfPage,'https://oxygenreaction.github.io/insights/test.html');
+  assert.equal(schema.mainEntityOfPage,'https://oxygengeneration.github.io/insights/test.html');
   assert(detail.includes('property="og:url" content="'+schema.mainEntityOfPage+'"'));
   assert.equal(JSON.parse(read('data/articles.json'))[0].path,'insights/test.html');
   for (const f of ['feed.xml','sitemap.xml','insights.html']) assert(read(f).includes('insights/test.html'));

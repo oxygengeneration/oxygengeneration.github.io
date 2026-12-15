@@ -13,7 +13,7 @@ if (process.argv[2]==='--new') {
 }
 check(process.argv.length===2 || (process.argv.length===3 && ['--demo','--review'].includes(process.argv[2])),'Opsi build tidak dikenal');
 
-const site = 'https://oxygenreaction.github.io/';
+const site = 'https://oxygengeneration.github.io/';
 const review = process.argv.includes('--review');
 const demo = review || process.argv.includes('--demo');
 const folder = review ? 'preview-activities/' : demo ? 'preview-insights/' : 'insights/';

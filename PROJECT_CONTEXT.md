@@ -2,8 +2,8 @@
 
 OxyGen — Oxygen Generation Movement berfokus pada edukasi dan aksi lingkungan. Situs memperkenalkan gerakan, mempublikasikan dokumentasi dan materi, serta menyediakan jalur kolaborasi bagi sekolah, kampus, komunitas, dan organisasi.
 
-- Situs publik [OxyGen](https://oxygenreaction.github.io/)
-- Repositori [oxygenreaction/oxygenreaction.github.io](https://github.com/oxygenreaction/oxygenreaction.github.io)
+- Situs publik [OxyGen](https://oxygengeneration.github.io/)
+- Repositori [oxygengeneration/oxygengeneration.github.io](https://github.com/oxygengeneration/oxygengeneration.github.io)
 - Hosting GitHub Pages dari root, dengan `.nojekyll` dan tanpa proses build.
 - Teknologi HTML, CSS, JavaScript, dan JSON.
 - Program utama OxyGen Academy, Oxygen Reaction, dan OxyGen Lab.

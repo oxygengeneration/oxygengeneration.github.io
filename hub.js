@@ -176,7 +176,7 @@ function updateMetadata(title, description, route, indexable) {
   document.querySelector('meta[name="robots"]').content = indexable ? 'index,follow' : 'noindex,follow';
   const canonical = document.querySelector('link[rel="canonical"]');
   if (indexable) {
-    const url = new URL(route, 'https://oxygenreaction.github.io/').href;
+    const url = new URL(route, 'https://oxygengeneration.github.io/').href;
     const canonicalLink = canonical || el('link');
     canonicalLink.rel = 'canonical';
     canonicalLink.href = url;
