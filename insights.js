@@ -121,7 +121,7 @@
     } catch { output.textContent = 'Penyimpanan lokal tidak tersedia.'; }
   };
   async function copy(text) {
-    try { await navigator.clipboard.writeText(text); output.textContent='Berhasil disalin.'; }
+    try { await navigator.clipboard.writeText(text); output.textContent='Berhasil disalin.'; return true; }
     catch { output.textContent='Salin secara manual — '+text; }
   }
   one('#copy').onclick=()=>copy(one('#citation').textContent);
@@ -130,7 +130,10 @@
   one('#share').onclick=async()=>{
     try {
       if (navigator.share) await navigator.share({title:document.title,url});
-      else await copy(url);
-    } catch(error) { if(error.name!=='AbortError') await copy(url); }
+      else if (!await copy(url)) return;
+    } catch(error) {
+      if (error.name==='AbortError' || !await copy(url)) return;
+    }
+    document.dispatchEvent(new Event('oxygen:article_share'));
   };
 })();

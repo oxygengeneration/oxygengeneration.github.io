@@ -1,5 +1,11 @@
 # Roadmap pengembangan OxyGen
 
+## Google Analytics 4 Standard — 16 Desember 2026
+
+- Rilis khusus Analytics dari main. Modul bersama, 12 halaman publik, templat artikel terbit, [11 event khusus](ANALYTICS_EVENTS.md), persetujuan dasar, pengaturan footer, kebijakan privasi dan batas biaya Rp0.
+- Chrome simulasi lulus untuk izin, penolakan, pencabutan, perubahan lintas konteks, sanitasi, tema, tombol Oxy AI, tampilan ponsel dan desktop. Tidak ada pengiriman ke properti produksi.
+- Menunggu pemeriksaan [pengaturan properti](GOOGLE_ANALYTICS_GUIDE.md) oleh pemilik, termasuk penonaktifan Enhanced Measurement. Verifikasi Realtime dan permintaan aktual memerlukan rilis yang disetujui. Tidak ada persetujuan untuk memublikasikan V2.5.
+
 ## V2.4 — Platform editorial
 
 - Selesai lokal di development — generator Markdown, enam templat, delapan kategori, arsip, halaman baca, pencarian, program, indeks publik untuk Oxy AI, RSS, sitemap. Lihat [laporan](LAPORAN_PENGEMBANGAN_V2.4.md).

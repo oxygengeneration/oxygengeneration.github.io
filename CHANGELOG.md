@@ -1,5 +1,13 @@
 # Riwayat perubahan OxyGen
 
+## 16 Desember 2026 — Rilis Analytics
+
+Uji rilis terpisah dari V2.5 meluluskan 118 pemeriksaan Chrome. Pengujian tambahan menggunakan pustaka Google asli dengan intersepsi lokal seluruh hit. Pengaturan global sebelum inisialisasi mencegah page_view ganda. Beranda, artikel, pencarian dan program masing-masing mengirim satu page_view ke pencegat. Tidak ditemukan teks simulasi privat pada payload. Pencabutan menghentikan pengukuran dan membersihkan cookie host serta domain. Penerimaan data pada dashboard Google belum diperiksa.
+
+- Integrasikan gtag.js melalui analytics.js dan dokumen kosong analytics-frame.html sesudah persetujuan. Batasi rute dan nilai event, nonaktifkan page_view otomatis, Google signals dan personalisasi iklan pada tag. Tambahkan kontrol cookie, pencabutan dan penjelasan di Kebijakan Privasi.
+- Tambahkan [panduan](GOOGLE_ANALYTICS_GUIDE.md), [kamus event](ANALYTICS_EVENTS.md), aturan ZERO COST DEVELOPMENT dan tests/analytics.mjs. Simulasi Chrome meluluskan 12 halaman serta 11 event. Hash verifikasi Google, sitemap dan robots tetap sama dengan awal tugas.
+- Batas pengujian mencakup pengaturan akun Enhanced Measurement, hit produksi, dampak jaringan nyata dan perangkat fisik. Tidak ada pengaktifan biaya.
+
 ## 15 Desember 2026 — Migrasi alamat situs
 
 - Perbarui URL publik ke https://oxygengeneration.github.io/ pada metadata SEO, artikel, RSS, sitemap, robots.txt, generator, konfigurasi CORS Oxy AI, pengujian dan dokumentasi.

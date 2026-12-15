@@ -194,6 +194,7 @@
           updateGallery();
         }
         dialog.showModal();
+        document.dispatchEvent(new Event('oxygen:gallery_open'));
       });
       function restoreGallery() {
         if (dialog.open || !galleryTrigger) return;

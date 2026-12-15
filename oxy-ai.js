@@ -175,6 +175,7 @@ function render() {
 
 function open(trigger) {
   lastFocus = trigger;
+  if (panel.hidden) document.dispatchEvent(new Event('oxygen:ai_chat_open'));
   panel.hidden = false;
   panel.inert = false;
   launch.hidden = true;
@@ -236,6 +237,7 @@ async function ask(text) {
   send.disabled = true;
   status.textContent = strings.loading;
   messages.push({role: 'user', text});
+  document.dispatchEvent(new Event('oxygen:ai_message_sent'));
   input.value = '';
   render();
   save();

@@ -510,3 +510,28 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
   .expertise-summary,.focus-grid { grid-template-columns: minmax(0, 1fr); }
   .expertise-summary figure,.detail figure { width: min(100%, 240px); }
 }
+
+/* Pilihan analitik nonmodal. Sisakan ruang untuk tombol Oxy AI. */
+#oxygen-consent {
+  position:fixed; z-index:1050; left:1rem; bottom:max(1rem,env(safe-area-inset-bottom));
+  width:min(23rem,calc(100vw - 2rem)); max-height:55dvh; overflow:auto;
+  padding:1rem; border-radius:1rem; background:#fff; color:#123b32; border:1px solid #91b6ab;
+  box-shadow:0 6px 30px #052b2526; font:500 .875rem/1.5 var(--font-body,sans-serif);
+}
+#oxygen-consent[hidden], body:has(.oxy-ai-panel:not([hidden])) #oxygen-consent {display:none}
+#oxygen-consent p {margin:.35rem 0 .8rem;color:inherit;font:inherit}
+#oxygen-consent a, .oxygen-cookie-settings {color:inherit;text-decoration:underline;text-underline-offset:.2em}
+#oxygen-consent div {display:flex;gap:.65rem}
+#oxygen-consent button, .oxygen-cookie-settings {cursor:pointer;font:inherit;min-height:44px}
+#oxygen-consent button {flex:1;background:#075946;color:white;border:1px solid currentColor;border-radius:.7rem;font-weight:700}
+#oxygen-consent button:hover {text-decoration:underline}
+#oxygen-consent strong {display:block;padding-right:2.25rem}
+#oxygen-consent .cookie-close {position:absolute;right:.4rem;top:.25rem;width:2.5rem;background:transparent;border:0;color:inherit;font-size:1.3rem}
+[data-theme="dark"] #oxygen-consent {background:#102e29;color:#effff8;border-color:#527d73}
+[data-theme="dark"] #oxygen-consent button[value] {background:#bfee86;color:#092d26}
+.oxygen-cookie-settings {display:block;background:none;border:0;margin:0 auto;padding:.5rem 1rem;font-size:.875rem}
+footer:not(.footer) .oxygen-cookie-settings {color:var(--text)}
+#oxygen-consent :focus-visible, .oxygen-cookie-settings:focus-visible {outline:3px solid #db901b;outline-offset:2px}
+@media(max-width:540px){
+  #oxygen-consent {bottom:calc(4.5rem + env(safe-area-inset-bottom));padding:.85rem}
+}

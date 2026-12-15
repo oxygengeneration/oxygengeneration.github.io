@@ -1,5 +1,22 @@
 # Pengujian OxyGen
 
+## GA4 Standard — 16 Desember 2026
+
+Uji rilis terpisah dari V2.5 meluluskan 118 pemeriksaan Chrome. Pengujian tambahan menggunakan pustaka Google asli dengan intersepsi lokal seluruh hit. Pengaturan global sebelum inisialisasi mencegah page_view ganda. Beranda, artikel, pencarian dan program masing-masing mengirim satu page_view ke pencegat. Tidak ditemukan teks simulasi privat pada payload. Pencabutan menghentikan pengukuran dan membersihkan cookie host serta domain. Penerimaan data pada dashboard Google belum diperiksa.
+
+Jalankan dari root setelah build publik dan demo, memakai Node 22.18 dan Chrome yang sudah tersedia.
+
+```powershell
+node tests/analytics.mjs "C:\Program Files\Google\Chrome\Application\chrome.exe"
+```
+
+Jika node tidak ada di PATH, gunakan `& 'C:\Program Files\Adobe\Adobe Photoshop 2026\node.exe' tests/analytics.mjs` pada komputer proyek. Tidak perlu npm. Runner membuka profil sementara Chrome, memblokir resolusi jaringan dan mengintersepsi permintaan untuk menyajikan berkas lokal pada origin simulasi. Pustaka Google diganti skrip cookie uji. Tidak ada data uji yang dikirim ke GA4.
+
+- Periksa tepat satu referensi modul per halaman publik, lima artikel, generator tanpa tag pada demo dan review, localhost, admin, Studio dan draf. Modul memeriksa origin produksi, sehingga banner memang tidak muncul di Live Server.
+- Periksa lebar 360, 390 dan 1440 dalam dua tema, tampilan banner saat Oxy AI terbuka, tutup tanpa keputusan, Terima, Tolak, pilihan tersimpan, pencabutan lewat footer dan perubahan penyimpanan dari konteks browser lain.
+- Periksa tidak adanya frame dan pustaka sebelum persetujuan, jumlah permintaan tag sesudahnya, cookie simulasi, empat jenis consent, ID tujuan, satu page_view per dokumen, 11 event, parameter uji privat, referrer kosong, galat runtime dan konsol. Navigasi, Web Share dan komunikasi Google diuji dengan simulasi.
+- Hasil lokal lulus. Pemeriksaan performa mencakup pemuatan defer, ukuran modul dan permintaan jaringan yang dipicu. Tidak ada skor Lighthouse atau estimasi dampak pustaka Google asli. Jalankan juga pengujian situs di bawah. Setelah izin publikasi, ikuti pemeriksaan produksi dan pengaturan Enhanced Measurement di [panduan](GOOGLE_ANALYTICS_GUIDE.md).
+
 ## Halaman artikel lengkap
 
 Gunakan perintah V2.4 dengan opsi `-Insights -Screenshots` di bawah. Runner juga menangkap seluruh halaman contoh dari header hingga footer di `docs/v2.4-story-full-*.png`. Frame diperpanjang untuk mengambil seluruh isi dan bilah progres merepresentasikan area yang terlihat dalam frame tersebut.

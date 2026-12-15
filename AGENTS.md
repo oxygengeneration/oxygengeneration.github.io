@@ -10,6 +10,12 @@ Rujukan ruang lingkup V2.2 tersedia di [OXYGEN_MASTER_PROMPT_V2.2.md](OXYGEN_MAS
 - Jalankan pemeriksaan di `TESTING.md` setelah perubahan dan catat keterbatasan pengujian serta perubahan yang relevan di `CHANGELOG.md`.
 - Minta persetujuan sebelum memasang dependensi. Gunakan bahasa Indonesia untuk laporan proyek.
 
+## ZERO COST DEVELOPMENT
+
+- Anggaran operasional pengembangan dan analitik adalah Rp0. Gunakan fitur gratis tanpa kartu kredit, akun penagihan atau langganan premium. Jika biaya atau batas gratis tidak dapat dipastikan, jangan aktifkan layanan tersebut. Lanjutkan pekerjaan lokal yang independen.
+- Untuk analitik gunakan hanya Google Analytics 4 Standard dan Google Tag langsung. Jangan aktifkan Analytics 360, Google Ads, BigQuery berbayar, API berbayar, billing atau integrasi yang meminta metode pembayaran.
+- Pertahankan persetujuan Basic Consent Mode, pengecualian lingkungan lokal dan draf, serta pembatasan data pribadi. Uji dengan simulasi tanpa mengirim event pengujian ke properti produksi.
+
 ## Stok foto dan struktur aset
 
 - Stok foto boleh digunakan sebagai aset visual sementara selama pengembangan dan redesign. Pilihan desain dapat mencakup foto dokumentasi OxyGen yang berizin serta stok foto gratis berkualitas tinggi.

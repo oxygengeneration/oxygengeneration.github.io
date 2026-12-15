@@ -20,6 +20,7 @@
   toggle.addEventListener('click', () => {
     choice = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     applyTheme();
+    document.dispatchEvent(new Event('oxygen:theme_change'));
     try { localStorage.setItem('oxygen-theme', choice); } catch {}
   });
   media.addEventListener('change', applyTheme);

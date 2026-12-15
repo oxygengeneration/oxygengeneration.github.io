@@ -31,6 +31,7 @@ ${a.tags.map(tag=>`<meta property="article:tag" content="${e(tag)}">`).join('\n'
 <link rel="icon" href="${p}Logo-o2.png"><link rel="alternate" type="application/rss+xml" title="OxyGen Insights" href="${p}feed.xml">
 ${['style','extra','editorial','insights','oxy-ai'].map(x=>`<link rel="stylesheet" href="${p}${x}.css">`).join('\n')}
 <script defer src="${p}header.js"></script><script defer src="${p}insights.js"></script>
+${demo?'':`<script defer src="${p}analytics.js"></script>`}
 <script type="module" src="${p}oxy-ai.js"></script>
 </head>
 <body class="journal ${a?'reader ':''}has-dark-hero">
