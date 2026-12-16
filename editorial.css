@@ -568,3 +568,16 @@ footer:not(.footer) .oxygen-cookie-settings {color:var(--text)}
 @media(max-width:540px){
   #oxygen-consent {bottom:calc(4.5rem + env(safe-area-inset-bottom));padding:.85rem}
 }
+
+/* Navigasi utama dan Insights */
+.dropdown-wrap .mega-menu{width:min(272px,90vw);padding-top:8px}
+.dropdown-wrap .mega-grid{background:rgb(8 75 62 / 94%);backdrop-filter:blur(18px);border:1px solid #ffffff54;border-radius:.7rem;padding:.38rem;box-shadow:0 10px 22px #05251c30}
+.dropdown-wrap .mega-item{display:flex;align-items:center;gap:.65rem;padding:.6rem .68rem;border-radius:.42rem;color:#fff}
+.dropdown-wrap .mega-item h4{font-size:.86rem;line-height:1.4;margin:0;color:inherit}
+.dropdown-wrap .mega-item::before{content:"";width:16px;height:16px;flex:none;background:var(--lime);mask:var(--symbol,url("assets/icons/oxygen-mark.svg")) center/contain no-repeat}
+.dropdown-wrap .mega-item:is(:hover,:focus-visible){background:#ffffff24;color:white;outline-color:var(--lime)}
+.dropdown-button[aria-expanded=true] span{color:var(--lime)}
+.dropdown-wrap .mega-item:nth-child(4n+1){--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 8l11-5 11 5-11 5zM5 10v7l7 4 7-4v-7' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E")}
+.dropdown-wrap .mega-item:nth-child(4n+2){--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9h5l12-5v16L8 15H3zM8 15l2 6H6l-2-6' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E")}
+.dropdown-wrap .mega-item:nth-child(4n+3){--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 19h18M5 16v-4h3v4m3 0V8h3v8m3 0V4h3v12' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E")}
+.dropdown-wrap .mega-item:nth-child(4n+4){--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E")}

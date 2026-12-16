@@ -10,12 +10,15 @@
   const pages = new Map([
     ['/', 'Beranda'], ['/index.html', 'Beranda'], ['/privacy.html', 'Privasi'],
     ['/about.html', 'Tentang'], ['/ai-assistant.html', 'Oxy AI'], ['/404.html', '404'],
-    ['/insights.html', 'Insights'], ['/hub.html', 'Katalog']
+    ['/insights.html', 'Insights'], ['/hub.html', 'Katalog'], ['/research.html', 'Portal ilmiah']
   ]);
   const path = location.pathname === '/index.html' ? '/' : location.pathname;
   const slug = document.querySelector('article.reading[data-slug]')?.dataset.slug;
   const article = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug || '') &&
     path === '/insights/'+slug+'.html' && document.querySelector('link[rel=canonical]')?.href === site+path;
+  const science = document.querySelector('article.rp-paper[data-science]')?.dataset.science;
+  if (/^[a-z0-9]+(-[a-z0-9]+)*$/.test(science || '') && path === '/research/'+science+'.html' &&
+      document.querySelector('link[rel=canonical]')?.href === site+path) pages.set(path,'Publikasi ilmiah');
   if (!article && !pages.has(path)) return;
 
   const sections = ['services','programs','expertise','partnership','publications','projects','news',
