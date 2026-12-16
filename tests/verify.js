@@ -651,12 +651,15 @@ async function verify() {
       check(hubDoc.documentElement.scrollWidth <= width, 'Katalog melampaui viewport');
     });
   }
-  for (const width of [360, 768, 1024, 1366, 1440, 1920]) {
+  for (const width of [360, 390, 768, 1024, 1366, 1440, 1920]) {
     await run('lebar halaman pada ' + width + ' px', async () => {
       for (const path of ['index.html', 'hub.html?section=programs', 'about.html']) {
         const doc = await frame(path, {width});
         if (path.startsWith('hub')) await waitFor(() => doc.querySelector('.hub-card'));
-        check(doc.documentElement.scrollWidth <= width, path + ' melampaui viewport');
+        for (const theme of ['light', 'dark']) {
+          doc.documentElement.dataset.theme = theme;
+          check(doc.documentElement.scrollWidth <= width, path + ' melampaui viewport ' + theme);
+        }
       }
     });
   }
