@@ -327,6 +327,29 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 .contact-card { border-radius: var(--edge-radius); background: var(--cream); }
 .contact-actions { display: grid; gap: .75rem; align-items: start; }
 .footer-bottom a { margin-bottom: 0; }
+.footer a.redaksi-login {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding-left: 1.5em;
+  font-weight: 600;
+}
+.redaksi-login::before, .redaksi-login::after {
+  content: "";
+  position: absolute;
+  border: 1.5px solid currentColor;
+  box-sizing: border-box;
+}
+.redaksi-login::before {
+  left: .05em; top: calc(50% - .18em);
+  width: 1em; height: .78em; border-radius: .18em;
+}
+.redaksi-login::after {
+  left: .23em; top: calc(50% - .61em);
+  width: .64em; height: .43em; border-bottom: 0; border-radius: .4em .4em 0 0;
+}
+.footer .redaksi-login:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
 
 .has-dark-hero:has(.hub-hero) { background-size: 100% 9rem; }
 .hub-hero h1 { overflow-wrap: anywhere; }
