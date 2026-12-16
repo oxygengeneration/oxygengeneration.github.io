@@ -193,14 +193,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
   background:transparent; box-shadow:none; color:var(--text);
 }
 #latest-articles img {
-  display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover;
+  display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover;
   border-radius:1rem; margin-bottom:1rem;
 }
 #latest-articles a[href$="/catatan-laboratorium.html"] img { object-position:center 70%; }
 #latest-articles small { color:var(--primary-2); font-weight:750; }
 #latest-articles h3 { margin:.45rem 0; font:700 clamp(1.125rem,1.45vw,1.35rem)/1.22 var(--font-display); }
 #latest-articles p { max-width:72ch; margin:0 0 .65rem; color:var(--muted); }
-#latest-articles time { margin-right:1.25rem; font-size:.85rem; color:var(--muted); }
+#latest-articles time { display:block; margin-bottom:1rem; font-size:.85rem; color:var(--muted); }
 #latest-articles .feature-card:is(:hover,:focus-visible) h3 { text-decoration:underline; text-underline-offset:.15em; }
 @media(max-width:640px) {
   #latest-articles .section-top { align-items:flex-start; }
@@ -295,6 +295,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 .about-image img { height: auto; aspect-ratio: 4 / 3; border-radius: var(--edge-radius); box-shadow: none; }
 .about-copy .text-link { margin-top: 1.1rem; }
 .expertise-grid, .service-grid { gap: var(--content-gap); }
+.expertise-card .climate-neighborhood { object-position: 50% 68%; }
+.expertise-card .waste-processing { object-position: 70% 85%; }
+@media (max-width: 510px), (min-width: 761px) {
+  .expertise-card .waste-processing { transform: scale(1.22); transform-origin: 74% bottom; }
+}
 .expertise-card { min-height: 320px; border-radius: var(--edge-radius); box-shadow: none; }
 .service-item { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 1.35rem 0; box-shadow: none; }
 .service-item:hover { transform: none; box-shadow: none; }

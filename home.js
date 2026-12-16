@@ -7,16 +7,16 @@
   async function showLatest() {
     try {
       const rows = await OxyGenCatalog.load();
-      let articles = rows.filter(item => item.articlePath).slice(0, 3);
+      let articles = rows.filter(item => item.articlePath && item.slug !== 'alat-pirolisis').slice(0, 3);
       const latest = document.getElementById('latest-articles');
       if (!articles.length && latest && ['localhost','127.0.0.1','[::1]'].includes(location.hostname)) {
         try {
           const response = await fetch('preview-activities/articles.json',{cache:'no-store'});
           if (response.ok) {
             const reviews = await response.json();
-            articles = reviews.filter(a => a.status==='review' && /^[a-z0-9-]+$/.test(a.slug)
+            articles = reviews.filter(a => a.slug !== 'alat-pirolisis' && a.status==='review' && /^[a-z0-9-]+$/.test(a.slug)
               && a.path==='preview-activities/'+a.slug+'.html').slice(0,3)
-              .map(a=>({...a,articlePath:a.path,image:a.coverImage,summary:a.excerpt}));
+              .map(a=>({...a,articlePath:a.path,date:a.datePublished,image:a.coverImage,summary:a.excerpt}));
             if (articles.length) {
               latest.querySelector('a').href='preview-activities/index.html';
               latest.querySelector('a').textContent='Semua kegiatan →';
@@ -31,7 +31,7 @@
           const card = document.createElement('a');
           card.href = item.articlePath;
           card.className = 'feature-card';
-          const image = new Image(640,360);
+          const image = new Image(640,480);
           if (/-\d+w\.webp$/.test(item.image) && Number(item.image.match(/-(\d+)w\.webp$/)[1])>640) {
             const width = item.image.match(/-(\d+w)\.webp$/)[1];
             image.srcset = item.image.replace(width,'640w')+' 640w, '+item.image+' '+width;
@@ -43,8 +43,8 @@
           card.append(image);
           const copy = document.createElement('div');
           card.append(copy);
-          const topic = item.tags?.length ? '  ·  #'+item.tags[0] : '';
-          for (const [tag,value] of [['small',(item.imageIllustration?'Foto ilustrasi · ':'')+item.category+topic],['h3',item.title],['p',item.summary]]) {
+
+          for (const [tag,value] of [['small',(item.imageIllustration?'Foto ilustrasi · ':'')+item.category],['h3',item.title],['p',item.summary]]) {
             const field = document.createElement(tag);
             field.textContent = value;
             copy.append(field);
@@ -56,6 +56,7 @@
             const time = document.createElement('time');
             time.dateTime = item.date;
             time.textContent = new Date(item.date).toLocaleDateString('id-ID',{dateStyle:'long',timeZone:'UTC'});
+            if (Number.isInteger(item.minutes) && item.minutes > 0) time.textContent += ' · '+item.minutes+' menit baca';
             copy.append(time);
           }
           copy.append(more);

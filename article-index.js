@@ -16,7 +16,7 @@ export function publicEntries(entries) {
       && /^assets\/[\w/-]+\.(webp|avif|jpg|png)$/.test(a.coverImage)
       && typeof a.excerpt === 'string' && Array.isArray(a.tags) && a.tags.every(t=>typeof t==='string')).map(a => ({
       kind:'news', slug:a.slug, title:a.title, summary:a.excerpt, category:a.category, tags:a.tags,
-      articlePath:a.path, program:a.program, date:a.datePublished,
+      articlePath:a.path, minutes:a.minutes, program:a.program, date:a.datePublished,
       body:[a.author,a.program,...a.tags].join(' '), image:a.coverImage, imageAlt:a.imageAlt,
       imageIllustration:a.illustration!==false
     }));

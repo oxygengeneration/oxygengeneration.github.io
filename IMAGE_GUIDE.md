@@ -31,6 +31,7 @@ Hero V2.2 menggunakan `assets/hero/hero-main.webp` dan varian `hero-main-960w.we
 
 | Penempatan | Rasio aspek | Ukuran ekspor awal |
 |---|---|---|
+| Kartu Artikel Terbaru di beranda | 4:3 | 640 × 480 px atau lebih besar |
 | Hero lebar | 16:9 | 1920 × 1080 px |
 | Hero split atau crop vertikal di ponsel | 4:5 | 960 × 1200 px |
 | About Us dan potret tim berizin | 4:5 | 960 × 1200 px |

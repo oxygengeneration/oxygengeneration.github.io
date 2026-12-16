@@ -677,14 +677,14 @@ async function verify() {
         const page=await frame('index.html',{width});
         await waitFor(()=>page.querySelectorAll('#latest-articles img').length===3);
         const boxes=Array.from(page.querySelectorAll('#latest-articles img'),img=>img.getBoundingClientRect());
-        check(boxes.every(b=>b.width>0 && Math.abs(b.height-b.width*9/16)<1),'Foto lanskap '+width);
+        check(boxes.every(b=>b.width>0 && Math.abs(b.height-b.width*3/4)<1),'Foto artikel 4:3 '+width);
         check(boxes.every(b=>width===390 ? b.left===boxes[0].left : b.top===boxes[0].top),'Kolom artikel '+width);
       }
       for(const card of section.querySelectorAll('.feature-card')){
-        check(card.querySelector('img') && card.querySelector('h3') && card.querySelector('.text-link') && !card.target,'Kartu artikel');
+        check(card.querySelectorAll('img').length===1 && card.querySelector('h3') && card.querySelector('.text-link') && !card.target,'Kartu artikel');
       }
       const entries=releases.length ? releases : JSON.parse(await read('preview-activities/articles.json'));
-      check(entries.slice(0,3).every((a,i)=>section.querySelectorAll('.feature-card')[i].getAttribute('href')===a.path),'Urutan tautan');
+      check(entries.filter(a=>a.slug!=='alat-pirolisis').slice(0,3).every((a,i)=>section.querySelectorAll('.feature-card')[i].getAttribute('href')===a.path),'Urutan tautan');
       for(const entry of entries.filter(a=>['alat-pirolisis','catatan-laboratorium','iklim-dan-warga','pengolahan-sampah','perencanaan-lca'].includes(a.slug))){
         const detail=await frame(entry.path,{width:390});
         check(detail.querySelector('h1').textContent===entry.title && detail.documentElement.scrollWidth<=390,'Detail '+entry.slug);

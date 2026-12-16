@@ -54,3 +54,10 @@ Kredit untuk kedelapan pasangan WebP baru di assets/insights/ adalah Dokumentasi
 Dokumentasi OxyGen dari unggahan bernomor 1, 2, 4, 6, 7, 8, dan 9. Pemilik mengonfirmasi alat pirolisis pada dua foto pertama. [Pemetaan foto](PHOTO_MAPPING.md) mencatat judul, penggunaan, dan nama varian. Tidak ada atribusi individu yang ditambahkan.
 
 Ilustrasi sampul di `tools/research.view` dan ikon bidang penelitian serta dropdown merupakan grafis SVG internal untuk konsep V2.7.
+
+## Kartu Keahlian di beranda
+
+- Climate Action menggunakan `assets/Foto 12.jpg` melalui varian `assets/services/climate-neighborhood-{640,1200}w.webp`.
+- Waste & Circular Economy menggunakan `assets/Foto 2.JPG` melalui varian `assets/services/waste-processing-{640,1200}w.webp`.
+- Kedua foto dipilih oleh pengelola dari aset lokal. Fotografer, tanggal dan lisensi terpisah belum tercatat. Berkas kamera tetap lokal.
+- Sustainability Communication tetap menggunakan ilustrasi stok `assets/programs/academy-main.webp` dengan kredit di tabel sebelumnya.

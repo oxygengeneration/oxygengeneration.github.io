@@ -50,7 +50,11 @@ assets/original/oxygen-dua-daun.png
 assets/programs/academy-main.webp
 assets/programs/lab-main.webp
 assets/programs/reaction-main.webp
+assets/services/climate-neighborhood-1200w.webp
+assets/services/climate-neighborhood-640w.webp
 assets/services/climate-wind.webp
+assets/services/waste-processing-1200w.webp
+assets/services/waste-processing-640w.webp
 assets/services/water-river.webp
 catalog.js
 checklist-aksi.txt
