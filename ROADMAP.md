@@ -1,5 +1,9 @@
 # Roadmap pengembangan OxyGen
 
+## Penutupan V2.5 · 16 Desember 2026
+
+Rilis [e2d4ab3](FINAL_RELEASE_V2.5.md) berhasil. Pemisahan berkas Pages, uji Chrome dan verifikasi HTTP selesai. Pemilik masih perlu memeriksa dasbor Google. Publikasi riset baru menunggu persetujuan dokumen. CMS daring dan Worker tetap nonaktif.
+
 ## Rilis V2.5 — 16 Desember 2026
 
 Pemilik menyetujui penerbitan situs statis melalui main di GitHub Pages. Catatan lokal di bawah merekam tahap sebelum persetujuan. Studio tetap lokal. CMS daring, Worker dan perubahan akun Google berada di luar rilis ini.

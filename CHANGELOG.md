@@ -1,5 +1,10 @@
 # Riwayat perubahan OxyGen
 
+## 16 Desember 2026 — Pemisahan GitHub Pages
+
+- Rilis e2d4ab3 membatasi main pada 88 berkas. Sebanyak 93 berkas pendukung tetap di development. Sebelumnya Pages menyajikan sumber Studio sebagai teks statis. URL tersebut kini mengembalikan 404. Riwayat dan branch publik masih dapat dibaca.
+- Uji dua tema pada tujuh lebar layar, 110 URL cocok dan delapan respons 404 sesuai harapan. [Laporan](FINAL_RELEASE_V2.5.md) mencatat batas pengujian akun, email, aksesibilitas dan performa.
+
 ## 16 Desember 2026 — Rilis situs statis V2.5
 
 - Finalisasi dari `42a6b55` untuk GitHub Pages dengan Studio lokal, pembaruan katalog, Insights dan Oxy AI. Spesifikasi lokal pemilik tidak disertakan.

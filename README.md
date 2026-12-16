@@ -1,5 +1,9 @@
 # OxyGen — website publik statis
 
+[Rilis V2.5 dan bukti pengujian](FINAL_RELEASE_V2.5.md) · [Situs publik](https://oxygengeneration.github.io/)
+
+Gunakan `development` untuk bekerja. Branch `main` hanya memuat berkas yang tercantum di [daftar publik](tools/pages-files.txt). Ikuti [panduan rilis](DEPLOYMENT_GUIDE.md) agar Studio dan pengujian tetap di luar Pages.
+
 ## OxyGen V2.5
 
 Jalankan `node tools/studio.mjs` untuk [Editorial Studio lokal](http://127.0.0.1:5515/) dan `node tools/preview-insights.mjs` pada terminal lain untuk [pratinjau situs](http://127.0.0.1:5514/index.html). Gunakan Node 22.18 atau kompatibel dari root. Studio tidak diperlukan oleh GitHub Pages.

@@ -1,5 +1,11 @@
 # Pengujian OxyGen
 
+## Verifikasi akhir e2d4ab3
+
+Suite di bawah lulus dalam mode normal dan reduced-motion. Uji lebar beranda, program dan Tentang mencakup dua tema pada 360, 390, 768, 1024, 1366, 1440 dan 1920 px. Setelah deployment, periksa ulang beranda, pencarian, publikasi dan satu artikel pada matriks yang sama dengan profil baru tanpa menerima Analytics.
+
+Bandingkan respons HTTP untuk gabungan sitemap dan daftar publik, kecuali penanda .nojekyll. Cocokkan dengan blob main dan abaikan perbedaan CRLF pada teks. Pastikan jalur Studio, Worker, pengujian, admin, draf dan halaman yang hilang menghasilkan 404. [Hasil dan batasan](FINAL_RELEASE_V2.5.md).
+
 ## GA4 Standard — 16 Desember 2026
 
 Uji rilis terpisah dari V2.5 meluluskan 118 pemeriksaan Chrome. Pengujian tambahan menggunakan pustaka Google asli dengan intersepsi lokal seluruh hit. Pengaturan global sebelum inisialisasi mencegah page_view ganda. Beranda, artikel, pencarian dan program masing-masing mengirim satu page_view ke pencegat. Tidak ditemukan teks simulasi privat pada payload. Pencabutan menghentikan pengukuran dan membersihkan cookie host serta domain. Penerimaan data pada dashboard Google belum diperiksa.
