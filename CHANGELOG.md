@@ -1,5 +1,9 @@
 # Riwayat perubahan OxyGen
 
+## 16 Desember 2026 - Login Redaksi di footer
+
+Dua belas halaman publik memakai satu tautan Login Redaksi berikon gembok. Tautan membuka Studio melalui pemeriksaan sesi di server. Pemeriksaan anonim produksi menghasilkan 401 untuk state, skrip dan metadata. Pengujian akun tanpa peran menggunakan simulasi. Pengujian Chrome, generator dan simulasi GA4 lulus.
+
 ## 16 Desember 2026 — Dashboard dan RSS di footer
 
 Tautan langsung RSS dihapus dari footer. Feed XML dan penemuan otomatis tetap tersedia. Tautan Dashboard di sepuluh halaman dan templat Insights membuka Studio dengan sesi yang ada atau menawarkan login GitHub. Uji build Insights, simulasi GA4 dan Chrome dalam mode normal serta pengurangan gerak lulus. Tombol login daring terverifikasi tanpa masuk ke akun nyata.

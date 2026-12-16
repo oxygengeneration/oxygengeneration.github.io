@@ -71,6 +71,9 @@ async function verify() {
   for (const [path, source] of sources) {
     await run('struktur HTML, ID, kontrol dan referensi ' + path, async () => {
       const page = pages.get(path);
+      const links = page.querySelectorAll('footer a[href*="oxygen-cms."]');
+      check(links.length === 1 && links[0].href === 'https://oxygen-cms.oxygenreactiono2.workers.dev/' &&
+        links[0].relList.contains('noreferrer') && links[0].textContent === 'Login Redaksi', 'Tautan redaksi tidak sesuai');
       check(page.doctype?.name === 'html' && page.documentElement.lang === 'id', 'Doctype atau bahasa tidak valid');
       check(page.title && page.querySelectorAll('main').length === 1 && page.querySelectorAll('h1').length === 1, 'Struktur utama tidak valid');
       check(page.querySelector('meta[name=viewport]') && page.querySelector('meta[charset]'), 'Metadata dasar tidak lengkap');
