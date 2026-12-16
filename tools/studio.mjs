@@ -1,3 +1,4 @@
+import {nextReview,transitions} from '../cms/science.mjs';
 import {createServer} from 'node:http';
 import {randomUUID} from 'node:crypto';
 import {readFileSync, writeFileSync, realpathSync, mkdirSync, readdirSync, statSync, lstatSync} from 'node:fs';
@@ -63,6 +64,21 @@ export function studio(dir=join(homedir(),'.oxygen-studio','drafts')){
   const store=realpathSync(dir);
   check(!(store+sep).toLowerCase().startsWith((root+sep).toLowerCase()),'Gunakan direktori di luar proyek');
   const token=randomUUID();
+  function reviews(){
+    const rows=[];
+    for(const file of readdirSync(store).sort()){
+      if(!/^review-[A-Z0-9-]+-\d{6}\.json$/.test(file))continue;
+      const path=join(store,file);
+      if(lstatSync(path).isFile())rows.push(JSON.parse(read(path)));
+    }
+    return rows;
+  }
+  function review(data){
+    const {code,revision}=data;
+    const row=nextReview(data,reviews().filter(r=>r.code===code));
+    writeFileSync(join(store,'review-'+code+'-'+String(revision+1).padStart(6,'0')+'.json'),JSON.stringify(row),{flag:'wx',mode:0o600});
+    return row;
+  }
   function drafts(){
     const latest=new Map();
     for(const file of readdirSync(store).sort()){
@@ -135,6 +151,7 @@ export function studio(dir=join(homedir(),'.oxygen-studio','drafts')){
           chunks.push(chunk);
         }
         const data=JSON.parse(Buffer.concat(chunks));
+        if(path==='review')return send(review(data));
         if(path==='publication')return send(publication(data));
         if(path==='revision'){
           const last=drafts().get(data.slug);
@@ -148,13 +165,14 @@ export function studio(dir=join(homedir(),'.oxygen-studio','drafts')){
       if(path==='state'){
         const rows=publicRows();
         const local=[...drafts().values()];
-        return send({token,rows,local,media:media([...rows,...local]),categories,programs,
+        return send({token,rows,local,reviews:reviews(),transitions,media:media([...rows,...local]),categories,programs,
           publications:catalog(),publicationTypes,
           documents:readdirSync('resources',{recursive:true}).map(f=>'resources/'+f.replaceAll('\\','/'))
             .filter(f=>/^resources\/[\w/-]+\.(pdf|txt)$/.test(f)&&safeFile(f)),
           templates:Object.fromEntries(Object.keys(formats).map(k=>[k,split(skeleton(k,'baru'))]))});
       }
       if(path==='studio.js')return send(read('tools/studio.js'),'text/javascript; charset=utf-8');
+      if(path==='photo.js')return send(read('tools/photo.js'),'text/javascript; charset=utf-8');
       if(path==='studio.css')return send(read('tools/studio.css'),'text/css');
       const types={'.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.woff2':'font/woff2','.css':'text/css'};
       check(/^(?:style|extra|editorial|insights|oxy-ai)\.css$/.test(path) ||

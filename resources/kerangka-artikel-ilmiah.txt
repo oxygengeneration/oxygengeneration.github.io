@@ -1,0 +1,27 @@
+OxyGen Research & Publications
+Kerangka awal untuk persiapan mandiri. Pengajuan naskah belum dibuka.
+
+Judul
+Penulis dan afiliasi
+Penulis korespondensi
+Abstrak (tujuan, pendekatan, hasil utama dan implikasi)
+Kata kunci
+
+1. Pendahuluan
+Konteks, celah pengetahuan dan tujuan penelitian.
+
+2. Metode
+Desain, sumber data, prosedur analisis dan persetujuan etik yang relevan.
+
+3. Hasil dan pembahasan
+Temuan, ketidakpastian, perbandingan dengan studi lain dan keterbatasan.
+Cantumkan satuan, keterangan tabel, sumber dan izin gambar.
+
+4. Kesimpulan
+Jawaban atas pertanyaan penelitian dan implikasi yang didukung data.
+
+Kontribusi masing-masing penulis
+Pendanaan dan konflik kepentingan
+Ketersediaan data dan batasan akses
+Ucapan terima kasih
+Daftar pustaka dan DOI yang terverifikasi bila tersedia

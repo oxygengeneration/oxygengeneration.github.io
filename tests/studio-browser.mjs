@@ -62,10 +62,26 @@ try{
   await command('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:dir});
   await command('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'});
   await until("document.querySelectorAll('#list .row').length>0");
-  for(const name of ['Artikel','Media','Publikasi','Panduan','Dashboard']){
+  for(const name of ['Artikel','Media','Publikasi','Panduan','Scientific Journals','Dashboard']){
     await run("location.hash='"+name.toLowerCase()+"'");
-    await until("document.querySelector('h1').textContent==='"+name+"'");
+    await until("document.querySelector('h1').textContent==='"+(name==='Scientific Journals'?'Scientific Publications':name)+"'");
   }
+  await run("document.querySelector('#reviewTab').click()");
+  await widths();
+  await run("document.documentElement.dataset.theme='dark'");
+  if(process.env.SCIENCE_SHOT==='1'){
+    await command('Emulation.setDeviceMetricsOverride',{width:1250,height:1030,deviceScaleFactor:1,mobile:false});
+    await pause(300);
+    writeFileSync('docs/v2.7-science.png',Buffer.from((await command('Page.captureScreenshot',{format:'png'})).data,'base64'));
+  }
+  await run(`document.querySelector('#scienceNew').click();
+    document.querySelector('#reviewCode').value='MS-001';
+    document.querySelector('[data-ms=title]').value='Simulasi';
+    document.querySelector('[data-ms=authors]').value='Uji';
+    document.querySelector('#reviewNote').value='Uji';
+    document.querySelector('#reviewSave').click()`);
+  await until("document.querySelector('#scienceStats strong').textContent==='1'");
+  await run("document.querySelector('#issueTab').click();document.querySelector('#reviewersTab').click();document.querySelector('nav button').click();document.documentElement.dataset.theme='light'");
   if(process.env.OXY_SHOTS==='1'){
     for(const width of [390,1440])for(const theme of ['light','dark']){
       await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
@@ -93,7 +109,7 @@ try{
   await run("document.querySelector('#addRef').click();document.querySelector('#addPhoto').click()");
   await until("document.querySelector('#tiles img').naturalWidth>0");
   await widths();
-  await run("document.querySelector('#mediaType').value='used';document.querySelector('#mediaType').dispatchEvent(new Event('change'));document.querySelector('#tiles .box button:last-child').click()");
+  await run("document.querySelector('#mediaType').value='used';document.querySelector('#mediaType').dispatchEvent(new Event('change'));[...document.querySelectorAll('#tiles .box button')].find(b=>b.textContent==='Tambah ke galeri').click()");
   assert.equal(await run("document.querySelector('#galleryRows').childElementCount"),count+1);
   assert(await run("document.querySelector('#refRows input[name=title]')!==null"));
   await run("document.querySelectorAll('nav button')[3].click();document.querySelector('#list button').click()");

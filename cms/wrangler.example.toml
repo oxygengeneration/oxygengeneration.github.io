@@ -1,0 +1,17 @@
+name = "oxygen-cms"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+preview_urls = false
+keep_vars = true
+[assets]
+directory = "./bundle"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+[[d1_databases]]
+binding = "DB"
+database_name = "oxygen-cms-db"
+database_id = "REPLACE_AFTER_APPROVAL"
+remote = false
+[vars]
+ORIGIN = "https://oxygen-cms.oxygenreactiono2.workers.dev"

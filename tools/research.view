@@ -1,0 +1,75 @@
+<section class="rp-hero" id="home" lang="en">
+<div class="rp-wrap rp-split">
+<div><span class="rp-label">Scientific Publishing Platform</span>
+<h1>Advancing Science for a Sustainable Future.</h1>
+<p>A platform for environmental research, scientific communication and technological innovation.</p>
+<a class="rp-button" href="#catalog">Explore Publications</a></div>
+<svg viewBox="0 0 124 180" role="img" aria-label="Konsep sampul publikasi OxyGen">
+<rect x="1" y="1" width="122" height="178" rx="4" fill="#093e34" stroke="#c2e0c9"/>
+<g fill="#cef65b" font-size="10" font-weight="700"><text x="11" y="22">OXYGEN</text><text x="11" y="166" font-size="7">CONCEPT PREVIEW</text></g>
+<text x="11" y="45" fill="white" font-size="9" font-weight="700">ENVIRONMENTAL<tspan x="11" dy="11">SCIENCE AND</tspan><tspan x="11" dy="11">TECHNOLOGY</tspan></text>
+<g stroke="#c3e7cc" fill="none"><path d="M2 106Q44 52 122 84M2 132Q46 67 122 103M2 153Q55 98 122 127"/><circle cx="76" cy="119" r="30" stroke="#ceef51"/><path d="M58 140Q49 99 94 93Q99 139 58 140" fill="#317c58"/><path d="M49 149L94 93"/></g></svg>
+</div></section>
+<nav aria-label="Navigasi portal ilmiah" class="rp-index"><div class="rp-wrap">
+<a href="#home">Home</a><a href="#current">Current Issue</a><a href="#archives">Archives</a><a href="#about">About</a><a href="#author-guidelines">Author Guidelines</a><a href="#board">Editorial Board</a>
+</div></nav>
+<div class="rp-wrap rp-layout">
+<section id="catalog">
+<h2>Research &amp; Publications</h2>
+<form id="rp-filters" hidden role="search" aria-label="Cari publikasi ilmiah">
+<label class="rp-query">Pencarian<input name="q" type="search" placeholder="Judul, penulis, kata kunci atau DOI" maxlength="160" autocomplete="off"></label>
+<label>Tahun<select name="year"><option value="">Semua tahun</option>{{years}}</select></label>
+<label>Bidang<select name="topic"><option value="">Semua bidang</option>{{topics}}</select></label>
+<button type="reset">Atur ulang</button>
+</form>
+<p id="rp-count" role="status"></p>
+<div id="rp-results">{{results}}</div>
+<p id="rp-empty" hidden>Tidak ada publikasi yang cocok. Coba kata kunci lain atau atur ulang filter.</p>
+</section>
+<aside>
+<section><h2>Journal Information</h2>
+<a href="#scope">Focus &amp; Scope</a><a href="#board">Editorial Board</a><a href="#ethics">Publication Ethics</a><a href="#review">Peer Review Policy</a><a href="#template">Article Template</a><a href="#author-guidelines">Author Guidelines</a><a href="#reviewer-guidelines">Reviewer Guidelines</a><a href="#contact">Contact</a></section>
+<section><h2>Research Areas</h2>
+<a href="#waste">Waste Management</a><a href="#climate">Climate &amp; Sustainability</a><a href="#chemistry">Environmental Chemistry</a><a href="#energy">Renewable Energy</a><a href="#water">Water &amp; Wastewater</a><a href="#bio">Biotechnology</a></section>
+</aside></div>
+<div class="rp-wrap rp-content"><div>
+<section id="about">
+<h2>About</h2>
+<p>OxyGen Research &amp; Publications merupakan ruang untuk publikasi ilmiah tentang lingkungan. Untuk berita, edukasi, dan dokumentasi kegiatan, kunjungi <a href="insights.html">OxyGen Insights</a>.</p>
+<p>Nama <em>OxyGen Journal of Environmental Science and Technology</em> masih berupa usulan. Nama jurnal dan kebijakan penerbitan belum ditetapkan.</p>
+</section>
+<div class="rp-issues">
+<section id="current"><h2>Current Issue</h2>{{current}}</section>
+<section id="archives"><h2>Archives</h2>{{archives}}</section>
+</div>
+<section id="scope"><h2>Focus &amp; Scope</h2>
+<div class="rp-areas"><article id="waste"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 7l3-5h4l4 7m-4-1 4 1 1-4M5 10l-4 7 2 4h8m-9-10 3-1 1 4m13-2 4 6-2 3h-7m3-3-3 3 3 2"/></svg><h3>Waste Management</h3><p>Pengolahan limbah, daur ulang, ekonomi sirkular dan pirolisis.</p></article>
+<article id="chemistry"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 2h6M10 2v8L3 22h18L14 10V2M8 14h8"/></svg><h3>Environmental Chemistry</h3><p>Adsorpsi, biosorben, analisis polutan dan material lingkungan.</p></article>
+<article id="energy"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M13 2L3 14h8l-1 8 11-13h-9z"/></svg><h3>Renewable Energy</h3><p>Bioenergi, biomassa dan bahan bakar alternatif.</p></article>
+<article id="water"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 2Q5 6 2 10a5 5 0 1 0 10 0zM15 5l6 9a6 6 0 0 1-10 6"/></svg><h3>Water &amp; Wastewater</h3><p>Pengolahan air, kualitas air dan teknologi remediasi.</p></article>
+<article id="climate"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M9 3l-3 7 6 4-2 7m5-18-2 5 4 5 5-1"/></svg><h3>Climate &amp; Sustainability</h3><p>Perubahan iklim, emisi dan keberlanjutan.</p></article>
+<article id="bio"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 22h14M12 22V9Q12 2 22 2Q22 9 12 9M12 15Q2 15 2 7Q12 7 12 15"/></svg><h3>Biotechnology</h3><p>Bokashi, kompos, bioremediasi dan pemanfaatan limbah organik.</p></article></div>
+</section>
+<section id="board"><h2>Editorial Board</h2><p>Susunan dewan redaksi belum diumumkan. Nama, peran, dan afiliasi akan dicantumkan setelah dikonfirmasi.</p></section>
+<div class="rp-status" id="submission">
+<div><strong>Pengajuan naskah belum dibuka</strong><p>Kebijakan dan alur penelaahan masih disiapkan. Jangan mengirim naskah atau data penelitian melalui email kontak.</p></div>
+<button type="button" disabled>Submit Manuscript</button>
+</div>
+<p class="rp-label">Rancangan panduan · Belum berlaku</p>
+<section id="author-guidelines"><h2>Author Guidelines</h2>
+<p>Siapkan judul, daftar penulis beserta afiliasi, abstrak, dan kata kunci. Jelaskan pertanyaan penelitian, metode, hasil, keterbatasan, dan kesimpulan. Gunakan satu gaya sitasi secara konsisten.</p>
+<p>Nyatakan kontribusi tiap penulis, sumber dana, konflik kepentingan, dan ketentuan akses data. Periksa izin gambar serta singkirkan informasi pribadi dari lampiran.</p></section>
+<section id="reviewer-guidelines"><h2>Reviewer Guidelines</h2>
+<p>Periksa kesesuaian keahlian dan potensi konflik sebelum menerima tugas. Jaga kerahasiaan naskah. Nilai kejelasan tujuan, kekuatan metode, dukungan data terhadap kesimpulan, dan ketepatan referensi.</p>
+<p>Pisahkan saran untuk penulis dari catatan khusus editor. Beri alasan untuk setiap permintaan revisi dan sertakan bagian yang perlu diperbaiki.</p></section>
+<section id="ethics"><h2>Publication Ethics</h2>
+<p>Penulis bertanggung jawab atas keaslian naskah, persetujuan seluruh penulis, ketepatan data, serta izin yang relevan. Hindari pengajuan ganda. Dugaan pelanggaran, kebutuhan koreksi, atau permintaan penarikan perlu ditinjau dengan bukti dan kesempatan klarifikasi.</p></section>
+<section id="review"><h2>Peer Review Policy</h2>
+<p>Alur yang diusulkan dimulai dari pemeriksaan kelengkapan dan ruang lingkup. Editor kemudian memilih penelaah yang sesuai dan bebas konflik kepentingan. Penulis menanggapi catatan pada setiap putaran revisi sebelum keputusan editorial dicatat.</p>
+<p>Model anonimitas, jumlah penelaah, dan jadwal keputusan belum ditetapkan.</p></section>
+<section id="template"><h2>Article Template</h2>
+<p>Gunakan kerangka awal ini untuk menyusun naskah secara mandiri. Format resmi akan diumumkan setelah disahkan.</p>
+<a href="resources/kerangka-artikel-ilmiah.txt" download>Unduh kerangka artikel (TXT) ↓</a></section>
+<section id="contact"><h2>Contact</h2>
+<p>Untuk pertanyaan seputar portal, hubungi <a href="mailto:oxygenreactiono2@gmail.com">oxygenreactiono2@gmail.com</a>.</p></section>
+</div></div>

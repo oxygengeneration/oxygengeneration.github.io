@@ -19,7 +19,7 @@ try {
   for (const path of required) assert(files.includes(path), path);
   assert.equal(files.length,new Set(files).size);
   const records = files.map(path=>{
-    assert(/^(?:[\w.-]+|(?:assets|resources|insights|data)\/[\w./-]+)$/.test(path),path);
+    assert(/^(?:[\w.-]+|(?:assets|resources|insights|research|data)\/[\w./-]+)$/.test(path),path);
     assert(!/draft|studio|\.md$|\.mjs$|^\.(?!nojekyll$)/i.test(path),path);
     const row = entries.get(path);
     assert(row?.startsWith('100644 blob '),path);

@@ -28,6 +28,16 @@ try{
     assert.equal(r.status,status,data.error||action);
     return data;
   }
+  const ms={code:'MS-001',note:'Uji',step:'Skrining',revision:0};
+  await post('review',ms,400,url,'invalid');
+  await post('review',ms);
+  await post('review',ms,400);
+  await post('review',{...ms,revision:1,step:'Terima'},400);
+  await post('review',{...ms,revision:1,step:'Telaah'},400);
+  for(const step of ['Telaah','Revisi','Skrining','Telaah','Terima'])
+    await post('review',{...ms,revision:++ms.revision,step,clear:true});
+  assert.equal((await state()).reviews.length,6);
+  await post('review',{...ms,revision:6},400);
   await post('save',draft,400,'https://example.invalid');
   await post('save',draft,400,url,'invalid');
   await post('save',rows[0],400);
@@ -46,7 +56,8 @@ try{
   draft.revision=loaded.revision;
   draft.body+='\n\nRevisi kedua';
   draft.revision=(await post('save')).revision;
-  assert.equal(readdirSync(dir).length,2);
+  assert.equal(readdirSync(dir).filter(name=>name.endsWith('.md')).length,2);
+  assert.equal(readdirSync(dir).filter(name=>name.startsWith('review-')).length,6);
   const row=(await state()).local[0];
   assert.deepEqual(row.history,[saved.revision,draft.revision]);
   const restored=await post('revision',{slug:row.meta.slug,file:saved.revision});

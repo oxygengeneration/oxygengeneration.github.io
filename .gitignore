@@ -3,6 +3,12 @@
 .env
 .env.*
 .wrangler/
+/cms/bundle/
+/cms/wrangler.toml
+*.studio.json
+*.sqlite*
+*.pem
+*.jwk
 tests/.browser-*/
 preview-insights/
 preview-activities/

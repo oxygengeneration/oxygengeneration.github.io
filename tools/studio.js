@@ -19,24 +19,84 @@ function say(text){
 }
 async function load(){
   const r=await fetch('/state');
-  data=await r.json();
-  if(!r.ok)throw Error(data.error);
+  const result=await r.json();
+  if(!r.ok)throw Error(result.error);
+  data=result;
+}
+function reviewPanel(){
+  const code=()=>$('#reviewCode').value.trim().toUpperCase();
+  const step=$('#reviewStep'), note=$('#reviewNote'), clear=$('#reviewClear');
+  const inputs=[...document.querySelectorAll('[data-ms]')];
+  const field=$('#reviewCode');
+  function choose(value){
+    field.value=value;
+    note.value='';
+    const latest=data.reviews.filter(row=>row.code===code()).at(-1);
+    for(const input of inputs)input.value=latest?.meta?.[input.dataset.ms]||'';
+    update();
+  }
+  const panels=[...document.querySelectorAll('#reviewPanel details')];
+  const mode=tab==='Volumes & Issues'?4:tab==='Reviewers'?3:tab==='Manuscripts'?0:-1;
+  panels.forEach((panel,i)=>panel.open=i===mode);
+  $('#scienceHelp').textContent=mode===4?'Pilih naskah untuk mencatat volume dan edisi.':mode===3?'Gunakan kode penelaah dalam catatan telaah. Undangan eksternal dinonaktifkan.':'';
+  $('#scienceNew').onclick=()=>{choose('');panels[0].open=panels[3].open=true;field.focus()};
+  function update(){
+    const latest=[...new Map(data.reviews.map(row=>[row.code,row])).values()];
+    const cards={'Manuscripts':latest.length,'Under Review':latest.filter(r=>r.step==='Telaah').length,
+      Accepted:latest.filter(r=>['Terima','Penyuntingan'].includes(r.step)).length,
+      Published:latest.filter(r=>['Terbit','Arsip'].includes(r.step)).length};
+    $('#scienceStats').replaceChildren(...Object.entries(cards).map(([k,v])=>{
+      const card=el('div',k,'box');card.prepend(el('strong',v));return card;
+    }));
+    $('#scienceList').replaceChildren(...latest.map(r=>button([r.code,r.meta?.title,r.meta?.volume,r.meta?.issue,r.step].filter(Boolean).join(' · '),()=>choose(r.code))));
+    const rows=data.reviews.filter(r=>r.code===code());
+    const next=data.transitions[rows.at(-1)?.step||'Baru'];
+    $('#reviewCodes').replaceChildren(...[...new Set(data.reviews.map(r=>r.code))].map(c=>el('option',c)));
+    $('#reviewLog').replaceChildren(...rows.map(r=>el('li',new Date(r.date).toLocaleString('id-ID')+' · '+r.step+(r.clear?' (bebas konflik)':'')+' — '+r.note)));
+    step.replaceChildren(...next.map(s=>el('option',s)));
+    $('#reviewSave').disabled=!next.length;
+    clear.checked=false;
+    step.onchange();
+  }
+  step.onchange=()=>$('#reviewConflict').hidden=step.value!=='Telaah';
+  field.oninput=()=>{
+    if(data.reviews.some(r=>r.code===code())||!code())choose(field.value);
+    else update();
+  };
+  $('#reviewSave').onclick=async()=>{
+    const id=code();
+    try{
+      const row=await request('review',{code:id,meta:Object.fromEntries(inputs.map(input=>[input.dataset.ms,input.value.trim()])),step:step.value,note:note.value,clear:clear.checked,revision:data.reviews.filter(r=>r.code===id).length});
+      data.reviews.push(row);
+      if(code()===id){note.value='';update()}
+      say('Tahap simulasi tersimpan.');
+    }catch(e){say(e.message)}
+  };
+  update();
 }
 function show(name){
+  if(name==='Telaah')name='Scientific Journals';
+  const science=['Scientific Journals','Manuscripts','Volumes & Issues','Reviewers'].includes(name)&&!!data.reviews;
+  if(!data.reviews&&['Scientific Journals','Manuscripts','Volumes & Issues','Reviewers'].includes(name))name='Dashboard';
+  $('#create').hidden=science;
+  for(const id of ['reviewTab','msTab','issueTab','reviewersTab'])$('#'+id).hidden=!data.reviews;
+  $('#reviewPanel').hidden=!science;
   tab=name;
   $('#resume').hidden=!current||name==='Editor';
   say('');
-  $('h1').textContent=name;
+  $('h1').textContent=name==='Scientific Journals'?'Scientific Publications':name;
   for(const b of document.querySelectorAll('nav button')){
     if(b.textContent===name)b.setAttribute('aria-current','page');
     else b.removeAttribute('aria-current');
   }
   for(const [id,names] of Object.entries({stats:['Dashboard'],controls:['Dashboard','Artikel','Media','Publikasi'],
-    list:['Dashboard','Artikel','Publikasi'],publication:['Publikasi'],library:['Media'],guide:['Panduan'],editor:['Editor']}))
+    list:['Dashboard','Artikel','Publikasi'],publication:['Publikasi'],catalog:['Katalog'],library:['Media'],guide:['Panduan'],editor:['Editor']}))
     $('#'+id).hidden=!names.includes(name);
   $('#status').hidden=!['Dashboard','Artikel'].includes(name);
   $('#query').value='';
   $('#status').value='';
+  if(!$('#reviewPanel').hidden)return reviewPanel();
+  if(name==='Katalog')return catalog();
   if(!$('#editor').hidden)return;
   render();
 }
@@ -78,6 +138,7 @@ function addEntry(kind,value={}){
     img.alt='';img.loading='lazy';
     if(/^assets\/[\w/-]+\.webp$/.test(value.image))img.src='/'+value.image;
     group.append(img);
+    if(canEditPhoto())group.append(button('Edit atau ganti foto',()=>openPhoto(group.querySelector('[name=image]').value,group)));
   }
   for(const [key,title] of Object.entries(names)){
     const label=el('label',title),input=el('input');
@@ -140,7 +201,10 @@ function editPublication(p={}){
     const output=$('#pubResult');
     try{
       const meta=Object.fromEntries(new FormData(form));
-      const {record}=await request('publication',{meta,original:p.slug,approved:$('#pubApproval').checked});
+      const {record}=await request('publication',{meta,original:p.slug,version:p.version,approved:$('#pubApproval').checked});
+      if(data.role){
+        pubDirty=false;await load();form.hidden=true;render();say('Metadata tersimpan di ruang redaksi.');return;
+      }
       if(!$('#pubApproval').checked||JSON.stringify(meta)!==JSON.stringify(Object.fromEntries(new FormData(form))))return;
       const blob=new Blob([JSON.stringify(record,null,2)+'\n'],{type:'application/json'});
       download(blob,record.slug+'.json').click();
@@ -156,7 +220,7 @@ function render(){
   const term=$('#query').value.toLowerCase();
   const match=v=>JSON.stringify(v).toLowerCase().includes(term);
   $('#stats').replaceChildren();
-  for(const [label,n] of [['Artikel terbit',data.rows.length],['Draf lokal',data.local.length],['Berkas gambar',data.media.length]]){
+  for(const [label,n] of [['Artikel terbit',data.rows.length],[data.role?'Naskah privat':'Draf lokal',data.local.length],['Berkas gambar',data.media.length]]){
     const box=el('div',label,'box');
     box.prepend(el('strong',n));
     $('#stats').append(box);
@@ -195,6 +259,7 @@ function render(){
         const group=addEntry('gallery',{image:m.path});
         changed();show('Editor');group.querySelector('[name=alt]').focus();
       }));
+      if(canEditPhoto())box.append(button('Edit foto',()=>openPhoto(m.path)));
       $('#tiles').append(box);
     }
     return;
@@ -204,7 +269,8 @@ function render(){
   if(tab==='Publikasi'){
     for(const p of data.publications.filter(match)){
       const card=el('div',null,'row');
-      card.append(el('div',p.title+' · '+p.category),button('Sunting metadata',()=>editPublication(p)));
+      card.append(el('div',p.title+' · '+p.category));
+      if(data.role!=='writer')card.append(button('Sunting metadata',()=>editPublication(p)));
       list.append(card);
     }
     if(!list.children.length)list.append(el('p','Belum ada publikasi yang cocok.'));
@@ -217,7 +283,7 @@ function render(){
     if(/^assets\/[\w/-]+\.webp$/.test(a.coverImage)){
       const img=el('img'); img.loading='lazy'; img.src='/'+(data.media.find(m=>m.path===a.coverImage)?.thumbnail||a.coverImage); img.alt='';line.append(img);
     }
-    desc.append(el('small',(row.revision?'Draf lokal':'Terbit')+' · '+a.category),el('h3',a.title||a.slug),el('span',a.dateModified||a.slug));
+    desc.append(el('small',(phases[row.phase]||(row.revision?'Draf lokal':'Terbit'))+' · '+a.category),el('h3',a.title||a.slug),el('span',a.dateModified||a.slug));
     line.append(desc,button('Sunting',()=>edit(row)));
     list.append(line);
   }
@@ -241,10 +307,10 @@ function edit(row,fresh=false){
   const meta=row.meta;
   const existing=!fresh&&data.rows.find(r=>r.meta.slug===meta.slug);
   if(existing&&!row.revision&&data.local.some(r=>r.meta.slug===meta.slug)){
-    say('Ada draf untuk slug ini. Sunting draf lokal agar revisi tetap utuh.');
+    say('Ada draf untuk slug ini. Sunting draf tersebut agar revisi tetap utuh.');
     return;
   }
-  current={meta,revision:row.revision,original:existing?meta.slug:undefined};
+  current={meta,revision:row.revision,phase:row.phase,original:existing?meta.slug:undefined};
   versions(row);
   $('#fields').replaceChildren();
   $('#galleryRows').replaceChildren();
@@ -269,7 +335,15 @@ function edit(row,fresh=false){
     input.readOnly=!!((row.revision&&key==='slug')||(existing&&['slug','datePublished'].includes(key)));
     input.oninput=changed;
     label.append(input);
-    if(key==='coverImage')$('#fields').append(label,button('Buka media',()=>show('Media')));
+    if(key==='coverImage'){
+      const actions=el('div',null,'actions');
+      actions.append(button('Buka media',()=>show('Media')));
+      if(canEditPhoto()){
+        const change=button('Edit atau ganti sampul',()=>openPhoto(fields.coverImage.value,'cover'));
+        change.id='editCover';actions.append(change);
+      }
+      $('#fields').append(label,actions);
+    }
     else $('#fields').append(label);
   }
   fields.template.onchange=()=>{
@@ -280,6 +354,8 @@ function edit(row,fresh=false){
     }
     changed();
   };
+  visualEditor();
+  workflow(row);
   dirty=false;frame.hidden=true;previewHTML='';$('#approve').checked=false;
   show('Editor');
   fields.title.focus();
@@ -330,10 +406,11 @@ async function submit(action){
       fields.slug.readOnly=true;
       dirty=false;
       await load();
-      versions(data.local.find(r=>r.meta.slug===payload.meta.slug));
+      const saved=data.local.find(r=>r.meta.slug===payload.meta.slug);
+      versions(saved);workflow(saved);
       say('Revisi tersimpan di luar repositori.');
     }else if(action==='preview'){
-      previewHTML=result.html;preview();say('Validasi lulus. Pratinjau lokal.');
+      previewHTML=result.html;preview();say(data.role?'Pratinjau ringkas. Generator memeriksa format akhir saat rilis.':'Validasi lulus. Pratinjau lokal.');
     }else{
       download(new Blob([result.raw],{type:'text/markdown'}),payload.meta.slug+'.md').click();
       say('Ekspor disiapkan. Periksa berkas unduhan sebelum menyalin ke articles/.');
@@ -356,17 +433,163 @@ async function convert(){
     for(const width of new Set([Math.min(1600,img.width),Math.min(640,img.width)])){
       const canvas=document.createElement('canvas');
       canvas.width=width; canvas.height=Math.max(1,Math.round(img.height*width/img.width));
-      canvas.getContext('2d').drawImage(img,0,0,width,canvas.height);
-      const blob=await new Promise(r=>canvas.toBlob(r,'image/webp',.86));
+      canvas.getContext('2d',{alpha:false}).drawImage(img,0,0,width,canvas.height);
+      const blob=await photoWebP(await new Promise(r=>canvas.toBlob(r,'image/webp',.86)));
       if(blob?.type!=='image/webp')throw Error('WebP tidak tersedia.');
       const filename=name+'-'+width+'w.webp';
       if(data.media.some(m=>m.path.endsWith('/'+filename)))throw Error('Nama sudah dipakai. Pilih nama baru.');
       $('#exports').append(download(blob,filename));
+      if(data.role)$('#exports').append(button('Unggah privat '+width+' px',async()=>{
+        try{
+          const r=await fetch('/upload?name='+encodeURIComponent(name),{method:'POST',headers:{'Content-Type':'image/webp','X-Studio':data.token},body:blob});
+          const out=await r.json();
+          if(!r.ok)throw Error(out.error);
+          await load();render();say('Foto privat tersimpan. '+out.path);
+        }catch(err){say(err.message);}
+      }));
     }
     img.close();
     say('Turunan siap diunduh. Muat ulang Studio setelah menambahkan aset.');
   }catch(err){say(err.message);}
 }
+const phases={draft:'Draf',review:'Menunggu tinjauan',approved:'Disetujui',ready:'Siap rilis'};
+function online(){
+  $('header small').textContent='RUANG REDAKSI · '+({writer:'Penulis',editor:'Editor',admin:'Super Admin'})[data.role];
+  $('#catalogTab').hidden=false;
+  $('#logout').hidden=false;
+  $('#logout').onclick=async()=>{
+    if((dirty||pubDirty)&&!confirm('Keluar dan tinggalkan perubahan yang belum tersimpan?'))return;
+    try{await request('logout',{});dirty=pubDirty=false;location.replace('/');}catch(err){say(err.message);}
+  };
+  $('#status option[value=draft]').textContent='Naskah privat';
+  $('#newPublication').hidden=data.role==='writer';
+  $('#record p').textContent='Simpan metadata privat untuk ditinjau sebelum rilis katalog.';
+  $('#record button[type=submit]').textContent='Simpan metadata';
+  $('#library p').textContent='Siapkan foto berizin. Unggah kedua ukuran WebP secara privat, maksimal 512 KiB per ukuran. Gunakan nama unik.';
+  $('#guide ol').replaceChildren(...[
+    'Buat artikel dan pilih program, kategori, tag serta sampul berizin.',
+    'Simpan draf, periksa pratinjau, lalu ajukan revisi untuk ditinjau.',
+    'Editor lain memeriksa isi, metadata dan hak penggunaan sebelum menyetujui.',
+    'Super Admin menyiapkan paket rilis. Situs berubah setelah pemeriksaan generator dan integrasi GitHub.'
+  ].map(t=>el('li',t)));
+}
+function visualEditor(){
+  const area=fields.body, panel=el('div',null,'wide box');
+  const toolbar=el('div',null,'actions'),live=el('div',null,'live');
+  const format=(prefix,suffix='')=>{
+    const a=area.selectionStart,b=area.selectionEnd;
+    const start=suffix?a:area.value.lastIndexOf('\n',a-1)+1;
+    const selected=area.value.slice(start,b);
+    area.setRangeText(prefix+(selected||'Teks')+suffix,start,b,'select');
+    area.setSelectionRange(start+prefix.length,area.selectionEnd-suffix.length);
+    area.focus();area.dispatchEvent(new Event('input'));
+  };
+  for(const [label,prefix,end] of [['Subjudul','## '],['Tebal','**','**'],['Miring','*','*'],['Kutipan','> '],['Daftar','- ']])
+    toolbar.append(button(label,()=>format(prefix,end)));
+  const update=()=>{
+    live.replaceChildren();
+    for(const [index,line] of area.value.split('\n').entries()){
+      if(!line.trim())continue;
+      const prefix=['### ','## ','> ','- '].find(p=>line.startsWith(p))||'';
+      const block=el(({'## ':'h2','### ':'h3','> ':'blockquote','- ':'li'})[prefix]||'p');
+      const editable=!/[\[\]*|]/.test(line)&&!line.startsWith('::');
+      for(const t of line.slice(prefix.length).split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g)){
+        const n=t.startsWith('**')?2:t.startsWith('*')?1:0;
+        block.append(n&&t.endsWith('*'.repeat(n))&&t.length>2*n?el(n===2?'strong':'em',t.slice(n,-n)):t);
+      }
+      if(editable){
+        block.contentEditable='plaintext-only';
+        block.setAttribute('aria-label','Sunting baris '+(index+1));
+        block.onbeforeinput=e=>{
+          if(['insertParagraph','insertLineBreak','insertFromDrop'].includes(e.inputType))e.preventDefault();
+        };
+        block.oninput=()=>{
+          const lines=area.value.split('\n');
+          lines[index]=prefix+block.textContent.replace(/[\r\n]+/g,' ');
+          area.value=lines.join('\n');changed();
+        };
+      }
+      live.append(block);
+    }
+  };
+  area.addEventListener('input',update);
+  fields.template.addEventListener('change',update);
+  area.parentElement.before(toolbar);
+  toolbar.classList.add('wide');
+  panel.append(el('small','TAMPILAN LANGSUNG'),el('p','Klik paragraf biasa atau subjudul untuk menyunting langsung. Gunakan kolom Markdown untuk format gabungan.'),live);
+  area.parentElement.after(panel);update();
+  const tags=data.records?.filter(r=>r.kind==='tags')||[];
+  if(tags.length){
+    const picks=el('div',null,'actions wide');
+    for(const tag of tags)picks.append(button('+ '+tag.title,()=>{
+      fields.tags.value=[...new Set([...fields.tags.value.split(',').map(x=>x.trim()).filter(Boolean),tag.title])].join(', ');
+      changed();
+    }));
+    fields.tags.parentElement.after(picks);
+  }
+}
+function workflow(row){
+  if(!data.role)return;
+  const bar=$('#workflow'),phase=row.phase||'draft';
+  $('#save').hidden=phase!=='draft';
+  $('#export').hidden=true;
+  $('#approve').parentElement.hidden=!['review','approved'].includes(phase)||data.role==='writer';
+  bar.hidden=false;bar.replaceChildren(el('strong',phases[phase]));
+  if(!row.revision)return;
+  const add=(label,path)=>bar.append(button(label,async()=>{
+    if(dirty)return say('Gunakan revisi tersimpan. Simpan perubahan atau buka kembali naskah.');
+    try{
+      const result=await request(path,{slug:row.meta.slug,revision:row.revision,confirm:$('#approve').checked});
+      if(path==='package'){
+        download(new Blob([JSON.stringify(result)],{type:'application/json'}),row.meta.slug+'.studio.json').click();
+        return say('Paket bertanda tangan berlaku 15 menit. Lanjutkan pemeriksaan rilis di komputer pengelola.');
+      }
+      await load();edit(data.local.find(r=>r.meta.slug===row.meta.slug));say(phases[result.phase]);
+    }catch(err){say(err.message);}
+  }));
+  if(phase==='draft')add('Ajukan tinjauan','submit');
+  if(data.role!=='writer'&&['review','approved'].includes(phase))add('Kembalikan ke draf','return');
+  if(data.role!=='writer'&&phase==='review')add('Setujui revisi','approve');
+  if(data.role==='admin'&&phase==='approved')add('Siapkan rilis','release');
+  if(data.role==='admin'&&phase==='ready'){
+    add('Unduh paket rilis','package');
+    add('Buka siklus baru','return');
+  }
+}
+function catalog(){
+  const kind=$('#kind').value, container=$('#records'),form=$('#recordFields');
+  container.replaceChildren();form.hidden=true;
+  const canEdit=data.role!=='writer';
+  $('#addRecord').hidden=!canEdit;
+  const open=(entry={})=>{
+    form.replaceChildren();form.hidden=false;
+    const inputs={};
+    for(const [name,label] of Object.entries({slug:'Slug',title:'Nama',...(kind==='agenda'?{date:'Tanggal'}:{}),
+      ...(['programs','agenda'].includes(kind)?{summary:'Ringkasan',body:'Keterangan'}:{})})){
+      const l=el('label',label),i=el(name==='body'?'textarea':'input');
+      if(name==='date')i.type='date';
+      i.value=entry[name]||'';i.readOnly=name==='slug'&&!!entry.slug;
+      inputs[name]=i;l.append(i);form.append(l);
+    }
+    form.append(button('Simpan entri',async()=>{
+      try{
+        const meta=Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value.trim()]));
+        await request('record',{kind,meta,version:entry.version});
+        await load();catalog();say('Entri tersimpan.');
+      }catch(err){say(err.message);}
+    }));
+    inputs.title.focus();
+  };
+  $('#addRecord').onclick=()=>open();
+  for(const r of data.records.filter(v=>v.kind===kind)){
+    const line=el('div',null,'row');
+    line.append(el('div',[r.title,r.date,r.summary].filter(Boolean).join(' · ')));
+    if(canEdit)line.append(button('Sunting',()=>open(r)));
+    container.append(line);
+  }
+  if(!container.children.length)container.append(el('p','Belum ada entri.'));
+}
+$('#kind').onchange=catalog;
 $('#resume').onclick=()=>show('Editor');
 $('#convert').onclick=convert;
 $('#create').onclick=()=>edit(data.templates.education,true);
@@ -377,7 +600,8 @@ $('#query').oninput=$('#status').onchange=$('#mediaType').onchange=render;
 for(const action of ['save','preview','export'])$('#'+action).onclick=()=>submit(action);
 const tabs=[...document.querySelectorAll('nav button')];
 function openTab(){
-  const tab=tabs.find(b=>b.textContent.toLowerCase()===location.hash.slice(1));
+  const hash=location.hash.slice(1).replaceAll('%20',' ').replaceAll('%26','&');
+  const tab=tabs.find(b=>b.textContent.toLowerCase()===(hash==='telaah'?'scientific journals':hash));
   show(tab?.textContent||'Dashboard');
 }
 for(const b of tabs)b.onclick=()=>{
@@ -386,6 +610,9 @@ for(const b of tabs)b.onclick=()=>{
 };
 window.onbeforeunload=e=>{if(dirty||pubDirty){e.preventDefault();e.returnValue=true;}};
 load().then(()=>{
+  $('#photoNew').hidden=!canEditPhoto();
+  $('#photoNew').onclick=()=>openPhoto('');
+  if(data.role)online();
   addEventListener('hashchange',openTab);
   openTab();
 }).catch(err=>say(err.message));

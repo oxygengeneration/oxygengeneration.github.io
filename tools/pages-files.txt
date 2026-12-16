@@ -81,7 +81,14 @@ oxy-ai.css
 oxy-ai.js
 oxy-knowledge.js
 privacy.html
+research.css
+research.html
+research.js
+research/konsep-biosorben.html
+research/konsep-bokashi.html
+research/konsep-pirolisis.html
 resources/checklist-aksi.txt
+resources/kerangka-artikel-ilmiah.txt
 robots.txt
 script.js
 sitemap.xml

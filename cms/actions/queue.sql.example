@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS action_jobs (
+  ticket TEXT PRIMARY KEY,
+  revision TEXT NOT NULL UNIQUE,
+  expires INTEGER NOT NULL,
+  bundle TEXT NOT NULL
+);

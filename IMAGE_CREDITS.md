@@ -41,7 +41,7 @@ Diakses dan diunduh pada 13 Desember 2026. Halaman tiap aset menyatakan foto ter
 | `assets/programs/reaction-main.webp` | [Halaman foto aksi bersih pantai](https://unsplash.com/photos/two-people-clean-a-trash-strewn-beach-with-rakes-and-buckets--JM_GYT5PHc) | Kylli Kittus | Unsplash | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Beranda dan kartu Keahlian; `programs/reaction`, `expertise/waste` |
 | `assets/programs/lab-main.webp` | [Halaman foto laboratorium](https://unsplash.com/photos/woman-dropping-a-specimen-on-a-test-tube-DYQfoftWGXw) | National Cancer Institute | Unsplash | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Beranda; `programs/lab` |
 | `assets/services/climate-wind.webp` | [Turbin angin di perbukitan](https://unsplash.com/photos/wind-turbines-on-green-hill--Y95h1xlzRM) | Ella Esguerra | Unsplash | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Kartu Keahlian di beranda dan katalog, `expertise/climate` |
-| `assets/services/water-river.webp` | [Sungai di tengah hutan](https://unsplash.com/photos/an-aerial-view-of-a-river-running-through-a-forest-1oEnl6GQxWE) | Mori M | Unsplash | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Kartu katalog, `expertise/water` |
+| `assets/services/water-river.webp` | [Sungai di tengah hutan](https://unsplash.com/photos/an-aerial-view-of-a-river-running-through-a-forest-1oEnl6GQxWE) | Mori M | Unsplash | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Kartu katalog, `expertise/water`, pratinjau sosial Research & Publications |
 
 Dua foto di `assets/services/` diunduh 14 Desember 2026 dalam format WebP 1440 × 960. Semua foto stok Keahlian berlabel “Foto ilustrasi”.
 
@@ -52,3 +52,5 @@ Kredit untuk kedelapan pasangan WebP baru di assets/insights/ adalah Dokumentasi
 ## Galeri baru dan alat pirolisis
 
 Dokumentasi OxyGen dari unggahan bernomor 1, 2, 4, 6, 7, 8, dan 9. Pemilik mengonfirmasi alat pirolisis pada dua foto pertama. [Pemetaan foto](PHOTO_MAPPING.md) mencatat judul, penggunaan, dan nama varian. Tidak ada atribusi individu yang ditambahkan.
+
+Ilustrasi sampul di `tools/research.view` dan ikon bidang penelitian serta dropdown merupakan grafis SVG internal untuk konsep V2.7.

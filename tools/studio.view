@@ -1,15 +1,39 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Editorial Studio · OxyGen</title><link rel="stylesheet" href="/editorial.css"><link rel="stylesheet" href="/studio.css">
-<script defer src="/studio.js"></script></head>
+<script defer src="/photo.js"></script><script defer src="/studio.js"></script></head>
 <body><aside><strong>OxyGen</strong><span>Editorial Studio</span>
-<nav aria-label="Ruang kerja"><button>Dashboard</button><button>Artikel</button><button>Media</button><button>Publikasi</button><button>Panduan</button></nav>
+<nav aria-label="Ruang kerja"><button>Dashboard</button><button>Artikel</button><button>Media</button><button>Publikasi</button><button hidden id="catalogTab">Katalog</button><button>Panduan</button><button hidden id="reviewTab">Scientific Journals</button><button hidden id="msTab">Manuscripts</button><button hidden id="issueTab">Volumes &amp; Issues</button><button hidden id="reviewersTab">Reviewers</button></nav>
+<button hidden id="logout">Keluar</button>
 <button id="theme">Ganti tema</button></aside>
 <main><header><div><small>RUANG KERJA LOKAL</small><h1>Dashboard</h1></div><button hidden id="resume">Kembali ke editor</button><button id="create">+ Artikel baru</button></header>
 <p role="status" id="message"></p>
 <div id="stats"></div>
+<section hidden id="reviewPanel">
+<div id="scienceStats"></div>
+<header><h2>Manuscript Management</h2><button id="scienceNew">+ New</button></header>
+<p>Simulasi privat · Gunakan data uji tanpa identitas pribadi. Semua tahap termasuk Terbit hanya catatan internal.</p>
+<p id="scienceHelp"></p><div id="scienceList"></div>
+<label>Kode naskah <input id="reviewCode" list="reviewCodes" maxlength="31" placeholder="MS-001"></label>
+<datalist id="reviewCodes"></datalist>
+<details><summary>Title &amp; Authors</summary><label>Judul<input data-ms="title" maxlength="300"></label><label>Penulis<input data-ms="authors" maxlength="300"></label></details>
+<details><summary>Abstract &amp; Keywords</summary><label>Abstrak<textarea data-ms="abstract" maxlength="4000"></textarea></label><label>Kata kunci<input data-ms="keywords" maxlength="300"></label></details>
+<details><summary>Manuscript &amp; PDF</summary><label>Kode dokumen privat (unggahan ditutup)<input data-ms="document" maxlength="300"></label></details>
+<details><summary>Review &amp; Revision</summary>
+<ol id="reviewLog"></ol>
+<label>Tahap berikutnya <select id="reviewStep"></select></label>
+<label id="reviewConflict"><input type="checkbox" id="reviewClear"> Penelaah sesuai bidang dan bebas konflik kepentingan</label>
+<label>Catatan pemeriksaan, kode penelaah atau alasan keputusan<textarea id="reviewNote" rows="5" maxlength="2000"></textarea></label>
+</details>
+<details><summary>Publication Metadata</summary><label>Volume<input data-ms="volume" maxlength="300"></label><label>Edisi<input data-ms="issue" maxlength="300"></label><label>DOI<input data-ms="doi" maxlength="300"></label></details>
+<button id="reviewSave">Simpan tahap</button>
+</section>
 <div id="controls"><input aria-label="Pencarian" placeholder="Cari judul, topik atau nama berkas…" type="search" id="query"><select aria-label="Status artikel" id="status"><option value="">Semua status</option><option value="draft">Draf lokal</option><option value="published">Terbit</option></select></div>
 <section id="list"></section>
+<section id="catalog" hidden>
+<div class="actions"><label>Kelola <select id="kind"><option value="programs">Program</option><option value="agenda">Agenda</option><option value="categories">Kategori</option><option value="tags">Tag</option></select></label><button id="addRecord">+ Entri baru</button></div>
+<p>Perubahan tersimpan di ruang redaksi. Situs publik tetap menggunakan katalog yang telah diterbitkan.</p>
+<div id="recordFields" class="box" hidden></div><div id="records"></div></section>
 <section id="publication" hidden>
 <button id="newPublication">+ Publikasi baru</button>
 <form id="record" hidden class="box">
@@ -20,7 +44,26 @@
 <button type="submit">Ekspor entri JSON</button>
 <output id="pubResult"></output>
 </form></section>
+<dialog id="photoEditor" aria-labelledby="photoTitle">
+<div class="photoTop"><div><small>STUDIO FOTO · V2.7</small><h2 id="photoTitle">Edit foto</h2></div><button id="photoClose">Batal</button></div>
+<div class="photoGrid">
+<div><div class="photoStage"><canvas id="crop" aria-label="Pratinjau hasil potong"></canvas></div>
+<p id="dimensions"></p><p>Geser foto atau gunakan pengatur posisi. Foto asli tetap tersimpan.</p></div>
+<div class="photoControls">
+<label>Ganti dari perangkat<input type="file" id="replacement" accept="image/jpeg,image/png,image/webp"></label>
+<label>Pilih dari Media<select id="photoSource"></select></label>
+<label>Rasio potong<select id="photoRatio"><option value="0">Asli</option><option value="16/9">16:9 · Sampul</option><option value="3/2">3:2</option><option value="4/3">4:3</option><option value="1/1">1:1 · Persegi</option><option value="4/5">4:5 · Potret</option><option value="9/16">9:16</option></select></label>
+<label>Perbesar <output id="scaleText"></output><input type="range" id="scale" min="100" max="400" value="100"></label>
+<label>Posisi horizontal<input type="range" id="posX" min="0" max="1000" value="500"></label>
+<label>Posisi vertikal<input type="range" id="posY" min="0" max="1000" value="500"></label>
+<label>Lebar hasil (px)<input id="photoWidth" type="number" min="1" max="1600" step="1"></label>
+<button id="photoReset">Atur ulang</button>
+</div></div>
+<p role="status" id="photoNotice"></p>
+<div class="photoBottom"><button id="photoApply" disabled>Simpan salinan</button></div>
+</dialog>
 <section hidden id="library"><h2>Siapkan WebP</h2>
+<button hidden id="photoNew">+ Edit foto baru</button>
 <p>JPEG, PNG atau WebP hingga 12 MiB. Konversi di browser tanpa mengunggah. Periksa izin dan simpan turunan yang disetujui di assets/insights/.</p>
 <label>Nama dasar <input id="basename" placeholder="nama-foto"></label>
 <label>Foto <input type="file" accept="image/jpeg,image/png,image/webp" id="upload"></label>
@@ -42,4 +85,5 @@
 <p id="feedback" role="status"></p>
 <iframe sandbox="allow-same-origin" title="Pratinjau artikel" hidden></iframe>
 <label><input id="approve" type="checkbox"> Redaksi menyetujui versi ini, hak foto dan publikasi seluruh data.</label>
-<button id="export">Ekspor Markdown final</button></section></main></body></html>
+<button id="export">Ekspor Markdown final</button>
+<div id="workflow" class="actions" hidden></div></section></main></body></html>

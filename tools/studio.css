@@ -55,4 +55,42 @@ input::placeholder,textarea::placeholder{color:var(--ink);opacity:.74}
 #mediaCount{color:var(--tone)}
 #history,#mediaType,#pubFields select{min-width:0}
 input[readonly]{background:var(--paper)}
+.live{max-height:24rem;overflow:auto;overflow-wrap:anywhere;margin-top:.6rem}
+.live blockquote{margin:1rem 0;padding-left:1rem;border-left:4px solid var(--tone)}
+.live [contenteditable]:is(:hover,:focus){outline:2px solid var(--tone);outline-offset:-2px;border-radius:.3rem}
+#workflow{justify-content:flex-start}
+#workflow strong{color:var(--tone)}
+#catalog .box{margin-bottom:1rem}
+#logout{border-color:#78ad9e}
+#photoEditor{color:var(--ink);background:var(--card);padding:clamp(1rem,3vw,2rem);width:min(970px,96vw);max-width:96vw;max-height:94dvh;border:1px solid var(--rule);border-radius:1.2rem;overscroll-behavior:contain}
+#photoEditor::backdrop{background:rgba(3,24,21,.76)}
+.photoTop,.photoBottom{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.photoGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,32%);gap:1.5rem;margin-top:1rem}
+.photoStage{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:#062622;border-radius:.9rem;height:clamp(235px,52vh,515px);overflow:hidden}
+#crop{display:block;max-width:100%;max-height:100%;touch-action:none;cursor:grab;object-fit:contain}
+#crop:active{cursor:grabbing}
+.photoControls{min-width:0}
+.photoControls input[type=range]{accent-color:var(--tone);padding:0;cursor:pointer;margin:.3rem 0}
+#dimensions,#photoNotice{font-size:.9rem;color:var(--tone);font-weight:700;margin:.75rem 0}
+#photoApply,#photoNew{background:#d3ff79;color:#12362c}
+#photoApply:disabled{opacity:.55;cursor:default}
+.photoBottom{justify-content:flex-end}
+@media(max-width:740px){
+  .photoGrid{grid-template-columns:minmax(0,1fr);gap:.4rem}
+  .photoGrid>div:first-child{display:contents}
+  .photoStage{height:29dvh;position:sticky;top:-1rem;z-index:1}
+  #photoEditor{scroll-padding:32dvh 0 5rem}
+  .photoBottom{position:sticky;bottom:-1rem;padding:.65rem 0;background:var(--card)}
+  #photoApply{width:100%}
+}
 @media(max-width:540px){#fields,#pubFields,#editor fieldset{grid-template-columns:minmax(0,1fr)}}
+
+#scienceStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+#scienceStats strong{display:block;font:700 1.5rem Outfit;color:var(--tone)}
+#reviewPanel details{background:var(--card);padding:1rem;border-radius:.65rem;margin:.7rem 0;border:1px solid var(--rule);overflow-wrap:anywhere}
+#reviewPanel summary{cursor:pointer;font-weight:700}
+#reviewPanel label{display:grid;gap:.35rem;margin:.5rem 0}
+#reviewPanel :is(input,textarea,select){min-width:0}
+#reviewPanel #reviewConflict{display:flex;align-items:center}
+#scienceNew,#reviewSave{background:#d3ff79;color:#12362c}
+#scienceList button{overflow-wrap:anywhere;margin:0 .5rem .5rem 0}

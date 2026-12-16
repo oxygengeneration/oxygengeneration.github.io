@@ -18,7 +18,7 @@ createServer(async(req,res)=>{
     }
     const name=url.pathname.slice(1);
     if(/^assets\/[^/]+\.(png|jpg|jpeg)$/i.test(name))throw Error();
-    if(!/^(?:robots\.txt|[\w-]+\.(?:js|css|html|xml|png)|preview-activities\/articles\.json|data\/(?:articles|content)\.json|(?:preview-insights|preview-activities|insights)\/[\w-]+\.html|(?:assets|resources)\/[\w/-]+\.[a-zA-Z0-9]+)$/.test(name)) throw Error();
+    if(!/^(?:robots\.txt|[\w-]+\.(?:js|css|html|xml|png)|preview-activities\/articles\.json|data\/(?:articles|content)\.json|(?:preview-insights|preview-activities|research|insights)\/[\w-]+\.html|(?:assets|resources)\/[\w/-]+\.[a-zA-Z0-9]+)$/.test(name)) throw Error();
     const file=await realpath(resolve(name));
     const mime=types[name.split('.').pop().toLowerCase()];
     if(!mime || !file.startsWith(root+sep) || file!==resolve(name)) throw Error();
