@@ -1,5 +1,9 @@
 # Riwayat perubahan OxyGen
 
+## 16 Desember 2026 — Dashboard dan RSS di footer
+
+Tautan langsung RSS dihapus dari footer. Feed XML dan penemuan otomatis tetap tersedia. Tautan Dashboard di sepuluh halaman dan templat Insights membuka Studio dengan sesi yang ada atau menawarkan login GitHub. Uji build Insights, simulasi GA4 dan Chrome dalam mode normal serta pengurangan gerak lulus. Tombol login daring terverifikasi tanpa masuk ke akun nyata.
+
 ## 16 Desember 2026 — Pemisahan GitHub Pages
 
 - Rilis e2d4ab3 membatasi main pada 88 berkas. Sebanyak 93 berkas pendukung tetap di development. Sebelumnya Pages menyajikan sumber Studio sebagai teks statis. URL tersebut kini mengembalikan 404. Riwayat dan branch publik masih dapat dibaca.

@@ -42,7 +42,7 @@ ${demo?'':`<script defer src="${p}analytics.js"></script>`}
 ${a?'<progress aria-label="Progres membaca" max="100" value="0"></progress>':''}</header>
 <main id="main">${main}</main>
 <footer class="footer"><div class="container"><strong>OxyGen Insights</strong>
-<nav aria-label="Navigasi bawah"><a href="${p}${archivePath}">Arsip</a><a href="${p}feed.xml">RSS</a><a href="${p}privacy.html">Privasi</a><a href="mailto:oxygenreactiono2@gmail.com">Hubungi redaksi</a></nav></div></footer>
+<nav aria-label="Navigasi bawah"><a href="${p}${archivePath}">Arsip</a><a href="${p}privacy.html">Privasi</a><a href="mailto:oxygenreactiono2@gmail.com">Hubungi redaksi</a> <a href="https://oxygen-cms.oxygenreactiono2.workers.dev/" rel="noreferrer">Dashboard</a></nav></div></footer>
 </body></html>\n`;
 }
 function card(a,base,lead=false,featured=false) {
