@@ -299,6 +299,8 @@
     "slug": "checklist",
     "title": "Checklist perencanaan aksi lingkungan",
     "category": "Template",
+    "topic": "Aksi lingkungan",
+    "approved": true,
     "summary": "Template kerja awal untuk dokumentasi program.",
     "body": "Unduh dan lengkapi sesuai kondisi aktual. Template ini merupakan materi baru, bukan publikasi resmi organisasi.",
     "image": "",

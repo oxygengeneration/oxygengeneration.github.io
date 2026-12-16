@@ -31,11 +31,11 @@
           const card = document.createElement('a');
           card.href = item.articlePath;
           card.className = 'feature-card';
-          const image = new Image(640,480);
-          if (/-(1200|1448|1600)w\.webp$/.test(item.image)) {
+          const image = new Image(640,360);
+          if (/-\d+w\.webp$/.test(item.image) && Number(item.image.match(/-(\d+)w\.webp$/)[1])>640) {
             const width = item.image.match(/-(\d+w)\.webp$/)[1];
             image.srcset = item.image.replace(width,'640w')+' 640w, '+item.image+' '+width;
-            image.sizes = '216px';
+            image.sizes = '(max-width:640px) 100vw, min(32vw, 420px)';
           }
           image.loading = 'lazy';
           image.alt = item.imageAlt;

@@ -1,5 +1,13 @@
 # Panduan gambar OxyGen
 
+## Pemilihan dalam Studio lokal
+
+Gunakan pencarian dan filter pemakaian di Media Library untuk meninjau foto yang dirujuk artikel. Periksa dimensi, varian pratinjau dan konteks sebelum memilih foto untuk galeri. Foto yang tidak dipakai artikel bisa tetap digunakan di beranda atau halaman lain. Periksa izin dan tulis teks alternatif sesuai konteks.
+
+## Media Library V2.5
+
+Gunakan [Studio](EDITORIAL_STUDIO_GUIDE.md) untuk menelusuri gambar berdasarkan nama atau slug artikel. Peringatan lebar di bawah 1000 px menandai keterbatasan untuk sampul besar. Thumbnail tetap dapat digunakan. Konversi di browser menghasilkan WebP sesuai lebar aktual hingga 1600 px serta turunan hingga 640 px. Periksa hasil secara manual dan simpan hanya versi berizin. Simpan sumber privat di luar repositori.
+
 ## Lokasi aset
 
 | Folder | Penggunaan |

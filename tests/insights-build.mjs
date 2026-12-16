@@ -13,7 +13,7 @@ function success(){
   assert.equal(result.status,0,result.stderr);
 }
 try {
-  for(const f of ['sitemap.xml','data/content.json','assets/services/water-river.webp',
+  for(const f of ['sitemap.xml','data/content.json','resources/checklist-aksi.txt','assets/services/water-river.webp',
     'assets/services/climate-wind.webp','assets/insights/water-river-640w.webp',
     'assets/insights/climate-wind-640w.webp','assets/programs/academy-main.webp']) {
     mkdirSync(dirname(join(dir,f)),{recursive:true});

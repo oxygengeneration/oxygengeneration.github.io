@@ -47,11 +47,13 @@ export function searchKnowledge(question, catalog = []) {
   }
   const query = words(question);
   const catalogEntries = (Array.isArray(catalog) ? catalog : []).filter(item =>
-    item && kinds.has(item.kind) && typeof item.slug === 'string' && slugFormat.test(item.slug) &&
+    item && !item.confidential && (!item.status || !['draft','review','demo'].includes(item.status)) &&
+    (item.kind!=='publications'||item.approved===true) && kinds.has(item.kind) && typeof item.slug === 'string' && slugFormat.test(item.slug) &&
     typeof item.title === 'string' && typeof item.summary === 'string'
   ).map(item => ({
     id: item.kind + ':' + item.slug,
-    terms: item.title + ' ' + item.slug + ' ' + (typeof item.category === 'string' ? item.category : ''),
+    summaryTerms: item.articlePath || item.kind==='publications' ? item.summary : '',
+    terms: [item.title,item.slug,item.topic,item.program,...(Array.isArray(item.tags)?item.tags:[])].join(' ') + ' ' + (typeof item.category === 'string' ? item.category : ''),
     href: item.kind === 'news' && item.articlePath === 'insights/'+item.slug+'.html'
       ? item.articlePath : 'hub.html?section=' + item.kind + '&item=' + item.slug,
     text: {
@@ -61,7 +63,9 @@ export function searchKnowledge(question, catalog = []) {
   }));
   return [...entries, ...catalogEntries].map(entry => {
     const terms = words(entry.terms);
-    return {entry, score: [...query].filter(word => terms.has(word)).length};
+    const summary = words(entry.summaryTerms || '');
+    const score = [...query].reduce((total,word)=>total+(terms.has(word)?4:summary.has(word)?1:0),0);
+    return {entry, score};
   }).filter(result => result.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, 4)

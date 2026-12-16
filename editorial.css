@@ -6,6 +6,12 @@
   font-display: swap;
 }
 
+.filters.research-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); gap:.75rem; }
+.filters.research-filters > * { width:100%; min-width:0; }
+.form-grid .contact-consent { display:flex; align-items:center; gap:.75rem; }
+.form-grid .contact-consent input { width:1.35rem; height:1.35rem; flex:none; }
+.detail .text-link { overflow-wrap:anywhere; }
+
 @font-face {
   font-family: "Plus Jakarta Sans";
   src: url("assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
@@ -179,13 +185,18 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 #latest-articles .section-label { margin:0 0 .35rem; font-size:.75rem; }
 #latest-articles h2 { margin:0; font-size:clamp(1.55rem,2.25vw,2.1rem); line-height:1.2; }
 #latest-articles[hidden] { display:none; }
-#latest-articles .feature-card {
-  display:grid; grid-template-columns:min(25%,216px) minmax(0,1fr); align-items:center;
-  gap:clamp(1rem,2vw,1.75rem); padding:1rem 0; border:0; border-radius:0;
-  border-top:1px solid var(--line); background:transparent; box-shadow:none; color:var(--text);
+#latest-articles .activity-list {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,2vw,1.75rem);
 }
-#latest-articles img { display:block; width:100%; height:auto; border-radius:.45rem; }
-#latest-articles img[src$="-1200w.webp"] { aspect-ratio:4/3; object-fit:contain; background:var(--light); }
+#latest-articles .feature-card {
+  display:block; padding:0; border:0; border-radius:0;
+  background:transparent; box-shadow:none; color:var(--text);
+}
+#latest-articles img {
+  display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover;
+  border-radius:1rem; margin-bottom:1rem;
+}
+#latest-articles a[href$="/catatan-laboratorium.html"] img { object-position:center 70%; }
 #latest-articles small { color:var(--primary-2); font-weight:750; }
 #latest-articles h3 { margin:.45rem 0; font:700 clamp(1.125rem,1.45vw,1.35rem)/1.22 var(--font-display); }
 #latest-articles p { max-width:72ch; margin:0 0 .65rem; color:var(--muted); }
@@ -193,8 +204,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 #latest-articles .feature-card:is(:hover,:focus-visible) h3 { text-decoration:underline; text-underline-offset:.15em; }
 @media(max-width:640px) {
   #latest-articles .section-top { align-items:flex-start; }
-  #latest-articles .feature-card { grid-template-columns:1fr; gap:1rem; }
-  #latest-articles img { max-width:216px; }
+  #latest-articles .activity-list { grid-template-columns:1fr; gap:2rem; }
 }
 .article-result { display:flex; flex-direction:column; height:100%; }
 .article-result:focus-visible { outline-offset:-4px; }

@@ -1,10 +1,35 @@
 # Roadmap pengembangan OxyGen
 
+## Rilis V2.5 — 16 Desember 2026
+
+Pemilik menyetujui penerbitan situs statis melalui main di GitHub Pages. Catatan lokal di bawah merekam tahap sebelum persetujuan. Studio tetap lokal. CMS daring, Worker dan perubahan akun Google berada di luar rilis ini.
+
+## Kelanjutan V2.5 setelah rilis Analytics
+
+- Sinkronisasi lokal selesai. Development maju dua commit ke 42a6b55 dari main. Cadangan 65 berkas dicocokkan sebelum penyuntingan. Tidak ada commit baru, push, merge atau deployment.
+- Editorial Studio dan Media Library selesai diuji lokal. Editor dapat memulihkan revisi, memilih foto berdasarkan pemakaian, mengisi galeri dan sumber, lalu memeriksa pratinjau.
+- Research Repository mendukung ekspor metadata per entri, validasi berkas dan data terstruktur. Katalog menunggu dokumen riset berizin.
+- Oxy AI memprioritaskan kecocokan judul dari indeks publik. Pengguna konsultasi dan kemitraan dapat meninjau draf email.
+- Pemeriksaan keluaran tanpa penulisan tersedia untuk persiapan CMS. Autentikasi daring dan Worker belum diaktifkan. Hasil pengujian tercatat di [TESTING.md](TESTING.md).
+
 ## Google Analytics 4 Standard — 16 Desember 2026
 
-- Rilis khusus Analytics dari main. Modul bersama, 12 halaman publik, templat artikel terbit, [11 event khusus](ANALYTICS_EVENTS.md), persetujuan dasar, pengaturan footer, kebijakan privasi dan batas biaya Rp0.
+- Rilis khusus Analytics di main melalui commit `42a6b55`. Modul bersama, 12 halaman publik, templat artikel terbit, [11 event khusus](ANALYTICS_EVENTS.md), persetujuan dasar, pengaturan footer, kebijakan privasi dan batas biaya Rp0.
 - Chrome simulasi lulus untuk izin, penolakan, pencabutan, perubahan lintas konteks, sanitasi, tema, tombol Oxy AI, tampilan ponsel dan desktop. Tidak ada pengiriman ke properti produksi.
-- Menunggu pemeriksaan [pengaturan properti](GOOGLE_ANALYTICS_GUIDE.md) oleh pemilik, termasuk penonaktifan Enhanced Measurement. Verifikasi Realtime dan permintaan aktual memerlukan rilis yang disetujui. Tidak ada persetujuan untuk memublikasikan V2.5.
+- GitHub Pages terverifikasi pada 35 URL. Pemeriksaan [pengaturan properti](GOOGLE_ANALYTICS_GUIDE.md) termasuk Enhanced Measurement dan laporan Realtime masih menunggu akses pemilik. V2.5 tetap lokal.
+
+## V2.5 — 16 Desember 2026
+
+1. Baseline selesai. Branch development di a96e3f5 dengan enam perubahan lokal audit dan lanskap serta spesifikasi di assets. Lima naskah terbit, 65 gambar di assets dengan SHA-256 berbeda. Lihat [audit produksi](AUDIT_WEBSITE.md). Redirect lama belum tersedia. Worker nonaktif.
+2. Studio selesai lokal, validasi bersama di tools/article.mjs, revisi dan ekspor di tools/studio.mjs.
+3. Media selesai lokal. Sebanyak 64 gambar raster, dimensi aktual, hubungan artikel dan turunan WebP melalui browser. SVG tidak diterima.
+4. Repositori riset terintegrasi dengan katalog publikasi. Satu template tersedia. Naskah riset dan PDF menunggu sumber resmi.
+5. SEO selesai lokal. Sitemap 32 URL, Open Graph dan JSON-LD diperbarui. Verifikasi Search Console menunggu pemilik.
+6. Oxy AI lokal dan Worker simulasi selesai. Indeks terbit dipakai kedua jalur. CORS produksi, model dan Turnstile menunggu akun serta izin.
+7. Formulir konsultasi dan kemitraan selesai lokal dengan persetujuan privasi, validasi dan draf email. Pengiriman tidak diuji.
+8. Evaluasi [CMS](CMS_SETUP_GUIDE.md) selesai. Aktivasi terblokir sampai autentikasi, kuota dan izin pemilik terverifikasi.
+9. Pengujian lokal selesai. Chrome meluluskan 120 pemeriksaan dua mode, 557 referensi lokal memiliki target. Studio menghasilkan ekspor simulasi terisolasi dan empat pratinjau. Batas pengujian ada di [TESTING](TESTING.md).
+10. [Laporan V2.5](LAPORAN_PENGEMBANGAN_V2.5.md), panduan dan bukti selesai lokal. Berkas verifikasi Google di root belum diterbitkan. Commit, push, merge, rilis, perubahan akun dan biaya menunggu persetujuan terpisah.
 
 ## V2.4 — Platform editorial
 

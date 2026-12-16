@@ -17,6 +17,35 @@ Jika node tidak ada di PATH, gunakan `& 'C:\Program Files\Adobe\Adobe Photoshop 
 - Periksa tidak adanya frame dan pustaka sebelum persetujuan, jumlah permintaan tag sesudahnya, cookie simulasi, empat jenis consent, ID tujuan, satu page_view per dokumen, 11 event, parameter uji privat, referrer kosong, galat runtime dan konsol. Navigasi, Web Share dan komunikasi Google diuji dengan simulasi.
 - Hasil lokal lulus. Pemeriksaan performa mencakup pemuatan defer, ukuran modul dan permintaan jaringan yang dipicu. Tidak ada skor Lighthouse atau estimasi dampak pustaka Google asli. Jalankan juga pengujian situs di bawah. Setelah izin publikasi, ikuti pemeriksaan produksi dan pengaturan Enhanced Measurement di [panduan](GOOGLE_ANALYTICS_GUIDE.md).
 
+## V2.5 — 16 Desember 2026
+
+Hasil setelah sinkronisasi ke 42a6b55
+
+- Chrome meluluskan 120 pemeriksaan dalam mode normal dan reduced-motion. Studio lulus pada tujuh lebar layar dan dua tema. Simulasi GA4 mencakup 12 halaman dan 11 event tanpa mengirim data ke Google.
+- Server pratinjau merespons 32 URL sitemap dan lima berkas pendukung dengan isi tidak kosong. Jalur uji draf, skrip Studio, dua sumber gambar dan konfigurasi Git menghasilkan 404. Pengujian HTTP ini memeriksa respons lokal, bukan izin akses GitHub Pages.
+- Pemeriksaan generator, revisi, konflik, validasi publikasi dan indeks lulus. Seluruh 113 target lokal dalam tautan Markdown yang diperiksa tersedia. Pemindaian pola umum kunci privat dan token tidak menemukan kecocokan pada sumber yang diperiksa. Cakupan tidak termasuk riwayat Git.
+
+Pengujian lanjutan setelah sinkronisasi ke main 42a6b55 dilakukan dari root dengan Node 22.18 dan Chrome. Gunakan jalur lengkap Node bila diperlukan. Tidak ada pemasangan paket.
+
+```powershell
+node tools/build-insights.mjs --check
+node tests/studio.mjs
+node tests/studio-browser.mjs
+node tests/insights-build.mjs
+node tests/analytics.mjs
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\verify.ps1 -Insights -Browser "C:\Program Files\Google\Chrome\Application\chrome.exe"
+git diff --check
+```
+
+Jalankan build demo sesuai petunjuk V2.4 sebelum suite browser dan pengujian generator. Runner Studio membuat profil, draf dan tujuan unduhan sementara. Cakupannya meliputi dua tema, tujuh lebar layar, pemulihan revisi, foto, referensi, pratinjau dan ekspor publikasi. Uji Node juga memeriksa konflik versi, dokumen rusak, slug ganda dan indeks tidak sinkron. PDF simulasi hanya menguji penanda berkas. Periksa isi, keamanan, aksesibilitas dan izin dokumen nyata sebelum rilis.
+
+
+Tambahkan `node tests/studio.mjs` pada rangkaian V2.4. Uji menggunakan loopback dan direktori sementara untuk revisi, konflik slug, penolakan Origin dan token salah, batas ukuran, traversal, SVG, URL berbahaya, escaping HTML, persetujuan ekspor dan dua build identik. Periksa indeks, RSS, sitemap, Oxy AI dan ketiadaan perubahan pada sumber asli.
+
+Chrome dengan -Insights tanpa -Screenshots meluluskan 120 pemeriksaan dalam dua mode. Tambahan meliputi filter publikasi, kondisi kosong dan formulir 360 px. Untuk uji Studio, jalankan server sesuai [panduan](EDITORIAL_STUDIO_GUIDE.md), periksa lebar 360/390/768/1024/1366/1440/1920, lalu uji editor, revisi, pratinjau, Media, penolakan SVG dan konversi WebP. Gunakan profil bersih tanpa draf untuk tangkapan layar. Tangkapan V2.5 diambil terpisah dari runner V2.4.
+
+Audit lokal memeriksa 557 referensi HTML dan CSS termasuk fragmen serta varian responsif. Pemindaian pola kunci umum tidak mendeteksi kecocokan di sumber yang diperiksa. Belum mencakup pembaca layar, zoom manual 200%, perangkat fisik, aplikasi email, PDF penelitian aktual, akun eksternal dan deployment V2.5.
+
 ## Halaman artikel lengkap
 
 Gunakan perintah V2.4 dengan opsi `-Insights -Screenshots` di bawah. Runner juga menangkap seluruh halaman contoh dari header hingga footer di `docs/v2.4-story-full-*.png`. Frame diperpanjang untuk mengambil seluruh isi dan bilah progres merepresentasikan area yang terlihat dalam frame tersebut.

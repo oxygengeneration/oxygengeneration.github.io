@@ -1,5 +1,6 @@
-import {existsSync} from 'node:fs';
+import {existsSync,realpathSync,openSync,readSync,closeSync} from 'node:fs';
 
+import {resolve} from 'node:path';
 export const esc = value => String(value).replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 export function check(value, message) {
@@ -7,7 +8,8 @@ export function check(value, message) {
 }
 export function asset(path, type = /\.(webp|avif|jpg|png)$/) {
   check(typeof path === 'string' && /^(assets|resources)\/[\w/-]+\.[a-z0-9]+$/.test(path)
-    && type.test(path) && existsSync(path), 'Aset lokal tidak valid: ' + path);
+    && !/^assets\/[^/]+\.(png|jpg|jpeg)$/i.test(path)
+    && type.test(path) && existsSync(path) && realpathSync(path)===resolve(path), 'Aset lokal tidak valid: ' + path);
   return path;
 }
 export function https(url) {
@@ -15,17 +17,33 @@ export function https(url) {
   check(link.protocol === 'https:' && !link.username && !link.password, 'URL tidak aman');
   return esc(link.href);
 }
+export function webpSize(path){
+  let width,height;
+  const bytes=Buffer.alloc(30);
+  const fd=openSync(path,'r');
+  try{check(readSync(fd,bytes,0,30,0)===30,'Header gambar tidak lengkap');}
+  finally{closeSync(fd);}
+  const kind=bytes.toString('ascii',12,16);
+  check(bytes.toString('ascii',0,4)==='RIFF' && bytes.toString('ascii',8,12)==='WEBP' &&
+    ['VP8 ','VP8X','VP8L'].includes(kind),'WebP tidak valid');
+  if(kind==='VP8 '){width=bytes.readUInt16LE(26)&16383;height=bytes.readUInt16LE(28)&16383;}
+  if(kind==='VP8X'){width=1+bytes.readUIntLE(24,3);height=1+bytes.readUIntLE(27,3);}
+  if(kind==='VP8L'){const bits=bytes.readUInt32LE(21);width=1+(bits&16383);height=1+((bits>>>14)&16383);}
+  check(width&&height,'Dimensi WebP tidak valid');
+  return {width,height};
+}
+
 export function picture(path, alt, prefix, eager = false) {
-  const original = path.startsWith('assets/insights/') && /-(1200|1448|1600)w\.webp$/.test(path);
+  asset(path);
+  const original = path.startsWith('assets/insights/') && /-([1-9]\d*)w\.webp$/.test(path);
   const small = original ? path.replace(/-\d+w\.webp$/, '-640w.webp') : {
     'assets/hero/hero-main.webp':'assets/hero/hero-main-960w.webp',
     'assets/services/climate-wind.webp':'assets/insights/climate-wind-640w.webp',
     'assets/services/water-river.webp':'assets/insights/water-river-640w.webp'
   }[path];
   const forest = path === 'assets/hero/hero-main.webp';
-  const width = original ? Number(path.match(/-(\d+)w\.webp$/)[1]) : forest ? 1920 : small ? 1440 : 1200;
-  const height = original ? (width===1200 ? 1600 : width===1448 ? 1086 : path.includes('diskusi-lapangan') ? 1175 : path.includes('kunjungan-lapangan') ? 901 : 1200) : forest ? 1080 : width*2/3;
-  const srcset = small ? ' srcset="'+prefix+asset(small)+' '+(forest?960:640)+'w, '+prefix+path+' '+width+'w" sizes="(max-width: 700px) 94vw, '+(eager? '780':'400')+'px"' : '';
+  const {width,height}=path.endsWith('.webp')?webpSize(path):{width:1200,height:800};
+  const srcset = small && small!==path && existsSync(small) && width>640 ? ' srcset="'+prefix+asset(small)+' '+(forest?960:640)+'w, '+prefix+path+' '+width+'w" sizes="(max-width: 700px) 94vw, '+(eager? '780':'400')+'px"' : '';
   return '<img src="'+prefix+asset(path)+'"'+srcset+' alt="'+esc(alt)+'" width="'+width+'" height="'+height+'" '+(eager?'fetchpriority="high"':'loading="lazy"')+' decoding="async">';
 }
 

@@ -126,7 +126,7 @@
   color: var(--chat-ink);
   background: var(--chat-control);
 }
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 768px) {
   .oxy-ai-form input, .oxy-ai-form button { min-height: 36px; }
   .oxy-ai-form input { font-size: 16px; }
   .oxy-ai-form input::placeholder { font-size: 13px; }

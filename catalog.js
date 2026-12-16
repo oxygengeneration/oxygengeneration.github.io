@@ -5,7 +5,7 @@ const OxyGenCatalog = (() => {
     'services', 'expertise', 'programs', 'projects', 'news', 'events',
     'publications', 'team', 'careers', 'impact'
   ]);
-  const optionalStrings = ['category', 'summary', 'body', 'status', 'date', 'image', 'imageAlt', 'url', 'focusTitle'];
+  const optionalStrings = ['category', 'summary', 'body', 'status', 'date', 'image', 'imageAlt', 'url', 'focusTitle', 'topic', 'year', 'program', 'author', 'abstract', 'doi', 'sourceUrl'];
   const formatError = 'Format katalog tidak valid. Hubungi OxyGen jika masalah berlanjut.';
 
   function validate(data) {
@@ -25,6 +25,16 @@ const OxyGenCatalog = (() => {
         throw new Error(formatError);
       }
 
+      if(item.confidential || ['draft','review','demo'].includes(item.status))throw new Error(formatError);
+      if (item.kind==='publications') {
+        if (item.approved!==true || (item.year&&!/^\d{4}$/.test(item.year)) ||
+            (item.doi&&!/^10\.\d{4,9}\/[-._;()/:a-z0-9]+$/i.test(item.doi)) ||
+            (item.url&&!/^resources\/[\w/-]+\.(pdf|txt)$/.test(item.url))) throw new Error(formatError);
+        if(item.sourceUrl){
+          const source=new URL(item.sourceUrl);
+          if(source.protocol!=='https:'||source.username||source.password)throw new Error(formatError);
+        }
+      }
       const key = item.kind + '/' + item.slug;
       if (keys.has(key)) throw new Error(formatError);
       keys.add(key);

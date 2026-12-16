@@ -1,12 +1,44 @@
 # Riwayat perubahan OxyGen
 
-## 16 Desember 2026 — Rilis Analytics
+## 16 Desember 2026 — Rilis situs statis V2.5
 
-Uji rilis terpisah dari V2.5 meluluskan 118 pemeriksaan Chrome. Pengujian tambahan menggunakan pustaka Google asli dengan intersepsi lokal seluruh hit. Pengaturan global sebelum inisialisasi mencegah page_view ganda. Beranda, artikel, pencarian dan program masing-masing mengirim satu page_view ke pencegat. Tidak ditemukan teks simulasi privat pada payload. Pencabutan menghentikan pengukuran dan membersihkan cookie host serta domain. Penerimaan data pada dashboard Google belum diperiksa.
+- Finalisasi dari `42a6b55` untuk GitHub Pages dengan Studio lokal, pembaruan katalog, Insights dan Oxy AI. Spesifikasi lokal pemilik tidak disertakan.
+- Lulus pemeriksaan generator, Studio, 120 pemeriksaan Chrome dan simulasi GA4. Uji keamanan mencakup pembatasan akses Studio, sanitasi dan pemindaian pola kredensial umum. Cakupan ini terbatas pada pengujian lokal dan tinjauan berkas.
+- Worker dan CMS daring tetap nonaktif. Dashboard Google dan pengiriman email tidak diuji. Tidak ada dependensi atau layanan berbayar baru.
+
+## 16 Desember 2026 — lanjutan V2.5 lokal di atas main 42a6b55
+
+- Mempertahankan rilis Search Console dan GA4 serta pekerjaan lokal saat menyelaraskan development. Tidak ada publikasi V2.5.
+- Menambahkan pemulihan revisi, isian visual galeri dan referensi, filter penggunaan foto serta ekspor satu entri publikasi dengan validasi metadata dan berkas lokal.
+- Memperbarui hasil pencarian Oxy AI, pratinjau email, navigasi filter, data terstruktur dan pembacaan dimensi WebP. Menambahkan pemeriksaan tanpa penulisan melalui `--check`.
+- Uji lokal mencakup Studio, generator, situs dua tema dan GA4 simulasi. PDF uji bersifat sintetis. Autentikasi daring, pengiriman email dan Worker produksi belum diuji. Lihat [hasil pengujian](TESTING.md).
+
+## 16 Desember 2026 — Rilis GA4 di main
+
+- Commit `42a6b55` dari `ce86e22` hanya memuat Analytics dan pendukungnya. Uji Chrome versi rilis lulus 118 pemeriksaan. Seluruh 35 URL produksi yang diperiksa merespons 200 dan sesuai dengan berkas rilis.
+- Uji pustaka resmi dengan intersepsi lokal menemukan dan mengatasi page_view ganda, scroll semu dan sisa cookie domain. Uji akhir beranda produksi tidak menemukan permintaan GA sebelum izin atau tambahan hit setelah pencabutan. Tidak ada hit uji yang diteruskan ke GA4. Dashboard Realtime belum diperiksa.
+
+## 16 Desember 2026 — Analytics lokal
 
 - Integrasikan gtag.js melalui analytics.js dan dokumen kosong analytics-frame.html sesudah persetujuan. Batasi rute dan nilai event, nonaktifkan page_view otomatis, Google signals dan personalisasi iklan pada tag. Tambahkan kontrol cookie, pencabutan dan penjelasan di Kebijakan Privasi.
-- Tambahkan [panduan](GOOGLE_ANALYTICS_GUIDE.md), [kamus event](ANALYTICS_EVENTS.md), aturan ZERO COST DEVELOPMENT dan tests/analytics.mjs. Simulasi Chrome meluluskan 12 halaman serta 11 event. Hash verifikasi Google, sitemap dan robots tetap sama dengan awal tugas.
-- Batas pengujian mencakup pengaturan akun Enhanced Measurement, hit produksi, dampak jaringan nyata dan perangkat fisik. Tidak ada pengaktifan biaya.
+- Tambahkan [panduan](GOOGLE_ANALYTICS_GUIDE.md), [kamus event](ANALYTICS_EVENTS.md), aturan ZERO COST DEVELOPMENT dan tests/analytics.mjs. Simulasi Chrome meluluskan 12 halaman serta 11 event. Rangkaian V2.5 meluluskan 120 pemeriksaan. Hash verifikasi Google, sitemap dan robots tetap sama dengan awal tugas.
+- Batas pengujian mencakup pengaturan akun Enhanced Measurement, pustaka Google asli, hit produksi, dampak jaringan nyata dan perangkat fisik. Tidak ada deployment atau pengaktifan biaya.
+
+## 16 Desember 2026 — V2.5 lokal
+
+- Tambahkan Studio dan Media Library dengan revisi privat, penyaringan, pratinjau, ekspor Markdown dan WebP. Bagikan validator dengan generator dan lewati penulisan hasil identik.
+- Perluas katalog publikasi, formulir email, sitemap, Open Graph, JSON-LD dan indeks sumber Oxy AI. Pertahankan kelima artikel serta foto dan desain sebelumnya.
+- Uji Node, Studio terisolasi, Chrome 120 pemeriksaan, 557 referensi lokal dan diff Git lulus. Perangkat fisik, zoom manual, Search Console, CMS terautentikasi, email nyata dan Worker produksi belum diuji. Lihat [laporan](LAPORAN_PENGEMBANGAN_V2.5.md).
+
+## 16 Desember 2026 — Audit pascamigrasi
+
+- Perbarui panduan penerbitan dan [laporan audit](AUDIT_WEBSITE.md) untuk https://oxygengeneration.github.io/. Pemeriksaan mencakup 139 URL internal, Chrome langsung dan 118 pemeriksaan Chrome lokal yang lulus.
+- Tiga URL lama merespons 404. Worker belum dikonfigurasi di klien sehingga CORS diuji lokal. Tidak ada perubahan situs atau deployment dalam audit ini.
+
+## 15 Desember 2026 — Foto lanskap di beranda
+
+- Tiga kartu Artikel Terbaru memakai bingkai 16:9 dalam tiga kolom di desktop dan satu kolom hingga 640 piksel. Foto asli dan urutan artikel tetap.
+- Uji Node dan Chrome headless lulus pada mode normal dan pengurangan animasi. Rasio dan susunan diuji pada lebar 390 dan 1440 piksel. Potongan foto belum ditinjau secara visual di perangkat fisik.
 
 ## 15 Desember 2026 — Migrasi alamat situs
 

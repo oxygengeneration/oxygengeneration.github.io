@@ -1,5 +1,7 @@
 # Kredit gambar OxyGen
 
+Audit V2.5 tidak menambahkan foto organisasi atau stok baru. Media Library memperlihatkan berkas lokal, termasuk sumber kamera yang tidak disetujui untuk publikasi. Tampilan di Studio tidak memberikan izin penggunaan. Cantumkan asal, pemegang hak, izin, batas penggunaan, kredit, takarir dan jalur turunan sebelum rilis.
+
 ## Insights V2.4
 
 | File | Sumber | Fotografer | Lisensi | Tanggal pengambilan | Penggunaan |

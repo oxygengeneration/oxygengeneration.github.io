@@ -526,6 +526,36 @@ async function verify() {
     form.querySelector('button.secondary').click();
     check(filename === 'oxygen-rekomendasi.txt' && (await blob.text()).includes('OxyGen Lab'), 'Isi atau nama unduhan berbeda');
   });
+  await run('Repositori riset, filter dan persetujuan privasi', async () => {
+    const doc=await frame('hub.html?section=publications');
+    const type=await waitFor(()=>doc.querySelector('.research-filters select'));
+    check(doc.querySelectorAll('.research-filters select').length===4,'Filter publikasi');
+    type.value='Policy brief';
+    type.dispatchEvent(new Event('change'));
+    check(!doc.querySelector('.hub-card') && doc.querySelector('.hub-grid .notice'),'Hasil kosong');
+    type.value='Template';
+    type.dispatchEvent(new Event('change'));
+    check(doc.querySelector('.hub-card a').href.includes('checklist'),'Template');
+    doc.querySelector('.research-filters button').click();
+    check(!type.value&&doc.activeElement.type==='search','Reset dan fokus filter');
+    const detail=await frame('hub.html?section=publications&item=checklist');
+    const schema=await waitFor(()=>detail.querySelector('script[type="application/ld+json"]'));
+    check(JSON.parse(schema.textContent).mainEntity.encoding.contentUrl.endsWith('/resources/checklist-aksi.txt'),'Metadata dokumen');
+    for(const section of ['partnership','contact']){
+      const form=(await frame('hub.html?section='+section,{width:360})).querySelector('#content form');
+      check(!form.checkValidity(),'Form kosong');
+      for(const key of ['name','message'])form.elements[key].value='Simulasi';
+      form.elements.email.value='uji@example.invalid';
+      check(!form.checkValidity(),'Privasi wajib');
+      form.elements.privacy.checked=true;
+      check(form.checkValidity() && form.ownerDocument.documentElement.scrollWidth<=360,'Validasi kontak');
+      form.querySelector('button[type="button"]').click();
+      const preview=form.querySelector('textarea[readonly]');
+      check(!preview.hidden&&preview.value.includes('uji@example.invalid'),'Tinjau draf');
+      form.elements.privacy.click();
+      check(preview.hidden&&!preview.value,'Hapus pratinjau saat persetujuan dicabut');
+    }
+  });
   await run('kontak email konsultasi dan topik', async () => {
     const doc = await frame('hub.html?section=contact&topic=Kemitraan');
     const link = doc.querySelector('#content a');
@@ -637,6 +667,13 @@ async function verify() {
       const section=doc.querySelector('#latest-articles');
       await waitFor(()=>section.querySelectorAll('.feature-card').length===3).catch(()=>{throw Error('Kartu '+section.innerText)});
       check(section.nextElementSibling.id==='expertise','Urutan artikel');
+      for(const width of [390,1440]){
+        const page=await frame('index.html',{width});
+        await waitFor(()=>page.querySelectorAll('#latest-articles img').length===3);
+        const boxes=Array.from(page.querySelectorAll('#latest-articles img'),img=>img.getBoundingClientRect());
+        check(boxes.every(b=>b.width>0 && Math.abs(b.height-b.width*9/16)<1),'Foto lanskap '+width);
+        check(boxes.every(b=>width===390 ? b.left===boxes[0].left : b.top===boxes[0].top),'Kolom artikel '+width);
+      }
       for(const card of section.querySelectorAll('.feature-card')){
         check(card.querySelector('img') && card.querySelector('h3') && card.querySelector('.text-link') && !card.target,'Kartu artikel');
       }

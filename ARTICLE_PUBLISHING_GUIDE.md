@@ -1,5 +1,7 @@
 # Menerbitkan OxyGen Insights
 
+Untuk alur visual lihat [Editorial Studio](EDITORIAL_STUDIO_GUIDE.md). Studio menggunakan validator dan templat yang sama. Setelah ekspor final, tinjau perubahan sumber dan jalankan generator. Generator kini juga memelihara blok catalog di sitemap.
+
 Website tetap dapat disajikan langsung dari root GitHub Pages. Node.js diperlukan hanya untuk mengubah naskah menjadi HTML dan memperbarui indeks. Build diuji dengan Node.js 22.18.0 tanpa npm atau paket tambahan. Jalankan dari root pada branch `development`. Jika `node` tidak ada di PATH, gunakan jalur executable Node yang tersedia.
 
 ## Pratinjau aman

@@ -2,7 +2,7 @@
 
 ## Status dan biaya
 
-Integrasi untuk [OxyGen](https://oxygengeneration.github.io/) menggunakan Measurement ID `G-R4G7B06SKD`. ID ini adalah pengenal pengukuran publik. Tidak ada API secret. Anggaran Rp0. Gunakan hanya GA4 Standard. Jangan mengaktifkan 360, Ads, ekspor BigQuery berbayar, langganan, API berbayar, penagihan atau kartu kredit. Rilis hanya mencakup situs statis dan komponen analitik, tanpa perubahan akun.
+Rilis `42a6b55` untuk [OxyGen](https://oxygengeneration.github.io/) menggunakan Measurement ID `G-R4G7B06SKD`. ID ini adalah pengenal pengukuran publik. Tidak ada API secret. Anggaran Rp0. Gunakan hanya GA4 Standard. Jangan mengaktifkan 360, Ads, ekspor BigQuery berbayar, langganan, API berbayar, penagihan atau kartu kredit. Pengaturan akun tidak diubah.
 
 ## Cara kerja
 

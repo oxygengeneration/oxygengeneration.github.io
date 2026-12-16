@@ -22,7 +22,7 @@ export function page({demo,site,archivePath},main,a) {
 ${demo?'<meta name="robots" content="noindex,nofollow">':`<link rel="canonical" href="${url}">
 <meta property="og:url" content="${url}"><meta property="og:type" content="${a?'article':'website'}">
 <meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${cover}">`}
-${schema?`<meta property="og:image:alt" content="${e(a.imageAlt)}">
+${!demo&&!a?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'CollectionPage',name:title,description:desc,url,inLanguage:'id'})}</script>`:''}${schema?`<meta property="og:image:alt" content="${e(a.imageAlt)}">
 <meta property="article:published_time" content="${a.datePublished}">
 <meta property="article:modified_time" content="${a.dateModified}">
 <meta property="article:section" content="${e(a.category)}">

@@ -13,11 +13,12 @@ createServer(async(req,res)=>{
     if(req.headers.host!==host || !['GET','HEAD'].includes(req.method)) throw Error();
     const url=new URL(req.url,'http://'+host);
     if(url.pathname==='/') {
-      res.writeHead(302,{Location:'/preview-insights/index.html'});
+      res.writeHead(302,{Location:'/index.html'});
       return res.end();
     }
     const name=url.pathname.slice(1);
-    if(!/^(?:[\w-]+\.(?:js|css|html|xml|png)|preview-activities\/articles\.json|data\/(?:articles|content)\.json|(?:preview-insights|preview-activities|insights)\/[\w-]+\.html|(?:assets|resources)\/[\w/-]+\.[a-zA-Z0-9]+)$/.test(name)) throw Error();
+    if(/^assets\/[^/]+\.(png|jpg|jpeg)$/i.test(name))throw Error();
+    if(!/^(?:robots\.txt|[\w-]+\.(?:js|css|html|xml|png)|preview-activities\/articles\.json|data\/(?:articles|content)\.json|(?:preview-insights|preview-activities|insights)\/[\w-]+\.html|(?:assets|resources)\/[\w/-]+\.[a-zA-Z0-9]+)$/.test(name)) throw Error();
     const file=await realpath(resolve(name));
     const mime=types[name.split('.').pop().toLowerCase()];
     if(!mime || !file.startsWith(root+sep) || file!==resolve(name)) throw Error();
@@ -25,4 +26,4 @@ createServer(async(req,res)=>{
     res.writeHead(200,{'Content-Type':mime,'Cache-Control':'no-store'});
     res.end(req.method==='HEAD'?undefined:body);
   } catch { res.writeHead(404); res.end(); }
-}).listen(5514,'127.0.0.1',()=>console.log('http://'+host+'/preview-insights/index.html'));
+}).listen(5514,'127.0.0.1',()=>console.log('http://'+host+'/index.html'));

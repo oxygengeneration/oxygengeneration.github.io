@@ -1,5 +1,11 @@
 # Oxy AI · Panduan konfigurasi
 
+## Status V2.5
+
+Klien dan Worker berbagi pemetaan `publicEntries` dari article-index.js untuk data/articles.json. Hanya artikel published dengan jalur sesuai slug yang masuk. Materi riset berasal dari katalog yang disetujui. Pencocokan judul, topik, program dan tag memberi tautan ke halaman publik. Sumber berupa ringkasan OxyGen, tanpa penelusuran web. Tautan relatif dibuka pada origin situs, termasuk [domain resmi](https://oxygengeneration.github.io/).
+
+Pertahankan `ALLOWED_ORIGINS = "https://oxygengeneration.github.io"`. Worker mengimpor indeks ketika dibundel. Jika diaktifkan kelak, sinkronkan ulang setelah perubahan artikel melalui rilis Worker terpisah yang disetujui. Batas tunggu pemilihan sumber 6,5 detik tidak menjamin pembatalan pemrosesan atau tagihan penyedia. Klien tetap memeriksa ID kandidat. Pengujian hanya memakai simulasi. Kredensial server, provider, Turnstile dan endpoint produksi belum diaktifkan.
+
 ## Jalankan mode lokal
 
 Buka `index.html` atau `ai-assistant.html` melalui Live Server dari root proyek. Panel tersedia di seluruh halaman publik. Mode **FAQ lokal · tanpa AI generatif** mengambil program, layanan, keahlian, portofolio, dan publikasi dari `data/content.json`, serta FAQ Indonesia dan Inggris dari `oxy-knowledge.js`. Ringkasan katalog belum semuanya diterjemahkan. Mode Inggris memberi judul dan tautan saat deskripsi sumber hanya tersedia dalam bahasa Indonesia.

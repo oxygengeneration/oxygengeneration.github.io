@@ -1,5 +1,13 @@
 # OxyGen — website publik statis
 
+## OxyGen V2.5
+
+Jalankan `node tools/studio.mjs` untuk [Editorial Studio lokal](http://127.0.0.1:5515/) dan `node tools/preview-insights.mjs` pada terminal lain untuk [pratinjau situs](http://127.0.0.1:5514/index.html). Gunakan Node 22.18 atau kompatibel dari root. Studio tidak diperlukan oleh GitHub Pages.
+
+Artikel bersumber dari `articles/*.md`. Generator `node tools/build-insights.mjs` menghasilkan arsip, HTML, data/articles.json, RSS dan sitemap. Katalog layanan serta publikasi tetap di data/content.json. Simpan revisi privat di luar repo.
+
+[Studio dan Media](EDITORIAL_STUDIO_GUIDE.md) · [CMS daring](CMS_SETUP_GUIDE.md) · [Search Console](GOOGLE_SEARCH_CONSOLE_GUIDE.md) · [Hasil V2.5](LAPORAN_PENGEMBANGAN_V2.5.md)
+
 Versi untuk GitHub Pages atau Cloudflare Pages. Semua file harus berada di root publik, termasuk index.html. Tidak memerlukan build atau Python.
 
 [Situs OxyGen](https://oxygengeneration.github.io/) diterbitkan dari [repositori GitHub](https://github.com/oxygengeneration/oxygengeneration.github.io), branch `main`, folder `/(root)`. Uji perubahan di `development` sebelum merge. Jika Worker Oxy AI digunakan, terapkan `worker/wrangler.toml` secara terpisah dengan `ALLOWED_ORIGINS` bernilai `https://oxygengeneration.github.io`.

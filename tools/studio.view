@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editorial Studio · OxyGen</title><link rel="stylesheet" href="/editorial.css"><link rel="stylesheet" href="/studio.css">
+<script defer src="/studio.js"></script></head>
+<body><aside><strong>OxyGen</strong><span>Editorial Studio</span>
+<nav aria-label="Ruang kerja"><button>Dashboard</button><button>Artikel</button><button>Media</button><button>Publikasi</button><button>Panduan</button></nav>
+<button id="theme">Ganti tema</button></aside>
+<main><header><div><small>RUANG KERJA LOKAL</small><h1>Dashboard</h1></div><button hidden id="resume">Kembali ke editor</button><button id="create">+ Artikel baru</button></header>
+<p role="status" id="message"></p>
+<div id="stats"></div>
+<div id="controls"><input aria-label="Pencarian" placeholder="Cari judul, topik atau nama berkas…" type="search" id="query"><select aria-label="Status artikel" id="status"><option value="">Semua status</option><option value="draft">Draf lokal</option><option value="published">Terbit</option></select></div>
+<section id="list"></section>
+<section id="publication" hidden>
+<button id="newPublication">+ Publikasi baru</button>
+<form id="record" hidden class="box">
+<h2>Metadata publikasi</h2>
+<p>Isi data yang sudah diverifikasi. Simpan hanya dokumen berizin di resources/. Formulir ini mengekspor satu entri untuk ditinjau.</p>
+<div id="pubFields"></div>
+<label><input type="checkbox" id="pubApproval" required> Isi, hak publikasi dan dokumen telah disetujui redaksi.</label>
+<button type="submit">Ekspor entri JSON</button>
+<output id="pubResult"></output>
+</form></section>
+<section hidden id="library"><h2>Siapkan WebP</h2>
+<p>JPEG, PNG atau WebP hingga 12 MiB. Konversi di browser tanpa mengunggah. Periksa izin dan simpan turunan yang disetujui di assets/insights/.</p>
+<label>Nama dasar <input id="basename" placeholder="nama-foto"></label>
+<label>Foto <input type="file" accept="image/jpeg,image/png,image/webp" id="upload"></label>
+<button id="convert">Siapkan turunan</button><div id="exports"></div>
+<div class="actions"><select id="mediaType" aria-label="Jenis media"><option value="">Semua media</option><option value="webp">WebP</option><option value="original">JPEG dan PNG</option><option value="used">Digunakan artikel</option><option value="free">Tanpa rujukan artikel</option></select>
+<output id="mediaCount"></output></div><div id="tiles"></div></section>
+<section hidden id="guide"><h2>Dari draf ke publikasi</h2>
+<ol><li>Buat artikel, pilih format dan tentukan slug permanen. Gunakan ## untuk subjudul Markdown.</li>
+<li>Pilih sampul WebP di Media. Periksa kredit, izin potret dan teks alternatif. Jangan masukkan data sensitif.</li>
+<li>Simpan revisi lokal. Validasi melalui pratinjau dan periksa dua ukuran layar.</li>
+<li>Setelah tinjauan editor, ekspor Markdown. Bandingkan dengan sumber lama sebelum menempatkan salinan final di articles/.</li>
+<li>Jalankan node tools/build-insights.mjs dan ikuti TESTING.md. Penerbitan memerlukan persetujuan terpisah.</li></ol></section>
+<section hidden id="editor">
+<div class="actions" hidden id="versions"><select id="history" aria-label="Riwayat revisi"></select><button id="restore">Buka revisi</button></div>
+<div id="fields"></div>
+<section class="box"><h2>Galeri</h2><div id="galleryRows"></div><button id="addPhoto">+ Pilih foto di Media</button></section>
+<section class="box"><h2>Referensi</h2><div id="refRows"></div><button id="addRef">+ Tambah referensi</button></section>
+<div class="actions"><button id="save">Simpan draf</button><button id="preview">Validasi & pratinjau</button><button id="size">Desktop / ponsel</button><button id="shade">Terang / gelap</button></div>
+<p id="feedback" role="status"></p>
+<iframe sandbox="allow-same-origin" title="Pratinjau artikel" hidden></iframe>
+<label><input id="approve" type="checkbox"> Redaksi menyetujui versi ini, hak foto dan publikasi seluruh data.</label>
+<button id="export">Ekspor Markdown final</button></section></main></body></html>

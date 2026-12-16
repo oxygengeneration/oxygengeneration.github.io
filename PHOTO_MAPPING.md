@@ -1,5 +1,7 @@
 # Pemetaan dokumentasi OxyGen
 
+Pemeriksaan V2.5 mengonfirmasi seri awalan Foto 2–5 dan 7–14, termasuk spasi pada `Foto 13 .JPG`. Foto 6 dan 15 dengan awalan tersebut belum ditemukan. `6.JPG` termasuk seri terpisah. Studio menampilkan hubungan jalur berkas dengan slug artikel secara langsung. Pemetaan visual sumber kamera tetap mengikuti tabel berikut.
+
 Pemeriksaan visual 15 Desember 2026. Nama di bawah mengikuti berkas asli dalam assets/. Tidak ditemukan foto bernomor 6 atau 15. DSC05699.JPG dan LCA.JPG dicatat terpisah karena nomor asalnya tidak diketahui.
 
 | Berkas | Yang tampak | Artikel dan posisi | Nama varian WebP |
