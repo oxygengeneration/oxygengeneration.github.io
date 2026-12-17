@@ -29,7 +29,7 @@ export function stage(doc,publish=false){
     git('clone','--quiet','--no-hardlinks','--branch','development',source,'.');
     git('merge-base','--is-ancestor',doc.base,'HEAD');
     for(const path of git('diff','--name-only',doc.base,'HEAD').split('\n').filter(Boolean))
-      assert(/^(articles\/[\w-]+\.md|assets\/insights\/cms-[\w-]+\.webp|insights\/[\w-]+\.html|insights\.html|data\/(articles|content)\.json|feed\.xml|sitemap\.xml|tools\/pages-files\.txt)$/.test(path),'Sinkronkan sumber Studio');
+      assert(/^(?:[A-Z0-9_.-]+\.md|articles\/[\w-]+\.md|assets\/insights\/cms-[\w-]+\.webp|insights\/[\w-]+\.html|insights\.html|data\/(articles|content)\.json|feed\.xml|sitemap\.xml|tools\/pages-files\.txt)$/.test(path),'Sinkronkan sumber Studio');
     const {meta,body}=doc.item;
     const manifest='tools/pages-files.txt';
     const files=new Set(readFileSync(file(manifest),'utf8').trim().split(/\r?\n/));

@@ -1,8 +1,16 @@
+import verification from './verification.mjs';
+import {runner} from './identity.mjs';
 // No dispatch without explicit configuration. Review and publish are mutually exclusive.
 import worker from '../worker.mjs';
 import {hash,sql} from '../auth.mjs';
 const api='https://api.github.com/repos/oxygengeneration/oxygengeneration.github.io/actions/workflows/oxygen-review.yml/dispatches';
-const publishing=env=>env.ACTIONS_PUBLISH==='enabled'&&env.ACTIONS_REVIEW!=='enabled'&&!!env.ACTIONS_DISPATCH_TOKEN&&env.ACTIONS_PICKUP_KEY?.length>=40;
+function keyReady(env){
+  try{
+    const key=JSON.parse(env.SIGNING_KEY);
+    return key.x===verification.x&&key.y===verification.y&&!!key.d;
+  }catch{return false;}
+}
+const publishing=env=>env.ACTIONS_PUBLISH==='enabled'&&env.ACTIONS_REVIEW!=='enabled'&&!!env.ACTIONS_DISPATCH_TOKEN&&keyReady(env);
 const headers={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','Content-Type':'application/json','X-Content-Type-Options':'nosniff'};
 const reply=(status,message)=>new Response(JSON.stringify({message}),{status,headers});
 export default {
@@ -13,19 +21,19 @@ export default {
       return worker.fetch(req,{...env,canPublish:publish});
     if((url.pathname==='/actions/publish'&&!publish)||(url.pathname==='/actions/dispatch'&&publish))
       return reply(404,'Nonaktif');
-    if((!publish&&env.ACTIONS_REVIEW!=='enabled')||!env.ACTIONS_DISPATCH_TOKEN||!env.ACTIONS_PICKUP_KEY||
-       env.ACTIONS_PICKUP_KEY.length<40||req.method!=='POST'||url.origin!==env.ORIGIN)
+    if((!publish&&env.ACTIONS_REVIEW!=='enabled')||!env.ACTIONS_DISPATCH_TOKEN||
+       (!publish&&!(env.ACTIONS_PICKUP_KEY?.length>=40))||req.method!=='POST'||url.origin!==env.ORIGIN)
       return reply(404,'Nonaktif');
     try{
       if(url.pathname==='/actions/pickup'){
         const ticket=req.headers.get('X-Oxygen-Job');
         if(publish!==(req.headers.get('X-Oxygen-Mode')==='publish'))return reply(403,'Mode salah');
         if(!/^[0-9a-f-]{36}$/.test(ticket||'')||
-           await hash(req.headers.get('Authorization')||'')!==await hash('Bearer '+env.ACTIONS_PICKUP_KEY))
+           (!publish&&await hash(req.headers.get('Authorization')||'')!==await hash('Bearer '+env.ACTIONS_PICKUP_KEY)))
           return reply(403,'Ditolak');
         if(publish){
           const run=req.headers.get('X-Oxygen-Run');
-          if(!/^[1-9]\d{0,19}$/.test(run||''))return reply(403,'Run tidak valid');
+          if(!/^[1-9]\d{0,19}$/.test(run||'')||!await runner(req,run,ticket))return reply(403,'Run tidak valid');
           const started=await sql(env,"UPDATE releases SET state='running',run=? WHERE ticket=? AND state='queued' AND started>? RETURNING revision",run,ticket,Date.now()-900000).first();
           if(!started)return reply(410,'Tiket telah dipakai');
         }

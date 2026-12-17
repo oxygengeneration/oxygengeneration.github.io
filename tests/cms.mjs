@@ -1,3 +1,4 @@
+import verification from '../cms/actions/verification.mjs';
 import {fixture} from './cms-fixture.mjs';
 import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -133,6 +134,9 @@ assert.equal((await pickup(env.ACTIONS_PICKUP_KEY)).status,410);
 assert.equal((await dispatch(admin,'publish')).status,404);
 delete env.ACTIONS_REVIEW;
 env.ACTIONS_PUBLISH='enabled';
+assert.equal((await dispatch(admin,'publish')).status,404);
+Object.assign(verification,{x:pub.x,y:pub.y});
+delete env.ACTIONS_PICKUP_KEY;
 db.exec('DELETE FROM limits');
 try{
   global.fetch=async(url,options)=>{
@@ -151,9 +155,29 @@ try{
   assert.equal((await dispatch(admin,'publish')).status,202);
   assert.equal((await dispatch(admin,'publish')).status,409);
   assert.equal((await pickup(env.ACTIONS_PICKUP_KEY)).status,403);
-  const release=await pickup(env.ACTIONS_PICKUP_KEY,'publish');
+  assert.equal((await pickup('invalid','publish')).status,403);
+  const pair=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+  const jwk=await crypto.subtle.exportKey('jwk',pair.publicKey);
+  global.fetch=async url=>{
+    assert.equal(url,'https://token.actions.githubusercontent.com/.well-known/jwks');
+    return Response.json({keys:[{...jwk,kid:'test'}]});
+  };
+  const encode=obj=>Buffer.from(JSON.stringify(obj)).toString('base64url');
+  const repository='oxygengeneration/oxygengeneration.github.io',now=Math.floor(Date.now()/1000);
+  const jwt=async overrides=>{
+    const body=encode({alg:'RS256',kid:'test'})+'.'+encode({
+      iss:'https://token.actions.githubusercontent.com',aud:'oxygen:'+ticket,
+      repository,repository_visibility:'public',run_id:'123',event_name:'workflow_dispatch',
+      ref:'refs/heads/main',workflow_ref:repository+'/.github/workflows/oxygen-publish.yml@refs/heads/main',
+      nbf:now-5,iat:now,exp:now+300,...overrides});
+    return body+'.'+Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',pair.privateKey,Buffer.from(body))).toString('base64url');
+  };
+  for(const invalid of [{aud:'wrong'},{exp:now-1},{run_id:'124'},{ref:'refs/heads/development'},{event_name:'push'}])
+    assert.equal((await pickup(await jwt(invalid),'publish')).status,403);
+  const proof=await jwt({});
+  const release=await pickup(proof,'publish');
   assert.equal((await verifyBundle(await release.json(),pub)).revision,doc.revision);
-  assert.equal((await pickup(env.ACTIONS_PICKUP_KEY,'publish')).status,410);
+  assert.equal((await pickup(proof,'publish')).status,410);
 }finally{global.fetch=realFetch;}
 await test(403,'/history',writer,{slug});
 global.fetch=async()=>Response.json({path:'.github/workflows/oxygen-publish.yml',head_branch:'main',event:'workflow_dispatch',display_title:'OxyGen '+ticket,status:'completed',conclusion:'success'});
