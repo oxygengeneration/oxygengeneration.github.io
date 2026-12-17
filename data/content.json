@@ -190,11 +190,11 @@
     "category": "Program",
     "summary": "Kanal edukasi, kelas, kurikulum, dan pelatihan lingkungan.",
     "body": "Format yang dapat dikembangkan: kelas tematik, modul dan lokakarya.",
-    "image": "assets/programs/academy-main.webp",
+    "image": "assets/programs/academy-kelas-1200w.webp",
     "imageWidth": 1200,
-    "imageHeight": 800,
-    "imageAlt": "Papan dengan catatan warna-warni untuk merencanakan lokakarya",
-    "imageIllustration": true
+    "imageHeight": 812,
+    "imageAlt": "Peserta kelas berfoto bersama di meja dengan laptop dan layar proyektor",
+    "imageIllustration": false
   },
   {
     "kind": "programs",
@@ -203,11 +203,11 @@
     "category": "Program",
     "summary": "Sub-gerakan aksi nyata yang cepat, sederhana, dan dapat direplikasi.",
     "body": "Format yang dapat dikembangkan: aksi bersih lingkungan dan pemilahan sampah.",
-    "image": "assets/programs/reaction-main.webp",
+    "image": "assets/programs/reaction-pemilahan-1200w.webp",
     "imageWidth": 1200,
     "imageHeight": 800,
-    "imageAlt": "Dua orang membersihkan sampah di pantai",
-    "imageIllustration": true
+    "imageAlt": "Pekerja memilah sampah di sepanjang konveyor fasilitas pengolahan",
+    "imageIllustration": false
   },
   {
     "kind": "programs",
@@ -216,11 +216,11 @@
     "category": "Program",
     "summary": "Ruang eksperimen, citizen science, audit lingkungan, dan observasi data.",
     "body": "Format yang dapat dikembangkan: observasi lapangan, pencatatan data dan eksperimen edukatif.",
-    "image": "assets/programs/lab-main.webp",
+    "image": "assets/programs/lab-peralatan-1200w.webp",
     "imageWidth": 1200,
-    "imageHeight": 800,
-    "imageAlt": "Peneliti menggunakan pipet dan tabung reaksi",
-    "imageIllustration": true
+    "imageHeight": 848,
+    "imageAlt": "Petugas berjas laboratorium dan bersarung tangan menggunakan alat di meja kerja",
+    "imageIllustration": false
   },
   {
     "kind": "projects",

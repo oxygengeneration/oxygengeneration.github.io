@@ -24,8 +24,8 @@ const entries = [
     'Action Finder memberi rekomendasi awal berdasarkan tujuan, jenis organisasi, dan tahap program. Hasilnya bisa diunduh sebagai file TXT.',
     'Action Finder suggests an initial next step based on your goal, organization type, and program stage. You can download the result as a TXT file.'),
   faq('impact', 'dampak impact indikator indicators outcomes', 'hub.html?section=impact',
-    'OxyGen mempublikasikan kerangka indikator partisipasi, aksi, perilaku, dan lingkungan. Angka dampak terverifikasi dan laporan tahunan resmi belum tersedia pada halaman dampak.',
-    'OxyGen publishes a framework covering participation, action, behavior, and environmental indicators. Verified impact figures and official annual reports are not available on the impact page.'),
+    'Pengelola OxyGen melaporkan lebih dari 300 partisipan dan lebih dari 20 acara. Kerangka dampak mencakup partisipasi, aksi, perilaku, dan lingkungan. Laporan tahunan resmi belum tersedia.',
+    'OxyGen reports more than 300 participants and over 20 events. The framework covers participation, action, behavior, and environmental indicators. An official annual report is not yet available.'),
   faq('services', 'layanan services service penawaran', 'hub.html?section=services',
     'Katalog layanan meliputi konsultasi, riset, pelatihan, pengembangan kampanye, keterlibatan komunitas, dan pelaporan dampak.',
     'The service catalogue covers consulting, research, training, campaign development, community engagement, and impact reporting.')

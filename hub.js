@@ -14,6 +14,10 @@ function catalogImage(item, isDetail = false) {
 
   const figure = el('figure');
   const image = el('img');
+  if(item.kind==='programs' && /-1200w\.webp$/.test(source)){
+    image.srcset=source.replace('-1200w.webp','-640w.webp')+' 640w, '+source+' 1200w';
+    image.sizes=isDetail?'(max-width: 760px) 94vw, 780px':'(max-width: 530px) 94vw, (max-width: 850px) 46vw, 380px';
+  }
   image.src = source;
   image.alt = isDetail ? item.imageAlt || 'Foto terkait ' + item.title : '';
   if (item.imageWidth) {
@@ -23,7 +27,6 @@ function catalogImage(item, isDetail = false) {
   image.loading = isDetail && item.kind === 'expertise' ? 'eager' : 'lazy';
   image.decoding = 'async';
   figure.append(image);
-  if (item.imageIllustration) figure.append(el('figcaption', 'Foto ilustrasi'));
   return figure;
 }
 
@@ -397,7 +400,7 @@ async function start() {
 }
 
 function renderImpact() {
-  root.append(notice('Belum tersedia angka dampak terverifikasi atau laporan tahunan resmi.'), el('h2', 'Kerangka indikator'));
+  root.append(notice('Pengelola OxyGen melaporkan lebih dari 300 partisipan dan lebih dari 20 acara. Laporan tahunan resmi belum tersedia.'), el('h2', 'Kerangka indikator'));
   const grid = el('div', null, 'feature-grid');
   for (const [title, description] of [
     ['Partisipasi', 'Jumlah peserta dan mitra unik.'],
