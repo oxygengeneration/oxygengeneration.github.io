@@ -4,7 +4,9 @@ function decode(part){
   return Uint8Array.from(atob(part.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
 }
 const read=part=>JSON.parse(new TextDecoder().decode(decode(part)));
-export async function runner(req,run,ticket){
+export const runner=(req,run,ticket)=>verify(req,run,ticket,'main','workflow_dispatch');
+export const probe=(req,run)=>verify(req,run,'check','development','push');
+async function verify(req,run,ticket,branch,event){
   try{
     const auth=req.headers.get('Authorization')||'';
     if(auth.length>12000||!/^Bearer [\w-]+\.[\w-]+\.[\w-]+$/.test(auth))return false;
@@ -13,8 +15,8 @@ export async function runner(req,run,ticket){
     const now=Date.now()/1000;
     if(alg!=='RS256'||!kid||claims.iss!==issuer||claims.aud!=='oxygen:'+ticket||
        claims.repository!==repo||claims.repository_visibility!=='public'||
-       claims.ref!=='refs/heads/main'||claims.event_name!=='workflow_dispatch'||
-       claims.workflow_ref!==repo+'/.github/workflows/oxygen-publish.yml@refs/heads/main'||
+       claims.ref!=='refs/heads/'+branch||claims.event_name!==event||
+       claims.workflow_ref!==repo+'/.github/workflows/oxygen-publish.yml@refs/heads/'+branch||
        String(claims.run_id)!==run||!(claims.exp>now&&claims.nbf<=now+30&&claims.iat>=now-600&&claims.iat<=now+30))return false;
     const res=await fetch(issuer+'/.well-known/jwks',{redirect:'error'});
     if(!res.ok)return false;
