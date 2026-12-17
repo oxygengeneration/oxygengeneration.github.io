@@ -236,6 +236,12 @@ function updateMetadata(title, description, route, indexable, item) {
         encodingFormat:item.url.endsWith('.pdf')?'application/pdf':'text/plain'};
       metadata.mainEntity=work;
     }
+    metadata.isPartOf={'@id':'https://oxygengeneration.github.io/#website'};
+    metadata.breadcrumb={'@type':'BreadcrumbList',itemListElement:[
+      ['Beranda','https://oxygengeneration.github.io/'],
+      ...(item?[[sections[item.kind][0],new URL('hub.html?section='+item.kind,url).href]]:[]),
+      [title,url]
+    ].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))};
     schema.textContent=JSON.stringify(metadata);
     document.head.append(schema);
     canonicalLink.rel = 'canonical';

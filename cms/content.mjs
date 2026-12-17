@@ -1,3 +1,4 @@
+import {validateSEO} from '../tools/seo.mjs';
 import {sql,requireThat} from './auth.mjs';
 const check=(ok,message='Periksa isian')=>requireThat(ok,400,message);
 export const slugOK=s=>typeof s==='string'&&s.length<=80&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s)&&!/^(index|con|nul|aux|prn|com\d|lpt\d)$/.test(s);
@@ -16,7 +17,8 @@ const pick=(source,keys)=>{
 export function cleanArticle({meta,body},seed,strict=false){
   check(slugOK(meta?.slug)&&typeof body==='string'&&body.length<=80000,'Periksa slug atau panjang naskah');
   check(!/<[!/?a-z]|[\u0000-\u0008]|\]\((?!https:\/\/)/i.test(body),'HTML dan tautan non-HTTPS tidak diizinkan');
-  const m=pick(meta,'slug title template program category excerpt author authorType bio reviewer datePublished dateModified coverImage imageAlt imageCredit caption downloadUrl');
+  validateSEO(meta);
+  const m=pick(meta,'slug title seoTitle metaDescription canonical template program category excerpt author authorType bio reviewer datePublished dateModified coverImage imageAlt imageCredit caption downloadUrl');
   check(Array.isArray(meta.tags)&&meta.tags.length<=30&&meta.tags.every(t=>text(t)&&t.length<=80));
   m.tags=[...new Set(meta.tags)];
   m.featured=meta.featured===true;

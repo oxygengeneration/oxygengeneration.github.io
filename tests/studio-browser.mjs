@@ -95,6 +95,10 @@ try{
   await widths();
   await run("document.querySelector('#theme').click();document.querySelector('#list .row button').click()");
   await widths();
+  await run(`document.querySelector('#seoPreview').open=true;
+    const seo=document.querySelector('[name=seoTitle]');seo.value='Contoh SEO';seo.dispatchEvent(new Event('input'))`);
+  await until("document.querySelector('#shareTitle').textContent==='Contoh SEO'&&document.querySelector('#seoHeading').textContent==='Contoh SEO'&&document.querySelector('[name=canonical]').value.endsWith('.html')");
+  await widths();
   await run("document.querySelector('#preview').click()");
   await until("document.querySelector('iframe').contentDocument?.querySelector('h1')");
   await run("document.querySelector('#shade').click();document.querySelector('#size').click()");

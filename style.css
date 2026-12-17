@@ -159,6 +159,8 @@ button {
   padding: 12px 0;
 }
 
+.quick-menu-link { display:inline-flex; align-items:center; min-height:44px; color:inherit; font-size:.875rem; }
+.navigation-ready .quick-menu-link,
 .navigation-ready .navigation-fallback,
 html:not(.navigation-ready) .desktop-menu,
 html:not(.navigation-ready) .menu-button {
@@ -237,7 +239,7 @@ html:not(.navigation-ready) .menu-button {
   color: #fff;
 }
 
-.mega-item h4 {
+.mega-item :is(h4,.menu-title) {
   color: inherit;
   font-size: 18px;
   font-weight: 700;

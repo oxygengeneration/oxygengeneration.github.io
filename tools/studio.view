@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Editorial Studio · OxyGen</title><link rel="stylesheet" href="/editorial.css"><link rel="stylesheet" href="/studio.css">
+<meta name="robots" content="noindex,nofollow"><title>Editorial Studio · OxyGen</title><link rel="stylesheet" href="/editorial.css"><link rel="stylesheet" href="/studio.css">
 <script defer src="/photo.js"></script><script defer src="/studio.js"></script></head>
 <body><aside><strong>OxyGen</strong><span>Editorial Studio</span>
 <nav aria-label="Ruang kerja"><button>Dashboard</button><button>Artikel</button><button>Media</button><button>Publikasi</button><button hidden id="catalogTab">Katalog</button><button>Panduan</button><button hidden id="reviewTab">Scientific Journals</button><button hidden id="msTab">Manuscripts</button><button hidden id="issueTab">Volumes &amp; Issues</button><button hidden id="reviewersTab">Reviewers</button></nav>
@@ -79,6 +79,12 @@
 <section hidden id="editor">
 <div class="actions" hidden id="versions"><select id="history" aria-label="Riwayat revisi"></select><button id="restore">Buka revisi</button></div>
 <div id="fields"></div>
+<details id="seoPreview" class="box">
+<summary>SEO · Pratinjau Google dan media sosial</summary>
+<p>Simulasi lokal. Tampilan hasil pencarian dapat berubah. Kosongkan judul SEO atau deskripsi untuk memakai judul dan ringkasan artikel.</p>
+<div id="seoCards"><section><h3>Google</h3><small id="seoUrl"></small><h4 id="seoHeading"></h4><p id="seoSnippet"></p></section>
+<section><h3>Media sosial</h3><img hidden id="seoPhoto" alt=""><strong id="shareTitle"></strong><p id="shareSummary"></p></section></div>
+<p id="seoStatus" role="status"></p></details>
 <section class="box"><h2>Galeri</h2><div id="galleryRows"></div><button id="addPhoto">+ Pilih foto di Media</button></section>
 <section class="box"><h2>Referensi</h2><div id="refRows"></div><button id="addRef">+ Tambah referensi</button></section>
 <div class="actions"><button id="save">Simpan draf</button><button id="preview">Validasi & pratinjau</button><button id="size">Desktop / ponsel</button><button id="shade">Terang / gelap</button></div>

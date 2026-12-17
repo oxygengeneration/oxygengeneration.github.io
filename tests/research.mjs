@@ -12,6 +12,8 @@ assert.equal(files.size,3);
 const detail=files.get('research/uji.html');
 assert.ok(detail.includes('Uji &lt;script&gt;')&&detail.includes('A &amp; B'));
 assert.equal(JSON.parse(detail.match(/application\/ld\+json">(.+?)<\/script>/)[1])['@type'],'ScholarlyArticle');
+assert(!detail.includes('"@type":"Person"'));
+assert(build([{...paper,verifiedAuthors:[true]}]).get('research/uji.html').includes('"@type":"Person"'));
 const home=files.get('research.html');
 assert.match(home,/id="current".*Uji 2/);
 assert.match(home,/id="archives".*Uji 1/);

@@ -289,12 +289,35 @@ function render(){
   }
   if(!list.children.length)list.append(el('p','Tidak ditemukan.'));
 }
-const labels={title:'Judul',slug:'Slug permanen',template:'Format',category:'Kategori',program:'Program',tags:'Tag, pisahkan dengan koma',
+const labels={title:'Judul',slug:'URL slug permanen',seoTitle:'Judul SEO (opsional, maks. 90)',metaDescription:'Meta description (opsional, maks. 200)',canonical:'Canonical URL otomatis dari slug',template:'Format',category:'Kategori',program:'Program',tags:'Kata kunci dan tag topik, pisahkan dengan koma',
   author:'Penulis',authorType:'Jenis penulis',bio:'Profil penulis',reviewer:'Peninjau (opsional)',datePublished:'Terbit',dateModified:'Perubahan',
   excerpt:'Ringkasan',coverImage:'Jalur WebP sampul',imageAlt:'Teks alternatif',imageCredit:'Kredit',caption:'Takarir',
   body:'Isi Markdown',
   downloadUrl:'PDF lokal (opsional)',featured:'Sorotan',illustration:'Foto ilustrasi'};
+function seoPreview(){
+  const slug=fields.slug.value.trim();
+  const url=slug?'https://oxygengeneration.github.io/insights/'+slug+'.html':'';
+  fields.canonical.value=url;
+  const title=fields.seoTitle.value.trim()||fields.title.value.trim()+' | OxyGen';
+  const desc=fields.metaDescription.value.trim()||fields.excerpt.value.trim();
+  $('#seoUrl').textContent=url;
+  $('#seoHeading').textContent=$('#shareTitle').textContent=title;
+  $('#seoSnippet').textContent=$('#shareSummary').textContent=desc;
+  const photo=$('#seoPhoto'), media=data.media.find(m=>m.path===fields.coverImage.value.trim());
+  photo.hidden=!media;
+  if(media){
+    const src=media.thumbnail||media.path;
+    if(photo.getAttribute('src')!==src)photo.src=src;
+    photo.alt=fields.imageAlt.value.trim();
+  }else photo.removeAttribute('src');
+  const issues=[];
+  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))issues.push('Periksa slug');
+  if(!fields.title.value.trim()||!desc)issues.push('Lengkapi judul dan deskripsi');
+  if(!photo.alt||!media)issues.push('Periksa foto dan teks alternatif');
+  $('#seoStatus').textContent=title.length+' karakter judul · '+desc.length+' karakter deskripsi '+issues.join(' · ');
+}
 function changed(){
+  if(fields.canonical)seoPreview();
   current.version=(current.version||0)+1;
   dirty=true;
   $('#approve').checked=false;
@@ -346,6 +369,10 @@ function edit(row,fresh=false){
     }
     else $('#fields').append(label);
   }
+  fields.canonical.readOnly=true;
+  fields.seoTitle.maxLength=90;
+  fields.metaDescription.maxLength=200;
+  seoPreview();
   fields.template.onchange=()=>{
     const model=data.templates[fields.template.value];
     if(confirm('Gunakan kerangka format ini untuk mengganti isi dan kategori?')){
@@ -362,6 +389,7 @@ function edit(row,fresh=false){
   return true;
 }
 function collect(){
+  seoPreview();
   const meta={...current.meta,gallery:entries('#galleryRows'),references:entries('#refRows')};
   for(const [key,input] of Object.entries(fields)){
     if(key==='body')continue;

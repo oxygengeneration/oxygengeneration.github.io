@@ -266,6 +266,7 @@ async function verify() {
   await run('dimensi header WebP hero dan program sesuai metadata', async () => {
     const dimensions = new Map([
       ['assets/hero/hero-main.webp', [1920, 1080]],
+      ['assets/hero/hero-main-640w.webp', [640, 360]],
       ['assets/hero/hero-main-960w.webp', [960, 540]]
     ]);
     for (const item of catalog) {
@@ -612,6 +613,7 @@ async function verify() {
     const doc = await frame('index.html', {html: index.replace('src="script.js"', 'src="skrip-tidak-tersedia.js"')});
     check(!doc.documentElement.classList.contains('navigation-ready'), 'Skrip utama tak sengaja berjalan');
     check(doc.querySelector('.navigation-fallback').getClientRects().length, 'Fallback navigasi hilang');
+    check(doc.querySelector('.quick-menu-link').hash==='#quick-menu'&&doc.getElementById('quick-menu').matches('.navigation-fallback'), 'Menu cadangan tidak terhubung');
     check(doc.defaultView.getComputedStyle(doc.querySelector('#about .reveal')).opacity === '1', 'Konten beranda tersembunyi');
   });
   await run('dropdown, Escape dan galeri desktop', async () => {

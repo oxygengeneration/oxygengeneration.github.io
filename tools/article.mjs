@@ -9,6 +9,7 @@ const templates = Object.keys(formats);
 const text = x => typeof x==='string' && x.trim();
 const date = x => /^\d{4}-\d\d-\d\d$/.test(x) && new Date(x).toISOString().slice(0,10)===x;
 
+import {validateSEO} from './seo.mjs';
 export function parseArticle(raw,file,{review=false,demo=false,folder='insights/'}={}) {
   const match = /^---\n([\s\S]+?)\n---\n([\s\S]+)$/.exec(raw.replaceAll('\r',''));
   check(match,'Metadata JSON diperlukan: '+file);
@@ -18,6 +19,7 @@ export function parseArticle(raw,file,{review=false,demo=false,folder='insights/
   check(a.confidential===false || (a.confidential===undefined && demo),
     'Naskah rahasia atau riset belum ditinjau: '+file);
   check(text(a.slug) && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(a.slug) && file===a.slug+'.md' && a.slug!=='index','Slug tidak valid: '+file);
+  validateSEO(a);
   check(['title','excerpt','imageCredit','imageAlt','caption'].every(k=>text(a[k])) && (demo || (text(a.author)&&text(a.bio))), 'Lengkapi metadata '+file);
   check(categories.includes(a.category) && text(a.program) && Object.hasOwn(programs,a.program) && templates.includes(a.template),'Taksonomi '+file);
   check(review && a.datePublished==='' && a.dateModified==='' || date(a.datePublished)&&date(a.dateModified)&&a.dateModified>=a.datePublished,'Tanggal '+file);

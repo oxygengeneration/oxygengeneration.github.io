@@ -188,6 +188,7 @@ export default {
       result=Response.json({error:known?e.message:'Permintaan gagal. Periksa data atau ketersediaan layanan.'},{status:known?e.status:400});
     }
     const res=new Response(result.body,result);
+    res.headers.set('X-Robots-Tag','noindex, nofollow, noarchive');
     res.headers.set('Cache-Control','no-store');
     res.headers.set('Referrer-Policy','no-referrer');
     res.headers.set('X-Content-Type-Options','nosniff');

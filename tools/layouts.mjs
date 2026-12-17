@@ -1,17 +1,21 @@
 import {esc as e, picture, https} from './markdown.mjs';
+import {trail} from './seo.mjs';
 import {formats} from './templates.mjs';
 const date = s=>!s?'Pratinjau lokal':new Date(s).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 const badge = demo=>demo?'<span class="demo-label">Demo · belum terbit</span>':'';
 const options = list=>list.map(x=>`<option>${e(x)}</option>`).join('');
 export function page({demo,site,archivePath},main,a) {
   const p = demo||a?'../':'';
-  const title=(demo?'Demo · ':'')+(a?a.title:'OxyGen Insights')+' | OxyGen';
-  const desc=a?.excerpt||'Temukan artikel, cerita lapangan, riset dan panduan lingkungan menurut topik dan program OxyGen.';
+  const title=a?.seoTitle||(demo?'Demo · ':'')+(a?a.title:'OxyGen Insights')+' | OxyGen';
+  const desc=a?.metaDescription||a?.excerpt||'Temukan artikel, cerita lapangan, riset dan panduan lingkungan menurut topik dan program OxyGen.';
   const url=site+(a?.path||archivePath);
   const cover=site+(a?.coverImage||'assets/hero/hero-main.webp');
+  const publisher={'@type':'Organization','@id':site+'#organization',name:'Oxygen Generation',alternateName:'OxyGen',url:site,logo:site+'Logo-o2.png'};
+  const author=a?.authorType==='Organization'?(a.author==='OxyGen'?publisher:{'@type':'Organization',name:a.author}):
+    a?.authorVerified===true&&a.authorType==='Person'?{'@type':'Person',name:a.author,url:url+'#penulis'}:undefined;
   const schema = a && !demo ? { '@context':'https://schema.org','@type':'Article',headline:a.title,
     mainEntityOfPage:url,description:desc,image:[cover],datePublished:a.datePublished,dateModified:a.dateModified,
-    author:{'@type':a.authorType==='Organization'?'Organization':'Person',name:a.author},publisher:{'@type':'Organization',name:'OxyGen'},
+    author,publisher,
     url,inLanguage:'id',timeRequired:'PT'+a.minutes+'M',
     articleSection:a.category,keywords:a.tags,citation:a.references.map(r=>r.title)} : null;
   return `<!doctype html>
@@ -28,6 +32,8 @@ ${!demo&&!a?`<script type="application/ld+json">${JSON.stringify({'@context':'ht
 <meta property="article:section" content="${e(a.category)}">
 ${a.tags.map(tag=>`<meta property="article:tag" content="${e(tag)}">`).join('\n')}
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`:''}
+${demo?'':trail([['Insights',site+'insights.html'],...(a?[[a.title,url]]:[])])}
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${p}Logo-o2.png"><link rel="alternate" type="application/rss+xml" title="OxyGen Insights" href="${p}feed.xml">
 ${['style','extra','editorial','insights','oxy-ai'].map(x=>`<link rel="stylesheet" href="${p}${x}.css">`).join('\n')}
 <script defer src="${p}header.js"></script><script defer src="${p}insights.js"></script>
@@ -41,8 +47,8 @@ ${demo?'':`<script defer src="${p}analytics.js"></script>`}
 <nav aria-label="Menu utama"><a href="${p}about.html">Tentang</a><a href="${p}hub.html?section=programs">Program</a><a href="${p}${archivePath}" aria-current="${a?'true':'page'}">Insights</a><a href="${p}hub.html?section=publications">Publikasi</a><a href="${p}hub.html?section=search">Cari</a><a class="nav-cta" href="${p}hub.html?section=contact">Konsultasi</a></nav></div>
 ${a?'<progress aria-label="Progres membaca" max="100" value="0"></progress>':''}</header>
 <main id="main">${main}</main>
-<footer class="footer"><div class="container"><strong>OxyGen Insights</strong>
-<nav aria-label="Navigasi bawah"><a href="${p}${archivePath}">Arsip</a><a href="${p}privacy.html">Privasi</a><a href="mailto:oxygenreactiono2@gmail.com">Hubungi redaksi</a>${demo?'':'<a class="redaksi-login" href="https://oxygen-cms.oxygenreactiono2.workers.dev/" rel="noreferrer nofollow">Login Redaksi</a>'}</nav></div></footer>
+<footer class="footer"><div class="container"><strong>Oxygen Generation · OxyGen Insights</strong>
+<nav aria-label="Navigasi bawah"><a href="${p}${archivePath}">Arsip</a><a href="${p}topik.html">Topik lingkungan</a><a href="${p}research.html">Publikasi ilmiah</a><a href="${p}privacy.html">Privasi</a><a href="mailto:oxygenreactiono2@gmail.com">Hubungi redaksi</a>${demo?'':'<a class="redaksi-login" href="https://oxygen-cms.oxygenreactiono2.workers.dev/" rel="noreferrer nofollow">Login Redaksi</a>'}</nav></div></footer>
 </body></html>\n`;
 }
 function card(a,base,lead=false,featured=false) {

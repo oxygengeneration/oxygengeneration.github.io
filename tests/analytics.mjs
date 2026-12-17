@@ -10,7 +10,7 @@ import {once} from 'node:events';
 const site='https://oxygengeneration.github.io';
 const mid='G-R4G7B06SKD';
 const tagURL='https://www.googletagmanager.com/gtag/js?id='+mid;
-const pages=['index.html','about.html','hub.html','ai-assistant.html','privacy.html','404.html','insights.html','research.html',
+const pages=['index.html','about.html','hub.html','ai-assistant.html','privacy.html','404.html','insights.html','research.html','topik.html',
   ...readdirSync('insights').filter(f=>f.endsWith('.html')).map(f=>'insights/'+f)];
 for(const path of pages)assert.equal(readFileSync(path,'utf8').match(/src="(?:\.\.\/|\/)?analytics\.js"/g)?.length,1,path);
 for(const dir of ['preview-activities','preview-insights']){

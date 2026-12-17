@@ -1,6 +1,7 @@
 import {readFileSync,writeFileSync,existsSync,mkdirSync,readdirSync,unlinkSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {esc,check} from './markdown.mjs';
+import {trail} from './seo.mjs';
 import {documentFile} from './publications.mjs';
 
 const origin='https://oxygengeneration.github.io/';
@@ -8,7 +9,7 @@ const marker='<!-- OxyGen scientific publication -->';
 const read=file=>readFileSync(file,'utf8').replaceAll('\r','');
 const text=value=>typeof value==='string'&&value.trim().length>0;
 const attrs=(name,value)=>'<meta name="'+name+'" content="'+esc(value)+'">';
-const allowed='slug title authors date topic abstract keywords doi issue pdf affiliations orcids received revised accepted sections status approved confidential'.split(' ');
+const allowed='slug title authors date topic abstract keywords doi issue pdf affiliations verifiedAuthors orcids received revised accepted sections status approved confidential'.split(' ');
 
 const sections=['Introduction','Materials and Methods','Results and Discussion','Conclusion','Acknowledgements','Conflict of Interest','References'];
 const concepts=[
@@ -29,6 +30,7 @@ export function researchPages(records,layout){
     check(/^\d{4}-\d\d-\d\d$/.test(item.date)&&new Date(item.date).toISOString().slice(0,10)===item.date&&item.date<=new Date(Date.now()+25200000).toISOString().slice(0,10),'Tanggal terbit tidak sah');
     check(item.issue===undefined||text(item.issue),'Edisi tidak sah');
     check(item.doi===undefined||text(item.doi)&&/^10\.\d{4,9}\/[-._;()/:a-z0-9]+$/i.test(item.doi),'DOI tidak sah');
+    if(item.verifiedAuthors!==undefined)check(Array.isArray(item.verifiedAuthors)&&item.verifiedAuthors.length===item.authors.length&&item.verifiedAuthors.every(v=>typeof v==='boolean'),'Konfirmasi penulis tidak sah');
     if(item.sections!==undefined)check(item.sections&&typeof item.sections==='object'&&!Array.isArray(item.sections)&&Object.entries(item.sections).every(([key,v])=>sections.includes(key)&&text(v)),'Bagian naskah tidak sah');
     for(const field of ['affiliations','orcids'])if(item[field]!==undefined)
       check(Array.isArray(item[field])&&item[field].length===item.authors.length&&item[field].every(v=>v===null||text(v)&&(field!=='orcids'||/^\d{4}-\d{4}-\d{4}-\d{3}[0-9X]$/.test(v))),'Identitas penulis tidak sah');
@@ -47,10 +49,11 @@ export function researchPages(records,layout){
     const file=r?path(r):'research.html';
     const title=(r?esc(r.title)+' | ':'')+'OxyGen Research &amp; Publications';
     const published=r&&!r.concept;
-    const summary=esc(r?.concept?'Contoh struktur artikel ilmiah. Belum diterbitkan.':r?r.abstract.slice(0,180):'Portal publikasi ilmiah OxyGen tentang lingkungan, teknologi, dan keberlanjutan. Cari penelitian dan pelajari panduan penerbitan.');
+    const summary=esc(r?.concept?'Contoh struktur artikel ilmiah untuk '+r.title+'. Belum diterbitkan.':r?r.abstract.slice(0,180):'Portal publikasi ilmiah OxyGen tentang lingkungan, teknologi, dan keberlanjutan. Cari penelitian dan pelajari panduan penerbitan.');
     const link=origin+file;
-    const structured=published?{'@context':'https://schema.org','@type':'ScholarlyArticle',url:link,headline:r.title,datePublished:r.date,author:r.authors.map(name=>({'@type':'Person',name})),abstract:r.abstract,keywords:r.keywords,identifier:r.doi}:
+    const structured=published?{'@context':'https://schema.org','@type':'ScholarlyArticle',url:link,headline:r.title,datePublished:r.date,author:r.authors.map((name,i)=>r.verifiedAuthors?.[i]?{'@type':'Person',name,...(r.orcids?.[i]?{url:'https://orcid.org/'+r.orcids[i]}:{})}:null).filter(Boolean),publisher:{'@type':'Organization','@id':origin+'#organization',name:'Oxygen Generation'},abstract:r.abstract,keywords:r.keywords,identifier:r.doi}:
       {'@context':'https://schema.org','@type':'CollectionPage',url:link,name:'OxyGen Research & Publications'};
+    if(published&&!structured.author.length)delete structured.author;
     return `<!doctype html>
 <html lang="id">
 ${marker}
@@ -65,6 +68,8 @@ ${r?.concept?'<meta name="robots" content="noindex,nofollow">':''}
 <meta property="og:image" content="${origin}assets/services/water-river.webp">
 ${published?[attrs('citation_title',r.title),...r.authors.map(a=>attrs('citation_author',a)),attrs('citation_publication_date',r.date.replaceAll('-','/')),r.doi?attrs('citation_doi',r.doi):'',r.pdf?attrs('citation_pdf_url',origin+r.pdf):''].join('\n'):''}
 ${r?.concept?'':'<script type="application/ld+json">'+JSON.stringify(structured).replaceAll('<','\\u003c')+'</script>'}
+${r?.concept?'':trail([['Research & Publications',origin+'research.html'],...(r?[[r.title,link]]:[])])}
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${p}Logo-o2.png">
 ${['style','extra','editorial','oxy-ai','research'].map(k=>'<link rel="stylesheet" href="'+p+k+'.css">').join('\n')}
 <script defer src="${p}header.js"></script>
@@ -79,7 +84,7 @@ ${['style','extra','editorial','oxy-ai','research'].map(k=>'<link rel="styleshee
 <nav class="nav-actions" aria-label="Navigasi utama"><a href="${p}research.html#catalog" aria-label="Cari publikasi" id="rp-search"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg></a></nav>
 </div></header>
 <main id="main">${content}</main>
-<footer class="footer"><div class="rp-wrap"><a href="${p}index.html">Beranda OxyGen</a><a href="${p}privacy.html">Kebijakan privasi</a><a class="redaksi-login" href="https://oxygen-cms.oxygenreactiono2.workers.dev/" rel="noreferrer nofollow">Login Redaksi</a></div></footer>
+<footer class="footer"><div class="rp-wrap"><a href="${p}index.html">Beranda OxyGen</a><a href="${p}topik.html">Topik lingkungan</a><a href="${p}privacy.html">Kebijakan privasi</a><a class="redaksi-login" href="https://oxygen-cms.oxygenreactiono2.workers.dev/" rel="noreferrer nofollow">Login Redaksi</a></div></footer>
 </body></html>\n`;
   }
   const list=rows=>rows.map(r=>'<li><a href="'+path(r)+'">'+esc(r.title)+'</a></li>').join('');

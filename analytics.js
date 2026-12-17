@@ -10,7 +10,7 @@
   const pages = new Map([
     ['/', 'Beranda'], ['/index.html', 'Beranda'], ['/privacy.html', 'Privasi'],
     ['/about.html', 'Tentang'], ['/ai-assistant.html', 'Oxy AI'], ['/404.html', '404'],
-    ['/insights.html', 'Insights'], ['/hub.html', 'Katalog'], ['/research.html', 'Portal ilmiah']
+    ['/insights.html', 'Insights'], ['/hub.html', 'Katalog'], ['/research.html', 'Portal ilmiah'], ['/topik.html', 'Topik lingkungan']
   ]);
   const path = location.pathname === '/index.html' ? '/' : location.pathname;
   const slug = document.querySelector('article.reading[data-slug]')?.dataset.slug;

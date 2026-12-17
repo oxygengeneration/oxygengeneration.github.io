@@ -11,6 +11,7 @@ assets/fonts/outfit-ofl.txt
 assets/fonts/plus-jakarta-sans-latin.woff2
 assets/fonts/plus-jakarta-sans-ofl.txt
 assets/foto-1.webp
+assets/hero/hero-main-640w.webp
 assets/hero/hero-main-960w.webp
 assets/hero/hero-main.webp
 assets/icons/oxygen-mark.svg
@@ -97,3 +98,4 @@ robots.txt
 script.js
 sitemap.xml
 style.css
+topik.html

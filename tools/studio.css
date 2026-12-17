@@ -94,3 +94,10 @@ input[readonly]{background:var(--paper)}
 #reviewPanel #reviewConflict{display:flex;align-items:center}
 #scienceNew,#reviewSave{background:#d3ff79;color:#12362c}
 #scienceList button{overflow-wrap:anywhere;margin:0 .5rem .5rem 0}
+
+#seoPreview{margin:1rem 0;overflow-wrap:anywhere}
+#seoPreview summary{cursor:pointer;font-weight:700}
+#seoCards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+#seoCards section{padding:1rem;border:1px solid var(--rule);border-radius:.7rem}
+#seoCards h4{color:var(--tone);font-size:1.2rem;margin:.5rem 0}
+#seoPhoto{width:100%;aspect-ratio:1.91;object-fit:cover}

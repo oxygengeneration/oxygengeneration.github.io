@@ -1,3 +1,4 @@
+import {validateSEO} from './seo.mjs';
 import {nextReview,transitions} from '../cms/science.mjs';
 import {createServer} from 'node:http';
 import {randomUUID} from 'node:crypto';
@@ -94,6 +95,7 @@ export function studio(dir=join(homedir(),'.oxygen-studio','drafts')){
   }
   function processArticle(action,{meta,body,revision,original,approved}){
     const slug=meta?.slug;
+    if(meta)validateSEO(meta);
     check(valid(slug)&&typeof body==='string','Slug atau isi tidak valid');
     check(!original||original===slug,'Slug artikel terbit harus tetap');
     const existing=publicRows().find(r=>r.meta.slug===slug);
@@ -128,6 +130,7 @@ export function studio(dir=join(homedir(),'.oxygen-studio','drafts')){
   }
   return createServer(async(req,res)=>{
     const host='127.0.0.1:'+req.socket.localPort;
+    res.setHeader('X-Robots-Tag','noindex, nofollow, noarchive');
     res.setHeader('Cache-Control','no-store');
     res.setHeader('X-Content-Type-Options','nosniff');
     res.setHeader('Referrer-Policy','no-referrer');
