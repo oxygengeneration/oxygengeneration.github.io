@@ -265,6 +265,9 @@ async function verify() {
   });
   await run('dimensi header WebP hero dan program sesuai metadata', async () => {
     const dimensions = new Map([
+      ['assets/programs/academy-kelas-640w.webp', [640, 433]],
+      ['assets/programs/reaction-pemilahan-640w.webp', [640, 427]],
+      ['assets/programs/lab-peralatan-640w.webp', [640, 452]],
       ['assets/hero/hero-main.webp', [1920, 1080]],
       ['assets/hero/hero-main-640w.webp', [640, 360]],
       ['assets/hero/hero-main-960w.webp', [960, 540]]
@@ -330,7 +333,7 @@ async function verify() {
     await waitFor(() => detail.querySelector('.hub-related a'));
     check(detail.title === 'OxyGen Lab | OxyGen' && detail.getElementById('crumb').textContent.includes('OxyGen Lab'), 'Metadata atau breadcrumb detail keliru');
     check(detail.querySelector('link[rel=canonical]').href.endsWith('?section=programs&item=lab'), 'Canonical detail keliru');
-    check(detail.querySelector('figcaption').textContent === 'Foto ilustrasi', 'Foto stok tanpa label');
+    check(!detail.querySelector('figcaption') && detail.querySelector('main img[alt]').alt, 'Periksa keterangan dan alt foto');
   });
   await run('lightbox dokumentasi dan pemulihan fokus', async () => {
     const doc = await frame('index.html');
@@ -678,6 +681,21 @@ async function verify() {
       for(const width of [390,1440]){
         const page=await frame('index.html',{width});
         await waitFor(()=>page.querySelectorAll('#latest-articles img').length===3);
+        const typography = heading => {
+          const css = page.defaultView.getComputedStyle(heading);
+          return [css.fontFamily,css.fontSize,css.fontWeight,css.lineHeight,css.letterSpacing].join('|');
+        };
+        const photoHeading=page.querySelector('.activity-head h2').getBoundingClientRect();
+        const photoIntro=page.querySelector('.activity-head p').getBoundingClientRect();
+        check(Math.abs(photoHeading.left-photoIntro.left)<1 && photoIntro.top-photoHeading.bottom<=10,'Jarak dokumentasi '+width);
+        const reference = typography(page.querySelector('#latest-articles h2'));
+        check(!/foto ilustrasi/i.test(page.body.innerText),'Label foto beranda');
+        const counts=[...page.querySelectorAll('#impact strong')].map(n=>n.textContent);
+        check(counts[0]==='300+'&&counts[1]==='20+'&&Number(counts[2])===catalog.filter(r=>r.kind==='programs').length&&(!releases.length||Number(counts[3])===releases.length),'Ringkasan dampak '+counts);
+        for(const id of ['expertise','services','program','activity','impact','insights','latest','action-finder','contact']){
+          check(typography(page.querySelector('#'+id+' h2'))===reference,'Tipografi judul '+id+' '+width);
+        }
+        check(typography(page.querySelector('#about h2'))!==reference,'Judul Tentang berubah '+width);
         const boxes=Array.from(page.querySelectorAll('#latest-articles img'),img=>img.getBoundingClientRect());
         check(boxes.every(b=>b.width>0 && Math.abs(b.height-b.width*3/4)<1),'Foto artikel 4:3 '+width);
         check(boxes.every(b=>width===390 ? b.left===boxes[0].left : b.top===boxes[0].top),'Kolom artikel '+width);

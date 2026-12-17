@@ -1,23 +1,25 @@
-# Aktivasi publikasi OxyGen V2.7
+# Publikasi otomatis OxyGen V2.7
 
-Gunakan [Studio](https://oxygen-cms.oxygenreactiono2.workers.dev/) dan repositori publik [oxygengeneration.github.io](https://github.com/oxygengeneration/oxygengeneration.github.io). Biarkan publikasi mati selama konfigurasi. Jangan kirim kunci melalui chat, issue, log, tiket atau Git.
+Gunakan [Studio](https://oxygen-cms.oxygenreactiono2.workers.dev/) dan [repositori OxyGen](https://github.com/oxygengeneration/oxygengeneration.github.io). Jangan kirim token, kunci privat atau kredensial melalui chat, log, Git maupun dokumen.
 
-## Persiapan satu kali
+## Aktivasi oleh pemilik akun
 
-1. Pastikan Settings → Pages menggunakan main dan /(root), Actions aktif, runner standar ubuntu-latest, repositori publik dan pengeluaran tambahan dinonaktifkan. Jangan menonaktifkan proteksi branch. Pastikan pemilik token diizinkan push fast-forward ke development dan main. Lindungi kedua branch dan batasi penulis tepercaya karena generator dijalankan dari development.
-2. Pastikan .github/workflows/oxygen-publish.yml ada pada main dan development. Hanya workflow ini boleh ikut pohon Pages. Tabel tambahan berasal dari cms/actions/publication.sql yang idempoten. Jangan ulangi schema.sql di produksi.
-3. Buka [Fine-grained tokens](https://github.com/settings/personal-access-tokens/new). Pilih pemilik oxygengeneration, masa berlaku terbatas sesuai kebijakan akun, **Only select repositories**, lalu hanya **oxygengeneration.github.io**. Buat dua token terpisah. Biarkan izin lain kosong selain Metadata baca bawaan. Bila organisasi meminta persetujuan, tunggu sampai aktif.
-4. Token pertama memerlukan [Actions read and write](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event) untuk dispatch dan baca status. Di Cloudflare → Workers & Pages → oxygen-cms → Settings → Variables and Secrets, simpan sebagai Secret ACTIONS_DISPATCH_TOKEN.
-5. Token kedua hanya Contents read and write. Di repositori GitHub → Settings → Secrets and variables → Actions → Secrets → New repository secret, simpan sebagai OXYGEN_PUSH_TOKEN. Jangan beri izin Workflows, Administration atau akses repositori lain.
-6. Buat rahasia acak 64 karakter heksadesimal dengan generator kriptografis pengelola sandi. Simpan nilai identik sebagai Secret ACTIONS_PICKUP_KEY di Worker dan di Actions. Di Actions → Variables tambahkan OXYGEN_PUBLIC_JWK berupa JSON public.jwk pasangan SIGNING_KEY yang sudah ada. Pada mesin pengelola cari di %USERPROFILE%\.oxygen-studio\signing. Pastikan hanya kunci publik P-256 tanpa atribut d. Jangan salin private.jwk. OAuth dan SIGNING_KEY tetap di Worker.
-7. Di Worker pastikan ACTIONS_REVIEW tidak aktif. Terakhir set variabel teks ACTIONS_PUBLISH menjadi enabled lalu deploy konfigurasi. Masuk ulang sebagai Super Admin. Tombol Publikasikan muncul pada tahap Siap rilis. Uji daring hanya dengan konten yang memang disetujui untuk terbit. Jangan gunakan artikel simulasi.
-8. Pantau riwayat di Studio. Jika sesi kedaluwarsa, masuk ulang dan buka revisi. Jika gagal, periksa Actions dan build Pages sebelum mencoba ulang. Paket hanya berlaku 15 menit. Bila Git sudah diperbarui, ulangi revisi yang sama untuk memeriksa Pages. Jika sumber teknis berubah, pengelola perlu mengemas ulang Worker dari development terbaru.
+1. Buka [Fine-grained personal access token](https://github.com/settings/personal-access-tokens/new). Isi nama OxyGen Studio dispatch. Pilih pemilik oxygengeneration, masa berlaku terbatas dan **Only select repositories**. Pilih hanya **oxygengeneration.github.io**.
+2. Di Repository permissions pilih **Actions → Read and write**. Biarkan Metadata baca bawaan. Jangan tambahkan izin Contents, Pages, Administration, Workflows atau akses akun. Jika ada persetujuan organisasi, tunggu hingga status aktif.
+3. Buka Cloudflare → Workers & Pages → oxygen-cms → Settings → Variables and Secrets. Tambah tipe Secret bernama ACTIONS_DISPATCH_TOKEN dan simpan token di sana. Pastikan ACTIONS_PUBLISH bertipe Text bernilai enabled dan ACTIONS_REVIEW tidak aktif. Simpan dan deploy konfigurasi. Pertahankan ORIGIN, ROLES, CLIENT_ID, CLIENT_SECRET, SIGNING_KEY dan binding D1.
+4. Masuk ulang sebagai Super Admin. Saat revisi siap rilis, tombol Publikasikan tersedia jika konfigurasi dan pasangan kunci cocok. Gunakan hanya artikel nyata dengan izin tayang. Periksa riwayat sampai berhasil. Permintaan 202 hanya berarti masuk antrean.
 
-## Pemeliharaan
+## Infrastruktur dan izin
 
-Catat tanggal kedaluwarsa di pengingat privat. Sebelum jatuh tempo, hentikan dispatch dengan ACTIONS_PUBLISH disabled, tunggu antrean selesai, buat token pengganti dengan batas yang sama, ganti secret di layanan terkait, aktifkan lagi, verifikasi, lalu cabut token lama. Jika bocor, cabut segera. Rotasi kunci pickup di kedua sisi bersamaan. [Panduan token GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
+Settings → Pages tetap menggunakan main dan /(root). Pertahankan runner standar gratis, repositori publik, proteksi branch serta pengguna tepercaya untuk generator dan workflow. Perubahan pada definisi workflow di development menjalankan pengujian pada klon runner dan meminta build ulang main yang sudah tayang. Tidak ada artikel uji yang di-push.
 
-Push oleh [GITHUB_TOKEN tidak memicu build Pages berbasis branch](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). [Workflow Pages resmi](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) dapat menggantikan token push dengan contents write dan job terpisah pages write serta id-token write. Itu memerlukan perubahan sumber Pages dan pengelolaan artefak. Rilis ini mempertahankan sumber branch dan tidak mengunggah artefak.
+Worker memakai [izin Actions](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event) untuk dispatch dan pembacaan run. GitHub menerbitkan identitas [OIDC](https://docs.github.com/en/actions/reference/security/oidc) singkat untuk satu tiket. Worker memeriksa tanda tangan, waktu, repositori, branch, nama workflow, event dan ID run. Kunci publik verifikasi ECDSA sudah dipasang di workflow dan cms/actions/verification.mjs. Kunci privat tetap di Worker. Saat rotasi perbarui dua salinan publik melalui rilis teknis yang diuji.
+
+Push oleh [GITHUB_TOKEN](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) tidak memicu build berbasis branch secara otomatis. Workflow memakai contents write untuk push atomik, pages write untuk [meminta build resmi](https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build), actions read untuk memeriksa run dan id-token write untuk OIDC. Keberhasilan memerlukan build baru dengan SHA main yang sama dan kecocokan berkas yang dilayani situs. Tidak perlu OXYGEN_PUSH_TOKEN, variabel OXYGEN_PUBLIC_JWK atau ACTIONS_PICKUP_KEY untuk publikasi. Adapter review lama tetap dinonaktifkan.
+
+## Rotasi dan penanganan kegagalan
+
+Sebelum kedaluwarsa, nonaktifkan ACTIONS_PUBLISH, tunggu antrean selesai, buat token baru dengan batas yang sama, ganti secret di Worker, aktifkan kembali, uji dengan perubahan berizin lalu cabut token lama. Jika bocor, cabut segera. Bila Git sudah menerima perubahan tetapi Pages gagal, periksa run lalu coba ulang revisi yang sama. Jangan membuka siklus baru sebelum status rilis diketahui. Setelah perubahan kode generator di development, kemas ulang Worker dari snapshot Git bersih.
 
 ## Pemulihan
 

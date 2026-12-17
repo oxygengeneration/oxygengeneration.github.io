@@ -2,6 +2,7 @@ import {esc as e, picture, https} from './markdown.mjs';
 import {trail} from './seo.mjs';
 import {formats} from './templates.mjs';
 const date = s=>!s?'Pratinjau lokal':new Date(s).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const creditLine=(caption,credit)=>[caption.replace(/^foto ilustrasi\b[\s:.,–—-]*/i,''),credit].filter(Boolean).map(e).join(' · ');
 const badge = demo=>demo?'<span class="demo-label">Demo · belum terbit</span>':'';
 const options = list=>list.map(x=>`<option>${e(x)}</option>`).join('');
 export function page({demo,site,archivePath},main,a) {
@@ -54,7 +55,7 @@ ${a?'<progress aria-label="Progres membaca" max="100" value="0"></progress>':''}
 function card(a,base,lead=false,featured=false) {
   return `<article class="story-card${lead?' lead':''}${featured?' is-featured':''}" data-author="${e(a.author||'')}" data-category="${e(a.category)}" data-tags="${e(JSON.stringify(a.tags))}" data-program="${a.program}" data-year="${a.datePublished.slice(0,4)}" data-date="${a.datePublished}" data-slug="${a.slug}">
 <a class="story-link" href="${base}${a.path}" aria-label="Baca selengkapnya — ${e(a.title)}">
-<figure>${picture(a.coverImage,a.imageAlt,base,lead)}${a.illustration===false?'':'<figcaption>Foto ilustrasi</figcaption>'}</figure>
+<figure>${picture(a.coverImage,a.imageAlt,base,lead)}</figure>
 <div>${lead?'<b class="kicker">Pilihan redaksi</b>':''}<span class="topic">${e(a.category)}</span>
 <h3>${e(a.title)}</h3><p>${e(a.excerpt)}</p>
 <small>${date(a.datePublished)} · ${a.minutes} menit baca</small><span class="read-more">Baca selengkapnya →</span></div></a></article>`;
@@ -80,7 +81,7 @@ ${featured?`<section id="choice" aria-label="Sorotan"><h2 class="visually-hidden
 <div class="stories" id="results">${items.map(a=>card(a,p,false,a===featured)).join('\n')}</div>
 <nav class="pages" aria-label="Halaman artikel"></nav>
 ${!items.length?`<section class="empty"><h3>Belum ada artikel terbit</h3><p>Sambil menunggu tulisan pertama, pilih bahan belajar dari katalog OxyGen.</p>
-<div class="stories">${[['services/water-river','Sungai di tengah hutan','Konservasi air','expertise&amp;item=water'],['services/climate-wind','Turbin angin di perbukitan','Aksi iklim','expertise&amp;item=climate'],['programs/academy-main','Catatan lokakarya','OxyGen Academy','programs&amp;item=academy']].map(([img,alt,title,link])=>`<article class="story-card"><figure>${picture('assets/'+img+'.webp',alt,'')}<figcaption>Foto ilustrasi</figcaption></figure><div><h3><a href="hub.html?section=${link}">${title}</a></h3></div></article>`).join('')}</div></section>`:''}
+<div class="stories">${[['services/water-river','Sungai di tengah hutan','Konservasi air','expertise&amp;item=water'],['services/climate-wind','Turbin angin di perbukitan','Aksi iklim','expertise&amp;item=climate'],['programs/academy-main','Catatan lokakarya','OxyGen Academy','programs&amp;item=academy']].map(([img,alt,title,link])=>`<article class="story-card"><figure>${picture('assets/'+img+'.webp',alt,'')}</figure><div><h3><a href="hub.html?section=${link}">${title}</a></h3></div></article>`).join('')}</div></section>`:''}
 </div>`;
 }
 
@@ -99,12 +100,12 @@ ${tags}
 <p class="byline">${a.authorType==='Organization'?'Diterbitkan oleh ':''}<a href="#penulis">${e(author)}</a>${a.reviewer?' · Ditinjau oleh '+e(a.reviewer):''} · ${a.datePublished?`<time datetime="${a.datePublished}">${date(a.datePublished)}</time>`:'Belum terbit'} · ${a.minutes} menit baca</p>
 ${a.dateModified!==a.datePublished?'<small>Diperbarui '+date(a.dateModified)+'</small>':''}
 <div class="tools" hidden><button id="share">Bagikan</button><button id="copy-link">Salin tautan</button><button id="bookmark" aria-pressed="false">Simpan</button><button id="copy">Salin sitasi</button><output aria-live="polite"></output></div>
-<figure class="cover">${picture(a.coverImage,a.imageAlt,'../',true)}<figcaption>${e(a.caption)} · ${e(a.imageCredit)}</figcaption></figure>
+<figure class="cover">${picture(a.coverImage,a.imageAlt,'../',true)}<figcaption>${creditLine(a.caption,a.imageCredit)}</figcaption></figure>
 ${a.downloadUrl?`<a class="action" download href="../${a.downloadUrl}">Unduh PDF</a>`:''}
 <details${a.minutes>=2?' open':''}><summary>Daftar isi</summary><ol>${a.toc}</ol></details>
 <div class="prose">${a.html}</div>
 ${a.references.length?`<section><h2>Referensi</h2><ol>${a.references.map(r=>`<li>${r.url?`<a href="${https(r.url)}">${e(r.title)}</a>`:e(r.title)} ${r.doi?`<a href="https://doi.org/${e(r.doi)}">DOI ${e(r.doi)}</a>`:''}</li>`).join('')}</ol></section>`:''}
-${a.gallery?.length?`<section><h2>Galeri</h2><div class="story-gallery">${a.gallery.map(g=>`<figure>${picture(g.image,g.alt,'../')}<figcaption>${e(g.caption)} · ${e(g.credit)}</figcaption></figure>`).join('')}</div></section>`:''}
+${a.gallery?.length?`<section><h2>Galeri</h2><div class="story-gallery">${a.gallery.map(g=>`<figure>${picture(g.image,g.alt,'../')}<figcaption>${creditLine(g.caption,g.credit)}</figcaption></figure>`).join('')}</div></section>`:''}
 <p id="citation">${e(citation)}</p>
 ${tags}
 <aside id="penulis" class="bio"><h2>${a.authorType==='Organization'?'Tentang penerbit':'Tentang penulis'}</h2><strong>${e(author)}</strong><p>${e(a.bio||'Profil akan ditambahkan setelah peninjauan redaksi.')}</p></aside>

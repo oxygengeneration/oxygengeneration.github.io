@@ -1,9 +1,34 @@
 # Pengujian OxyGen
 
+## V2.7 · Verifikasi runner
+
+Uji token OIDC salah audience, event, branch, waktu dan run dengan node tests/cms.mjs. Perubahan workflow di development menguji OIDC asli dan build Pages untuk SHA main yang sedang tayang. Periksa run baru, bukan hanya respons API. Verifikasi byte hasil online serta penolakan akses privat. Uji rollback menggunakan tiga revisi dalam memori. Jangan menerbitkan materi sintetis.
+
 ## V2.7 · Rilis otomatis
 
 Kemas dari development bersih dengan node cms/pack.mjs. Jalankan node tests/cms.mjs, node tests/cms-browser.mjs serta dry-run dan Miniflare di bawah. Bandingkan node tools/pages-tree.mjs dengan tree main. Uji penolakan akses, 401 GitHub, retry setelah push, paket kedaluwarsa, konflik versi dan dua rilis berturut-turut. Setelah aktivasi gunakan hanya perubahan nyata yang disetujui dan cocokkan halaman publik serta riwayat Actions. Jangan masukkan data simulasi ke D1 produksi.
 
+## Studio V2.7
+
+Jalankan suite V2.6 termasuk pack, uji CMS, dry run, runtime Miniflare dan regresi situs. Atur `$env:OXY_PHOTOS='1'` sebelum tes cms-browser untuk tangkapan layar dialog. Chrome memeriksa potong 1600 × 1200 menjadi 800 × 450, turunan 640, penyimpanan draf, penggantian galeri, zoom persegi, kredit dan ketersediaan foto lama. Uji Node menolak peran non-admin pada endpoint photo, foto rusak dan pasangan tidak valid. Uji adapter Actions hanya memakai SQLite dan GitHub simulasi. Tidak ada unggahan foto uji ke produksi.
+
+## V2.6 · Studio daring
+
+Dari folder cms jalankan `wrangler.cmd deploy --dry-run --outdir "$env:LOCALAPPDATA\OxyGenCMS-CLI\dry-build"` lalu `node.exe ../tests/cms-runtime.cjs` dengan PATH portabel sesuai panduan. Miniflare menguji paket workerd terhadap D1 dalam memori dan GitHub simulasi. Callback, penolakan pemakaian ulang state, peran dan akses aset lulus. Jangan menjalankan data uji pada database produksi.
+
+Simulasi terbaru memeriksa redirect_uri pada pertukaran OAuth dengan token berumur terbatas. Tanpa SIGNING_KEY, Super Admin simulasi mendapat HTTP 200 untuk state dan HTTP 403 untuk package. Validasi Wrangler 4.173.1 dengan `--dry-run` membaca 55 berkas aset dan mengenali DB, ASSETS dan ORIGIN. Pemeriksaan ini tidak menjalankan migrasi atau memvalidasi secret produksi.
+
+Dari root development jalankan perintah berikut dengan Node 22.18. Modul bawaan node:sqlite dapat menampilkan peringatan eksperimental. Gunakan jalur Node di bawah bila diperlukan.
+
+```powershell
+node cms/pack.mjs
+node tests/cms.mjs
+node tests/cms-browser.mjs
+```
+
+Paket lokal memakai artikel terbit dan daftar aset publik. Jalankan ulang pack setelah mengubah UI atau konten. Tes memakai database dalam memori dan respons GitHub simulasi. Tes Chrome menjalankan server loopback sementara yang memerlukan header acak khusus pengujian. Tidak ada jalur login uji dalam Worker. Empat tangkapan layar ditulis ulang di docs/v2.6-studio-*.png.
+
+Periksa penolakan pengguna lain, callback berulang, CSRF, tipe konten, sesi, konflik, penyunting yang menyetujui tulisannya sendiri, perubahan paket dan batas permintaan. Pastikan generator memeriksa paket tanpa push. Periksa dashboard pada 360, 390, 768, 1024, 1366, 1440 dan 1920 px di kedua tema. Jalankan juga suite V2.5 di bawah. Hasil lokal 16 Desember 2026 lulus. [Syarat uji akun nyata](CMS_SETUP_GUIDE.md) masih berlaku.
 
 ## Verifikasi akhir e2d4ab3
 
@@ -190,3 +215,11 @@ Suite menggunakan DOM, peristiwa keyboard sintetis, dan viewport iframe, bukan p
 ## Artikel kegiatan lokal
 
 Jika lima naskah tinjauan tersedia, jalankan juga `node tools/build-insights.mjs --review` sebelum uji Node dan Chrome Insights. Saat indeks publik kosong, periksa tiga baris sebelum Keahlian dan lima halaman kegiatan. Runner memeriksa pemuatan gambar sampul dan galeri. Opsi Screenshots menyertakan halaman laboratorium, artikel pirolisis, dan bagian beranda.
+
+## V2.7 · Portal ilmiah
+
+Jalankan `node tools/build-research.mjs --check`, `node tests/research.mjs`, `node tests/studio.mjs` dan `node tests/studio-browser.mjs`. Verifikasi menu Layanan, navigasi keyboard, dua tema, katalog kosong, tautan unduhan, serta tombol pengajuan nonaktif. Periksa tiga halaman konsep, metadata noindex dan tujuh bagian. Jalankan `node cms/pack.mjs` kemudian `node tests/cms.mjs` untuk menguji isolasi catatan dan CSRF dengan basis data simulasi. Gunakan data sintetis di memori untuk menguji kombinasi tahun, bidang, kata kunci dan reset. Hindari dokumen internal dalam proyek.
+
+## SEO dan visibilitas merek
+
+Jalankan `node tests/seo.mjs` dan `node tests/seo-browser.mjs` dari root. Uji pertama memeriksa HTML, manifest, tautan, data terstruktur dan sitemap. Uji kedua menjalankan Chrome lokal dengan koneksi luar diblokir, memeriksa rute dinamis, kandidat hero dan pergeseran awal. Lihat SEO_CHECKLIST.md untuk pengujian lengkap.

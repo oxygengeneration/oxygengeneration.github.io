@@ -1,0 +1,55 @@
+name: OxyGen publish
+on:
+  workflow_dispatch:
+    inputs:
+      ticket:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'oxygengeneration/oxygengeneration.github.io' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ambil paket privat satu kali
+        env:
+          TICKET: ${{ inputs.ticket }}
+          PICKUP: ${{ secrets.ACTIONS_PICKUP_KEY }}
+          TRUSTED_KEY: ${{ vars.OXYGEN_PUBLIC_JWK }}
+        run: |
+          set -eu
+          umask 077
+          [[ "$TICKET" =~ ^[a-f0-9-]{36}$ ]]
+          test -n "$PICKUP" && test -n "$TRUSTED_KEY"
+          printf '%s' "$TRUSTED_KEY" > "$RUNNER_TEMP/public.jwk"
+          curl -H "X-Oxygen-Mode: publish" --silent --show-error --fail --max-time 40 --request POST \
+            -H "Authorization: Bearer $PICKUP" -H "X-Oxygen-Job: $TICKET" \
+            https://oxygen-cms.oxygenreactiono2.workers.dev/actions/pickup \
+            -o "$RUNNER_TEMP/release.studio.json"
+      - name: Verifikasi dan siapkan dua commit lokal
+        env:
+          OXYGEN_PUBLIC_KEY: ${{ runner.temp }}/public.jwk
+        run: |
+          set -eu
+          git clone --quiet --branch development https://github.com/oxygengeneration/oxygengeneration.github.io.git source
+          cd source
+          git branch main origin/main
+          test "$(git rev-parse main)" = "$GITHUB_SHA"
+          export GIT_AUTHOR_NAME=OxyGen-Studio GIT_AUTHOR_EMAIL=actions@users.noreply.github.com
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          node cms/release.mjs "$RUNNER_TEMP/release.studio.json" --prepare > "$RUNNER_TEMP/result" 2>"$RUNNER_TEMP/build.log"
+      - name: Terbitkan secara atomik
+        env:
+          PUSH_TOKEN: ${{ secrets.OXYGEN_PUSH_TOKEN }}
+        run: |
+          set -eu
+          test -n "$PUSH_TOKEN"
+          expires=$(cat "$RUNNER_TEMP/result")
+          [[ "$expires" =~ ^[0-9]{13}$ ]]
+          test "$(date +%s%3N)" -lt "$expires"
+          git -C source -c 'credential.helper=!f() { echo username=x-access-token; echo "password=$PUSH_TOKEN"; }; f' push --atomic https://github.com/oxygengeneration/oxygengeneration.github.io.git refs/oxygen/development:refs/heads/development refs/oxygen/main:refs/heads/main
+      - name: Bersihkan berkas runner
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/build.log" "$RUNNER_TEMP/public.jwk" "$RUNNER_TEMP/release.studio.json" "$RUNNER_TEMP/result"

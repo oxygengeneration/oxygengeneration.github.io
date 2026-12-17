@@ -37,9 +37,9 @@ Diakses dan diunduh pada 13 Desember 2026. Halaman tiap aset menyatakan foto ter
 | File lokal | URL sumber asli | Fotografer | Platform penyedia | Lisensi | Tanggal pengambilan | Penggunaan di website |
 |---|---|---|---|---|---|---|
 | `assets/hero/hero-main.webp`, `assets/hero/hero-main-960w.webp`, `assets/hero/hero-main-640w.webp` | [Halaman foto hutan](https://unsplash.com/photos/a-forest-filled-with-lots-of-green-trees-AUkp2GMqCK4) | Tomas Williams | Unsplash | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Hero beranda, preload, dan gambar berbagi versi penuh |
-| `assets/programs/academy-main.webp` | [Halaman foto catatan lokakarya](https://unsplash.com/photos/a-wall-with-a-bunch-of-sticky-notes-on-it-fQOyF0D0cDU) | Jakub Żerdzicki | Unsplash | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Beranda dan kartu Keahlian; `programs/academy`, `expertise/communication` |
-| `assets/programs/reaction-main.webp` | [Halaman foto aksi bersih pantai](https://unsplash.com/photos/two-people-clean-a-trash-strewn-beach-with-rakes-and-buckets--JM_GYT5PHc) | Kylli Kittus | Unsplash | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Beranda dan kartu Keahlian; `programs/reaction`, `expertise/waste` |
-| `assets/programs/lab-main.webp` | [Halaman foto laboratorium](https://unsplash.com/photos/woman-dropping-a-specimen-on-a-test-tube-DYQfoftWGXw) | National Cancer Institute | Unsplash | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Beranda; `programs/lab` |
+| `assets/programs/academy-main.webp` | [Halaman foto catatan lokakarya](https://unsplash.com/photos/a-wall-with-a-bunch-of-sticky-notes-on-it-fQOyF0D0cDU) | Jakub Żerdzicki | Unsplash | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Kartu Sustainability Communication dan `expertise/communication`. Foto lama Academy tetap tersimpan. |
+| `assets/programs/reaction-main.webp` | [Halaman foto aksi bersih pantai](https://unsplash.com/photos/two-people-clean-a-trash-strewn-beach-with-rakes-and-buckets--JM_GYT5PHc) | Kylli Kittus | Unsplash | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | `expertise/waste`. Foto lama Reaction tetap tersimpan. |
+| `assets/programs/lab-main.webp` | [Halaman foto laboratorium](https://unsplash.com/photos/woman-dropping-a-specimen-on-a-test-tube-DYQfoftWGXw) | National Cancer Institute | Unsplash | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Arsip foto lama program Lab |
 | `assets/services/climate-wind.webp` | [Turbin angin di perbukitan](https://unsplash.com/photos/wind-turbines-on-green-hill--Y95h1xlzRM) | Ella Esguerra | Unsplash | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Kartu Keahlian di beranda dan katalog, `expertise/climate` |
 | `assets/services/water-river.webp` | [Sungai di tengah hutan](https://unsplash.com/photos/an-aerial-view-of-a-river-running-through-a-forest-1oEnl6GQxWE) | Mori M | Unsplash | [Unsplash License](https://unsplash.com/license) | Tidak diketahui | Kartu katalog, `expertise/water`, pratinjau sosial Research & Publications |
 
@@ -61,3 +61,17 @@ Ilustrasi sampul di `tools/research.view` dan ikon bidang penelitian serta dropd
 - Waste & Circular Economy menggunakan `assets/Foto 2.JPG` melalui varian `assets/services/waste-processing-{640,1200}w.webp`.
 - Kedua foto dipilih oleh pengelola dari aset lokal. Fotografer, tanggal dan lisensi terpisah belum tercatat. Berkas kamera tetap lokal.
 - Sustainability Communication tetap menggunakan ilustrasi stok `assets/programs/academy-main.webp` dengan kredit di tabel sebelumnya.
+
+## Dokumentasi Program · 17 Desember 2026
+
+Foto pilihan pengelola untuk kartu beranda dan katalog program. Varian WebP di assets/programs tersedia pada lebar 640 dan 1200 piksel. Penyesuaian tampilan lewat CSS menjaga sumber tetap utuh. Nama fotografer, tanggal pengambilan dan lisensi distribusi terpisah tidak disebutkan. Sumber kamera tidak masuk manifest publik.
+
+| Program | Unggahan pengelola | Awalan berkas WebP |
+|---|---|---|
+| OxyGen Academy | Foto 13 .JPG | academy-kelas |
+| Oxygen Reaction | IMG_0556.JPG | reaction-pemilahan |
+| OxyGen Lab | WhatsApp Image 2026-12-17 at 16.14.49.jpeg | lab-peralatan |
+
+## Identitas pada halaman Tentang
+
+Gambar `assets/original/oxygen-generation-emblem.webp` berasal dari unggahan pengguna `Bahan OxyGen (1).png`. Versi WebP 1200 × 1500 piksel mempertahankan komposisi asli. CSS mengatur bingkai dan transparansi di samping Visi dan Misi.

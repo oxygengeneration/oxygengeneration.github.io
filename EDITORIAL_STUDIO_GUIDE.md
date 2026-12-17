@@ -58,3 +58,7 @@ Pratinjau dengan `node tools/preview-insights.mjs` di [Research & Publications](
 Jalankan `node tools/build-research.mjs` dari root untuk memperbarui katalog, halaman research/slug.html, manifest dan sitemap. Periksa perubahan termasuk berkas PDF di manifest sebelum rilis. Edisi karya terbaru menjadi Current Issue. Karya tanpa edisi tetap muncul dalam katalog.
 
 Tanpa entri resmi, tiga contoh konsep ditampilkan tanpa indeks mesin pencari dan tanpa data sitasi ilmiah terstruktur. Ketika katalog resmi terisi, contoh diganti otomatis. Bidang tambahan opsional meliputi affiliations dan orcids (daftar sejajar authors dengan null bila kosong), tanggal received, revised, accepted serta sections berupa objek teks dengan nama bagian persis seperti di halaman detail.
+
+## Pratinjau SEO
+
+Buka Artikel → Sunting. Isi judul SEO dan meta description opsional. Canonical otomatis mengikuti slug. Gunakan tag untuk pengelompokan dan isi teks alternatif sesuai foto. Buka SEO · Pratinjau Google dan media sosial. Ikuti [daftar periksa](SEO_CHECKLIST.md) sebelum publikasi.

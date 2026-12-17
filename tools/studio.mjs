@@ -117,7 +117,7 @@ export function studio(dir=join(homedir(),'.oxygen-studio','drafts')){
     const item=parseArticle(raw,slug+'.md');
     const sources=[item.coverImage,...(item.gallery||[]).map(g=>g.image)];
     check(sources.every(p=>/^assets\/[\w/-]+\.webp$/.test(p)),'Gunakan turunan WebP publik yang sudah diperiksa');
-    if(item.illustration!==false) check(/foto ilustrasi/i.test(item.caption),'Cantumkan Foto ilustrasi pada takarir');
+
     if(action==='export'){
       check(approved===true,'Persetujuan redaksi diperlukan');
       return {raw};

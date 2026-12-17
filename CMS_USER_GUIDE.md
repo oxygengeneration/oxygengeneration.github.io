@@ -4,7 +4,7 @@
 
 Masuk melalui GitHub, pilih Artikel, buat artikel atau sunting draf. Isi slug, penulis, tanggal, metadata SEO, tag, isi dan kredit. Tekan **Simpan draf** pertama kali. Setelah itu perubahan draf dicoba simpan otomatis setelah 20 detik tanpa input di editor. Pastikan pesan tersimpan muncul. Periksa **Validasi & pratinjau** pada desktop dan ponsel. Pilih **Ajukan tinjauan**, minta editor lain menyetujui, lalu Super Admin memilih **Siapkan rilis**. Dalam mode tunggal, Super Admin dapat memilih **Siapkan langsung** untuk berita atau esai foto setelah konfirmasi.
 
-Setelah [aktivasi](AUTOMATIC_PUBLICATION_GUIDE.md), tekan **Publikasikan** dan konfirmasi. Unduhan paket pada langkah lama hanya cadangan. Periksa **Riwayat publikasi** hingga berhasil, lalu **Lihat Artikel**. Jika gagal, periksa detail Actions sebelum mencoba ulang. Buka siklus baru untuk merevisi, pilih versi lama dan simpan kembali untuk rollback.
+Pemilik akun cukup mengatur satu token dispatch terbatas di Worker. Setelah [aktivasi](AUTOMATIC_PUBLICATION_GUIDE.md), tekan **Publikasikan** dan konfirmasi. Unduhan paket pada langkah lama hanya cadangan. Periksa **Riwayat publikasi** hingga berhasil, lalu **Lihat Artikel**. Jika gagal, periksa detail Actions sebelum mencoba ulang. Buka siklus baru untuk merevisi, pilih versi lama dan simpan kembali untuk rollback.
 
 Katalog mendukung tinjauan program, agenda, layanan, keahlian, portofolio dan metadata publikasi nonilmiah. Arsip dan sampah hanya berlaku pada draf katalog. Profil, kontak dan SEO umum masih privat. Gunakan Scientific Journals untuk catatan penelaahan privat. Status Terbit di catatan jurnal tidak mengunggah naskah.
 

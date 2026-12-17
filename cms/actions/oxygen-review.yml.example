@@ -1,0 +1,41 @@
+name: OxyGen review
+on:
+  workflow_dispatch:
+    inputs:
+      ticket:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.repository == 'oxygengeneration/oxygengeneration.github.io' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ambil paket privat satu kali
+        env:
+          TICKET: ${{ inputs.ticket }}
+          PICKUP: ${{ secrets.ACTIONS_PICKUP_KEY }}
+          TRUSTED_KEY: ${{ vars.OXYGEN_PUBLIC_JWK }}
+        run: |
+          set -eu
+          umask 077
+          [[ "$TICKET" =~ ^[a-f0-9-]{36}$ ]]
+          test -n "$PICKUP" && test -n "$TRUSTED_KEY"
+          printf '%s' "$TRUSTED_KEY" > "$RUNNER_TEMP/public.jwk"
+          curl --silent --show-error --fail --max-time 40 --request POST \
+            -H "Authorization: Bearer $PICKUP" -H "X-Oxygen-Job: $TICKET" \
+            https://oxygen-cms.oxygenreactiono2.workers.dev/actions/pickup \
+            -o "$RUNNER_TEMP/release.studio.json"
+      - name: Verifikasi tanda tangan dan build tanpa push
+        env:
+          OXYGEN_PUBLIC_KEY: ${{ runner.temp }}/public.jwk
+        run: |
+          set -eu
+          git clone --quiet --branch development https://github.com/oxygengeneration/oxygengeneration.github.io.git source
+          cd source
+          node cms/release.mjs "$RUNNER_TEMP/release.studio.json" > "$RUNNER_TEMP/result" 2>&1
+      - name: Bersihkan berkas runner
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/public.jwk" "$RUNNER_TEMP/release.studio.json" "$RUNNER_TEMP/result"

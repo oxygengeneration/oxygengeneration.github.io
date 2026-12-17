@@ -123,7 +123,7 @@
   settings.className = 'oxygen-cookie-settings';
   settings.textContent = 'Pengaturan cookie';
   settings.setAttribute('aria-controls','oxygen-consent');
-  footer.append(settings);
+  (footer.querySelector('.footer-bottom') || footer).append(settings);
   const banner = document.createElement('aside');
   banner.id = 'oxygen-consent';
   banner.setAttribute('aria-label','Pilihan cookie analitik');

@@ -48,9 +48,16 @@ assets/insights/tangki-pengolahan-1600w.webp
 assets/insights/tangki-pengolahan-640w.webp
 assets/insights/water-river-640w.webp
 assets/original/oxygen-dua-daun.png
+assets/original/oxygen-generation-emblem.webp
+assets/programs/academy-kelas-1200w.webp
+assets/programs/academy-kelas-640w.webp
 assets/programs/academy-main.webp
 assets/programs/lab-main.webp
+assets/programs/lab-peralatan-1200w.webp
+assets/programs/lab-peralatan-640w.webp
 assets/programs/reaction-main.webp
+assets/programs/reaction-pemilahan-1200w.webp
+assets/programs/reaction-pemilahan-640w.webp
 assets/services/climate-neighborhood-1200w.webp
 assets/services/climate-neighborhood-640w.webp
 assets/services/climate-wind.webp

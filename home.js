@@ -7,6 +7,10 @@
   async function showLatest() {
     try {
       const rows = await OxyGenCatalog.load();
+      const programs=rows.filter(row=>row.kind==='programs').length;
+      const published=rows.filter(row=>row.articlePath).length;
+      if(programs)document.getElementById('impact-programs').textContent=programs;
+      if(published)document.getElementById('impact-articles').textContent=published;
       let articles = rows.filter(item => item.articlePath && item.slug !== 'alat-pirolisis').slice(0, 3);
       const latest = document.getElementById('latest-articles');
       if (!articles.length && latest && ['localhost','127.0.0.1','[::1]'].includes(location.hostname)) {

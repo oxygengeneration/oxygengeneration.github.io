@@ -1,6 +1,6 @@
 # Panduan pengembangan OxyGen
 
-- Untuk rilis CMS V2.7 ikuti AUTOMATIC_PUBLICATION_GUIDE.md. Uji database dalam memori dan rilis di klon sementara. Pertahankan workflow oxygen-publish.yml pada pohon main, kredensial di penyimpanan secret dan pemisahan naskah ilmiah.
+- Untuk rilis CMS V2.7 ikuti AUTOMATIC_PUBLICATION_GUIDE.md. Uji database dalam memori dan rilis di klon sementara. Verifikasi OIDC GitHub, SHA build Pages dan isi publik sebelum menyatakan sukses. Gunakan GITHUB_TOKEN di runner serta token dispatch khusus satu repositori di Worker. Pertahankan workflow oxygen-publish.yml pada pohon main, kredensial di penyimpanan secret dan pemisahan naskah ilmiah.
 
 Rujukan ruang lingkup V2.2 tersedia di [OXYGEN_MASTER_PROMPT_V2.2.md](OXYGEN_MASTER_PROMPT_V2.2.md). Gunakan [ROADMAP.md](ROADMAP.md) untuk status pelaksanaan.
 

@@ -1,9 +1,30 @@
 # Roadmap pengembangan OxyGen
 
+## V2.7 · Rilis produksi 17 Desember 2026
+
+Workflow OIDC, build Pages melalui token bawaan dan Worker sudah tayang. Tersisa token dispatch pemilik serta uji pertama melalui Studio memakai materi yang disetujui. Lihat [rilis akhir](FINAL_RELEASE_V2.7.md).
+
 ## V2.7 · Integrasi Studio
 
 Tersedia alur rilis artikel dan katalog terpilih, audit D1, konfirmasi mode tunggal, pemeriksaan hasil Pages dan retry. Aktivasi, pengujian produksi serta keterbatasan modul dicatat di [laporan](CMS_DEPLOYMENT_REPORT.md).
 
+## V2.7 · Research & Publications
+
+- [x] Portal, katalog terpisah, navigasi, panduan sementara dan pembuatan halaman HTML per publikasi.
+- [x] Halaman konsep, enam bidang kajian, detail akademik dan dropdown ringkas.
+- [x] Simulasi tahap telaah privat di Studio lokal dan kode Worker dengan uji akses Editor, Super Admin dan Penulis.
+- [ ] Pengesahan identitas, kebijakan, dewan redaksi, dan prosedur keputusan.
+- [ ] Penyimpanan naskah privat, pemisahan akses penulis dan penelaah per tugas, audit keamanan dan uji alur lengkap sebelum menerima pengajuan.
+
+## V2.7 · Editor foto
+
+Worker sudah diperbarui untuk penggantian foto, potong dan ubah ukuran. [Panduan editor](CMS_USER_GUIDE.md). [Persiapan Actions](CMS_SETUP_GUIDE.md) tersedia lokal. Aktivasi workflow dan publikasi langsung masih memerlukan konfigurasi dan izin terpisah.
+
+## V2.6 · Editorial Studio daring
+
+- Selesai lokal pada 16 Desember 2026. Dashboard V2.5 diperluas dengan editor visual, Worker OAuth, peran, draf privat, media, katalog dan paket penerbitan. [Laporan dan gambar](LAPORAN_PENGEMBANGAN_V2.6.md).
+- Lulus simulasi keamanan, alur tinjauan, build terisolasi dan regresi publik. [Pengujian](TESTING.md).
+- Worker oxygen-cms aktif di Cloudflare. Binding DB diverifikasi dan skema diterapkan. Pengujian kolaborasi tiga akun nyata dan penerbitan katalog tetap terpisah.
 
 ## Penutupan V2.5 · 16 Desember 2026
 
@@ -95,3 +116,9 @@ Beranda Prospect Institute yang diakses melalui HTML publik menampilkan urutan p
 | Action Finder | Pertahankan langkah singkat, jelaskan dasar rekomendasi, dan berikan akses detail serta unduhan. |
 | Contact | Tawarkan draf email sesuai topik, alamat yang bisa disalin, dan informasi tindak lanjut yang telah disetujui. |
 | Footer | Prioritaskan kontak, navigasi penting, program, dan materi. |
+
+## SEO dan visibilitas merek
+
+- [x] Implementasi di development, audit metadata dan panduan Search Console.
+- [x] Rilis publik dan Worker terverifikasi.
+- [ ] Periksa pengindeksan dan pantau performa pencarian merek di Search Console.

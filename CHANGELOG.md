@@ -1,9 +1,78 @@
 # Riwayat perubahan OxyGen
 
+## V2.7 · Verifikasi deployment produksi
+
+Pengambilan paket memakai OIDC khusus tiket. GITHUB_TOKEN meminta build Pages baru dan memeriksa SHA sebelum verifikasi isi. Uji Actions 50074064932 dan deployment 50074360268 lulus. Dua belas berkas publik cocok dengan Git. Login pemilik serta publikasi konten daring masih menunggu token. Lihat [laporan](CMS_DEPLOYMENT_REPORT.md).
+
 ## V2.7 · Integrasi CMS
 
 Menambahkan alur publikasi bertanda tangan, migrasi antrean, riwayat, mode tim dan tunggal, kontrol editor, autosave, metadata jurnal serta penyuntingan katalog. Pengujian menggunakan D1 sementara, OAuth dan Actions simulasi. Publikasi nyata, kuota dan rotasi token belum diuji. Lihat [catatan rilis](FINAL_RELEASE_V2.7.md).
 
+## Identitas visual pada halaman Tentang · development
+
+- Menyatukan judul Tentang, pengantar, visi dan misi serta informasi tim di kiri gambar semi-transparan. Gambar tampil utuh dalam rasio potret 4:5 dan jarak antarketerangan mengikuti tinggi gambar pada desktop. Pada layar kecil gambar berada di bawah teks.
+- Chrome lokal lulus pada lebar 320, 390, 768 dan 1440 piksel dalam tema terang dan gelap. Pemeriksaan SEO dan verify.ps1 -Insights lulus pada pengujian lokal, termasuk mode pengurangan gerak. Belum diuji di produksi.
+
+## Logo daun pada foto beranda · development
+
+Logo dua daun dipindahkan ke kanan bawah foto hutan, lebar 18% hingga 96 piksel dengan opasitas 42%. Pratinjau lokal empat lebar dan uji normal serta reduced-motion lulus. Belum diterbitkan.
+
+## Foto Program · development
+
+Gunakan tiga unggahan pengelola untuk beranda, katalog dan detail program. WebP 640 dan 1200 piksel, bingkai 3:2 pada kartu serta koreksi tampilan CSS. Sumber asli dan jalur lama dipertahankan. Uji enam lebar, tiga detail, SEO, generator, normal dan reduced-motion lulus. Belum diterbitkan.
+
+## Jarak antarelemen beranda · development
+
+Mulai Keahlian, jarak bagian, judul dan kartu dirapatkan. Deskripsi Dokumentasi Kegiatan dan kontrol galeri rata kiri. Uji Chrome pada enam lebar dan pemeriksaan normal serta reduced-motion lulus. Belum diterbitkan.
+
+## Ringkasan kegiatan dan label foto · development
+
+Kartu beranda menampilkan 300+ partisipan dan 20+ acara dari pengelola, serta jumlah program dan artikel dari katalog. Halaman dampak dan Oxy AI menyebut sumber angka. Label foto ilustrasi dihapus dari tampilan publik. Kredit, teks alternatif dan penanda stok internal dipertahankan. Uji lokal enam lebar, normal, reduced-motion, SEO, CMS, Studio dan analitik simulasi lulus. Belum dipublikasikan.
+
+## Footer beranda · development
+
+Logo dan nama sejajar, jarak lebih rapat, tautan dibagi ulang dan pengaturan cookie bergabung dengan baris bawah. Kontak memakai lebar penuh pada ponsel. Pratinjau lokal diuji pada tujuh lebar dengan tombol cookie simulasi. SEO, Analytics simulasi, mode normal dan reduced-motion lulus. Belum diterbitkan.
+
+## Judul bagian beranda · development
+
+Sembilan judul bagian dari Keahlian hingga Kontak mengikuti tipografi Artikel Terbaru. Perbandingan Chrome 390 dan 1440 piksel memastikan tiga judul sebelumnya tetap sama. Uji normal dan reduced-motion lulus. Belum diterbitkan.
+
+## SEO dan visibilitas merek · 17 Desember 2026 · produksi
+
+- Selaraskan Oxygen Generation di beranda, profil, data terstruktur dan footer. Tambah halaman Topik, tautan internal, sitemap dan metadata katalog.
+- Tambah validasi judul SEO, deskripsi dan canonical, pratinjau sosial dan pencarian di Studio, serta noindex pada Worker dan Studio lokal. Pertahankan persetujuan analitik.
+- Tambah hero WebP 640 piksel, preload font dan akses Menu cadangan tanpa mendorong konten. Kredit gambar tetap pada sumber asli.
+- Audit lokal mencakup 17 halaman, 22 rute katalog, generator, CMS, Studio dan Analytics simulasi. Lihat SEO_AUDIT.md untuk metode, batas pengukuran dan tindak lanjut Search Console.
+- Rilis 9c0865b melalui main 0206881. Worker oxygen-cms versi 55bd26bd-ac71-481f-84c7-f7f02c49f83a. Sebanyak 22 berkas berubah sesuai, 34 URL sitemap merespons sukses. Login 200 dan endpoint privat 401 tanpa sesi dengan X-Robots-Tag noindex.
+
+## V2.7 · Artikel Terbaru di beranda
+
+Tiga kartu menampilkan masing-masing satu foto 4:3, kategori, tanggal, dan waktu baca. Artikel alat pirolisis tetap di Insights dan dikecualikan dari pemilihan beranda. Urutan laboratorium, warga, dan pengolahan sampah terverifikasi di Chrome pada tujuh lebar. Uji generator Insights, mode normal dan reduced-motion lulus. Rilis 99bb9da melalui main 3e34bae terverifikasi di GitHub Pages bersama pembaruan foto Keahlian. Delapan berkas rilis, indeks artikel, arsip Insights dan halaman pirolisis sesuai.
+
+## V2.7 · Foto Keahlian di beranda
+
+Climate Action memakai Foto 12 dan Waste & Circular Economy memakai Foto 2 dengan varian WebP 640 dan 1200 piksel. Foto Sustainability Communication tetap. Label ilustrasi dilepas hanya pada tiga kartu ini. Uji situs normal dan reduced-motion lulus. Setelah penyesuaian akhir posisi mesin, Chrome memuat ketiga foto dengan tinggi kartu 320 piksel pada tujuh lebar 360–1440 piksel. Percobaan awal tertahan saat pemuatan malas sebelum tata letak stabil. Uji ulang setelah posisi gulir stabil lulus. Keempat WebP terverifikasi di produksi.
+
+## V2.7 · Penyelarasan empat referensi visual
+
+- Portal memakai sampul ilustrasi, navigasi horizontal, panel informasi, enam bidang kajian, dan tiga judul contoh dari referensi. Contoh memiliki label konsep, noindex, tanpa sitasi mesin atau sitemap. Generator menggantinya saat ada karya resmi.
+- Halaman detail mendukung afiliasi, ORCID, tanggal editorial, tujuh bagian naskah, sitasi, berbagi dan PDF bila tersedia.
+- Dropdown Keahlian, Layanan dan Insights memakai panel hijau ringkas dengan ikon.
+- Modul Scientific Journals di Studio memakai simulasi delapan tahap. Server lokal menyimpan JSON privat, kode Worker menggunakan records khusus admin/editor. Penulis tidak dapat membaca atau mengubah catatan. Belum ada pengiriman naskah, penugasan eksternal, unggahan privat atau publikasi otomatis.
+- Uji lokal Chrome, akses Worker simulasi, CMS, Studio, generator dan analitik lulus. Rilis 468aae9 digabung ke main 7928b74. Worker oxygen-cms versi 4949f0d9-7e6b-407f-a8b6-88fb692c49e0 aktif. Sebelas berkas publik sesuai, login HTTP 200 dan akses anonim state, studio.js, review HTTP 401. Sesi pengguna produksi belum diuji ulang.
+
+## V2.7 · Portal ilmiah (development)
+
+- Tambah Research & Publications di Layanan, menu seluler dan navigasi cadangan. Lima artikel Insights dan materi kegiatan tetap terpisah.
+- Tambah katalog statis dengan pencarian lokal, tahun dan bidang, halaman HTML per karya, metadata sitasi, sitemap, serta panduan sementara. Pengajuan ditutup.
+- Tambah simulasi Telaah privat di Studio lokal. Belum ada unggahan, pengiriman ke penelaah, integrasi penelaahan online atau penerbitan otomatis.
+- Uji Chrome tujuh lebar dan dua tema, filter dengan data sementara, Studio, CMS, Insights, analitik simulasi 13 halaman, serta verifikasi normal dan reduced-motion lulus. Belum diuji dengan publikasi nyata atau pada produksi.
+
+## V2.7 — Foto sampul dan galeri
+
+Worker `0f537737-54af-4b2f-8e9b-5916b7c5ac73` menggantikan `8d5b92f0-c397-460f-9213-146ec5f4b890`. Editor foto Super Admin menyimpan salinan WebP dan varian responsif secara atomik tanpa menimpa sumber. Pengujian Chrome, workerd, simulasi OAuth, kontrol peran dan regresi publik lulus. Login produksi merespons 200 dan skrip foto tanpa sesi merespons 401. Belum ada penyuntingan foto nyata di produksi. Templat GitHub Actions hanya diuji secara simulasi dan tidak diaktifkan.
+
+[Desktop terang](docs/v2.7-foto-1440-light.png) · [Desktop gelap](docs/v2.7-foto-1440-dark.png) · [Ponsel terang](docs/v2.7-foto-390-light.png) · [Ponsel gelap](docs/v2.7-foto-390-dark.png)
 
 ## 16 Desember 2026 - Login Redaksi di footer
 
@@ -12,6 +81,25 @@ Dua belas halaman publik memakai satu tautan Login Redaksi berikon gembok. Tauta
 ## 16 Desember 2026 — Dashboard dan RSS di footer
 
 Tautan langsung RSS dihapus dari footer. Feed XML dan penemuan otomatis tetap tersedia. Tautan Dashboard di sepuluh halaman dan templat Insights membuka Studio dengan sesi yang ada atau menawarkan login GitHub. Uji build Insights, simulasi GA4 dan Chrome dalam mode normal serta pengurangan gerak lulus. Tombol login daring terverifikasi tanpa masuk ke akun nyata.
+
+## 16 Desember 2026 — Aktivasi Editorial Studio
+
+Pemilik mengonfirmasi dashboard Super Admin berhasil dibuka melalui GitHub OAuth produksi.
+
+Worker oxygen-cms versi `8d5b92f0-c397-460f-9213-146ec5f4b890` aktif pada infrastruktur yang ada. Migrasi D1 dan empat secret terverifikasi. Pertukaran OAuth menolak redirect melalui pemeriksaan status HTTP. Pengujian runtime terisolasi dan pembatasan akses anonim lulus. Tiga peran diuji melalui simulasi. Tidak ada push GitHub, penghapusan tabel, perubahan paket atau izin billing.
+
+## 16 Desember 2026 — Audit kesiapan aktivasi CMS
+
+Wrangler mempertahankan variabel dashboard dan menonaktifkan akses D1 jarak jauh untuk pengembangan. Validasi paket lokal, simulasi OAuth, penolakan ekspor tanpa kunci, Studio dua tema, GA4 simulasi dan regresi publik lulus. Pengujian belum membuktikan login GitHub melalui Worker produksi. Tidak ada migrasi atau deployment.
+
+## 16 Desember 2026 — Konfigurasi lokal oxygen-cms
+
+Wrangler lokal menggunakan binding DB untuk oxygen-cms-db sesuai data pemilik. Callback, izin admin, penolakan ID lain dan inisialisasi skema dua kali lulus dengan OAuth simulasi serta SQLite dalam memori. UUID belum diverifikasi langsung di akun Cloudflare. Wrangler tidak tersedia. Tidak ada operasi terhadap D1 produksi atau deployment.
+
+## 16 Desember 2026 — V2.6 lokal
+
+- Menambahkan [editor visual dan proses tinjauan](CMS_USER_GUIDE.md) pada Studio lama serta [backend privat](CMS_SETUP_GUIDE.md) untuk tiga peran, revisi, foto, katalog dan paket bertanda tangan.
+- Uji keamanan memakai OAuth simulasi, SQLite sementara dan klon Git lokal. Chrome dua tema dan regresi V2.5 lulus. Belum ada pengujian akun, Worker, D1 dan push nyata. Tidak ada deployment atau perubahan berkas publik.
 
 ## 16 Desember 2026 — Pemisahan GitHub Pages
 

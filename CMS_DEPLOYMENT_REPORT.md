@@ -1,5 +1,17 @@
 # Laporan deployment CMS V2.7
 
+## Rilis akhir 17 Desember 2026
+
+Sumber teruji e9faf09, main e5862e3 dan Worker 326047ae-4228-4878-aa94-fd998498b144. [Hasil Actions](https://github.com/oxygengeneration/oxygengeneration.github.io/actions/runs/50074064932) membuktikan identitas OIDC asli dan akses permintaan build Pages memakai GITHUB_TOKEN. [Deployment Pages](https://github.com/oxygengeneration/oxygengeneration.github.io/actions/runs/50074360268) berhasil. Versi Worker baru menerima 100% trafik.
+
+Beranda, katalog, dua halaman indeks atau data Insights, lima artikel, sitemap, robots.txt dan verifikasi Google cocok dengan main. Studio HTTP 200. Data privat tanpa sesi HTTP 401. Jalur publikasi dan pickup HTTP 404 selama token belum ada. Simulasi rollback tiga revisi, validasi tanda tangan, tiket, otorisasi, browser, analitik, SEO dan jurnal lulus. Uji awal workflow lanjutan sempat mengalami kesalahan YAML yang diperbaiki sebelum merge.
+
+Belum ada pengujian terautentikasi dari akun pemilik ke produksi. Lihat [rilis akhir](FINAL_RELEASE_V2.7.md) dan [aktivasi satu token](AUTOMATIC_PUBLICATION_GUIDE.md). Bagian berikut menyimpan konteks rilis sebelumnya.
+
+## Riwayat deployment awal
+
+[GitHub Pages run 50069172940](https://github.com/oxygengeneration/oxygengeneration.github.io/actions/runs/50069172940) selesai sukses untuk main 9cb18cf. Situs merespons HTTP 200. Worker oxygen-cms versi 5d85e515-f2e1-48a5-89ca-4105e6a11fe5 menerima 100% trafik dari paket development f8d141b. GET baru ke /actions/publish mengembalikan 404 Nonaktif. Akses tanpa sesi ke /state, /studio.js dan /seed.json menghasilkan 401. Secret OAuth, ROLES dan SIGNING_KEY tetap terpasang. Indeks active_release, one_success dan release_history terkonfirmasi di D1. Keberhasilan deployment teknis ini belum membuktikan alur publikasi artikel melalui dashboard.
+
 ## Status
 
 Setelah pengguna menegaskan izin rilis, GitHub menerima commit development 0aa4a4b dan main 9cb18cf secara atomik. Perubahan main hanya .github/workflows/oxygen-publish.yml. GitHub melaporkan workflow aktif. Titik pemulihan D1 tersedia. Migrasi menambah action_jobs, releases, editorial_modes dan indeks tanpa mengubah isi tabel lama. Pengiriman otomatis dari Studio masih menunggu konfigurasi secret.

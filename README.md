@@ -1,5 +1,11 @@
 # OxyGen — website publik statis
 
+## V2.6 · Editorial Studio
+
+[Panduan pemula](CMS_USER_GUIDE.md) · [Konfigurasi backend](CMS_SETUP_GUIDE.md) · [Laporan dan tangkapan layar](LAPORAN_PENGEMBANGAN_V2.6.md)
+
+[Buka Editorial Studio](https://oxygen-cms.oxygenreactiono2.workers.dev/). Worker CMS terpisah dari GitHub Pages. Jangan sertakan cms/, tools/, tests/ atau paket privat dalam daftar berkas GitHub Pages.
+
 [Rilis V2.5 dan bukti pengujian](FINAL_RELEASE_V2.5.md) · [Situs publik](https://oxygengeneration.github.io/)
 
 Gunakan `development` untuk bekerja. Branch `main` hanya memuat berkas yang tercantum di [daftar publik](tools/pages-files.txt). Ikuti [panduan rilis](DEPLOYMENT_GUIDE.md) agar Studio dan pengujian tetap di luar Pages.
