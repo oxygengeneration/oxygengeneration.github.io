@@ -178,7 +178,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 .mega-item { color: var(--text); }
 .mega-item:hover, .mega-item:focus-visible { background: var(--light); color: var(--forest); }
 .mega-item:focus-visible { outline: 3px solid var(--focus-color); outline-offset: -4px; }
-.mega-item h4 { font-weight: 600; }
+.mega-item :is(h4,.menu-title) { font-weight: 600; }
 #insightMenu .mega-list { max-height: calc(100dvh - 116px); overflow-y: auto; }
 #latest-articles { --font-display:Outfit,"Plus Jakarta Sans",sans-serif; }
 #latest-articles .section-top { margin-bottom:1rem; align-items:center; gap:.7rem; }
@@ -578,7 +578,7 @@ footer:not(.footer) .oxygen-cookie-settings {color:var(--text)}
 .dropdown-wrap .mega-menu{width:min(272px,90vw);padding-top:8px}
 .dropdown-wrap .mega-grid{background:rgb(8 75 62 / 94%);backdrop-filter:blur(18px);border:1px solid #ffffff54;border-radius:.7rem;padding:.38rem;box-shadow:0 10px 22px #05251c30}
 .dropdown-wrap .mega-item{display:flex;align-items:center;gap:.65rem;padding:.6rem .68rem;border-radius:.42rem;color:#fff}
-.dropdown-wrap .mega-item h4{font-size:.86rem;line-height:1.4;margin:0;color:inherit}
+.dropdown-wrap .mega-item :is(h4,.menu-title){font-size:.86rem;line-height:1.4;margin:0;color:inherit}
 .dropdown-wrap .mega-item::before{content:"";width:16px;height:16px;flex:none;background:var(--lime);mask:var(--symbol,url("assets/icons/oxygen-mark.svg")) center/contain no-repeat}
 .dropdown-wrap .mega-item:is(:hover,:focus-visible){background:#ffffff24;color:white;outline-color:var(--lime)}
 .dropdown-button[aria-expanded=true] span{color:var(--lime)}
