@@ -48,7 +48,7 @@ export function picture(path, alt, prefix, eager = false) {
 }
 
 function inline(line) {
-  return esc(line).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+  return esc(line).replace(/\+\+([^+]+)\+\+/g,'<u>$1</u>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g,'<em>$1</em>')
     .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, (_, label, url) =>
       '<a href="'+https(url.replaceAll('&amp;','&'))+'">'+label+'</a>');

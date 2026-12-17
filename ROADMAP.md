@@ -1,5 +1,10 @@
 # Roadmap pengembangan OxyGen
 
+## V2.7 · Integrasi Studio
+
+Tersedia alur rilis artikel dan katalog terpilih, audit D1, konfirmasi mode tunggal, pemeriksaan hasil Pages dan retry. Aktivasi, pengujian produksi serta keterbatasan modul dicatat di [laporan](CMS_DEPLOYMENT_REPORT.md).
+
+
 ## Penutupan V2.5 · 16 Desember 2026
 
 Rilis [e2d4ab3](FINAL_RELEASE_V2.5.md) berhasil. Pemisahan berkas Pages, uji Chrome dan verifikasi HTTP selesai. Pemilik masih perlu memeriksa dasbor Google. Publikasi riset baru menunggu persetujuan dokumen. CMS daring dan Worker tetap nonaktif.

@@ -1,5 +1,8 @@
 import {fixture} from './cms-fixture.mjs';
-import {readFileSync} from 'node:fs';
+import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {verifyBundle,stage} from '../cms/release.mjs';
 import bridge from '../cms/actions/bridge.mjs';
@@ -89,8 +92,13 @@ env.SIGNING_KEY=signingKey;
 const bundle=await test(200,'/package',admin,ready);
 await assert.rejects(verifyBundle({...bundle,payload:bundle.payload+' '},pub));
 const doc=await verifyBundle(bundle,pub);
+const realNow=Date.now;
+try{
+  Date.now=()=>doc.expires+1;
+  await assert.rejects(verifyBundle(bundle,pub),/kedaluwarsa/);
+}finally{Date.now=realNow;}
 // The optional adapter has no production route. Exercise it only with a local mock.
-const dispatch=user=>bridge.fetch(new Request(env.ORIGIN+'/actions/dispatch',{
+const dispatch=(user,mode='dispatch')=>bridge.fetch(new Request(env.ORIGIN+'/actions/'+mode,{
   method:'POST',headers:{cookie:user.cookie,origin:env.ORIGIN,'X-Studio':user.token,'Content-Type':'application/json'},
   body:JSON.stringify(ready)
 }),env);
@@ -114,17 +122,78 @@ try{
   assert.equal((await dispatch(admin)).status,202);
   assert.equal((await dispatch(admin)).status,409);
 }finally{global.fetch=realFetch;}
-const pickup=key=>bridge.fetch(new Request(env.ORIGIN+'/actions/pickup',{
-  method:'POST',headers:{Authorization:'Bearer '+key,'X-Oxygen-Job':ticket}
+const pickup=(key,mode='review')=>bridge.fetch(new Request(env.ORIGIN+'/actions/pickup',{
+  method:'POST',headers:{Authorization:'Bearer '+key,'X-Oxygen-Job':ticket,'X-Oxygen-Run':'123','X-Oxygen-Mode':mode}
 }),env);
 assert.equal((await pickup('invalid')).status,403);
 const pulled=await pickup(env.ACTIONS_PICKUP_KEY);
 assert.equal(pulled.status,200);
 assert.equal((await verifyBundle(await pulled.json(),pub)).revision,doc.revision);
 assert.equal((await pickup(env.ACTIONS_PICKUP_KEY)).status,410);
+assert.equal((await dispatch(admin,'publish')).status,404);
+delete env.ACTIONS_REVIEW;
+env.ACTIONS_PUBLISH='enabled';
+db.exec('DELETE FROM limits');
+try{
+  global.fetch=async(url,options)=>{
+    assert(url.endsWith('/oxygen-publish.yml/dispatches'));
+    ticket=JSON.parse(options.body).inputs.ticket;
+    return new Response(null,{status:204});
+  };
+  assert.equal((await dispatch(admin)).status,404);
+  assert.equal((await dispatch(writer,'publish')).status,403);
+  assert.equal((await dispatch(editor,'publish')).status,403);
+  const dispatchOK=global.fetch;
+  global.fetch=async()=>new Response(null,{status:401});
+  assert.equal((await dispatch(admin,'publish')).status,502);
+  assert.equal((await test(200,'/history',admin,{slug}))[0].state,'failed');
+  global.fetch=dispatchOK;
+  assert.equal((await dispatch(admin,'publish')).status,202);
+  assert.equal((await dispatch(admin,'publish')).status,409);
+  assert.equal((await pickup(env.ACTIONS_PICKUP_KEY)).status,403);
+  const release=await pickup(env.ACTIONS_PICKUP_KEY,'publish');
+  assert.equal((await verifyBundle(await release.json(),pub)).revision,doc.revision);
+  assert.equal((await pickup(env.ACTIONS_PICKUP_KEY,'publish')).status,410);
+}finally{global.fetch=realFetch;}
+await test(403,'/history',writer,{slug});
+global.fetch=async()=>Response.json({path:'.github/workflows/oxygen-publish.yml',head_branch:'main',event:'workflow_dispatch',display_title:'OxyGen '+ticket,status:'completed',conclusion:'success'});
+try{
+  const done=global.fetch;
+  global.fetch=async()=>Response.json({path:'.github/workflows/oxygen-publish.yml',head_branch:'main',event:'workflow_dispatch',display_title:'OxyGen '+ticket,status:'in_progress',conclusion:null});
+  assert.equal((await test(200,'/history',admin,{slug}))[0].state,'running');
+  global.fetch=done;
+  assert.equal((await test(200,'/history',admin,{slug}))[0].state,'published');
+  assert.equal((await dispatch(admin,'publish')).status,409);
+}finally{global.fetch=realFetch;}
 assert.equal(doc.item.meta.seoTitle,draft.meta.seoTitle);
 assert.equal(doc.item.meta.title,draft.meta.title);
 assert.match(stage(doc),/uji-redaksi/);
+// Test the runner in a disposable clone. No remote push or project refs.
+const root=process.cwd(),sandbox=mkdtempSync(join(tmpdir(),'oxygen-runner-'));
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+try{
+  git('clone','--quiet','--no-hardlinks','--branch','development',root,sandbox);
+  process.chdir(sandbox);
+  git('branch','main','origin/main');
+  process.env.GIT_AUTHOR_NAME=process.env.GIT_COMMITTER_NAME='Local test';
+  process.env.GIT_AUTHOR_EMAIL=process.env.GIT_COMMITTER_EMAIL='test@example.invalid';
+  assert.equal(stage(doc,'prepare'),doc.expires);
+  assert.equal(git('rev-parse','refs/oxygen/main^'),git('rev-parse','main'));
+  assert.equal(git('rev-parse','refs/oxygen/development^'),doc.base);
+  git('merge','--ff-only','refs/oxygen/development');
+  git('branch','-f','main','refs/oxygen/main');
+  const head=git('rev-parse','HEAD');
+  assert.equal(stage(doc,'prepare'),doc.expires);
+  assert.equal(git('rev-parse','refs/oxygen/development'),head);
+  const newer=structuredClone(doc);
+  newer.previous=doc.revision;
+  newer.revision='next';
+  newer.item.body+='\n\nParagraf berikutnya.';
+  assert.equal(stage(newer,'prepare'),doc.expires);
+}finally{
+  process.chdir(root);
+  rmSync(sandbox,{recursive:true,force:true,maxRetries:4});
+}
 const back=await test(200,'/return',admin,{slug,...ready});
 await test(403,'/package',admin,ready);
 const changed=await test(200,'/save',editor,{...draft,...back});
@@ -135,8 +204,31 @@ for(const kind of ['categories','tags','agenda','programs','publications']){
   await test(403,'/record',writer,data);
   const result=await test(200,'/record',editor,data);
   assert(result.version);
+  if(kind==='programs'){
+    const slug='programs:uji';
+    const queued=await test(200,'/nominate',editor,{slug,version:result.version});
+    await test(403,'/approve',editor,{slug,...queued,confirm:true});
+    const accepted=await test(200,'/approve',admin,{slug,...queued,confirm:true});
+    const ready=await test(200,'/release',admin,{slug,...accepted,confirm:true});
+    await test(409,'/record',editor,{...data,version:result.version});
+    const packet=await verifyBundle(await test(200,'/package',admin,ready),pub);
+    assert.match(stage(packet),/data\/content.json/);
+    assert.equal(packet.item.catalog,kind);
+  }
   await test(409,'/record',editor,data);
 }
+
+db.exec('DELETE FROM limits');
+await test(403,'/mode',editor,{mode:'solo',confirm:true});
+await test(200,'/mode',admin,{mode:'solo',confirm:true});
+const solo=structuredClone(draft);
+Object.assign(solo.meta,{slug:'berita-uji',canonical:'https://oxygengeneration.github.io/insights/berita-uji.html',template:'news',category:'Berita OxyGen'});
+const savedSolo=await test(200,'/save',admin,solo);
+const direct={slug:solo.meta.slug,revision:savedSolo.revision,confirm:true};
+await test(403,'/direct',editor,direct);
+await test(403,'/direct',admin,{...direct,confirm:false});
+await test(200,'/direct',admin,direct);
+await test(200,'/mode',admin,{mode:'team',confirm:true});
 await test(200,'/logout',writer,{});
 await test(401,'/state',writer);
 db.exec("UPDATE sessions SET expires=0 WHERE uid='2'");

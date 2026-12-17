@@ -6,6 +6,7 @@ import {hash} from '../cms/auth.mjs';
 export async function fixture(){
   const db=new DatabaseSync(':memory:');
   db.exec(readFileSync('cms/schema.sql','utf8'));
+  db.exec(readFileSync('cms/actions/publication.sql','utf8'));
   const pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
   const pub=await crypto.subtle.exportKey('jwk',pair.publicKey);
   const env={ORIGIN:'https://cms.invalid',CLIENT_ID:crypto.randomUUID(),CLIENT_SECRET:crypto.randomUUID(),

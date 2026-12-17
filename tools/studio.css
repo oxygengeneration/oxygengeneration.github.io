@@ -101,3 +101,11 @@ input[readonly]{background:var(--paper)}
 #seoCards section{padding:1rem;border:1px solid var(--rule);border-radius:.7rem}
 #seoCards h4{color:var(--tone);font-size:1.2rem;margin:.5rem 0}
 #seoPhoto{width:100%;aspect-ratio:1.91;object-fit:cover}
+
+#workflow details{flex:1 1 100%;padding:.65rem;border:1px solid var(--rule);border-radius:.7rem}
+#workflow summary{cursor:pointer;font-weight:700}
+#workflow a{color:var(--tone);text-decoration:underline}
+#workflow button:disabled{opacity:.65;cursor:wait}
+select{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px)}
+select option{background:var(--card);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

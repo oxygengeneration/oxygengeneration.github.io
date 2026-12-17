@@ -25,7 +25,7 @@ const media=files.filter(p=>/^assets\/[\w/-]+\.webp$/.test(p)).map(path=>({
 const catalog=JSON.parse(read('data/content.json'));
 const seed={rows,media,categories,programs,publicationTypes:types,
   publications:catalog.filter(p=>p.kind==='publications'&&p.approved===true),
-  records:catalog.filter(p=>p.kind==='programs'),
+  records:catalog.filter(p=>['programs','services','projects','expertise','events'].includes(p.kind)).map(p=>({...p,kind:({projects:'portfolio',events:'agenda'})[p.kind]||p.kind})),
   documents:files.filter(p=>/^resources\/[\w/-]+\.(pdf|txt)$/.test(p)),
   templates:Object.fromEntries(Object.keys(formats).map(k=>[k,split(skeleton(k,'baru'))])),
   base:git('rev-parse','development')};

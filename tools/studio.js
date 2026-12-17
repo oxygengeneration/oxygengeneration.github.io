@@ -103,7 +103,7 @@ function show(name){
 async function request(action,payload){
   const r=await fetch('/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Studio':data.token},body:JSON.stringify(payload)});
   const result=await r.json();
-  if(!r.ok)throw Error(result.error);
+  if(!r.ok)throw Error(result.error||result.message||'Permintaan gagal');
   return result;
 }
 
@@ -272,6 +272,7 @@ function render(){
       card.append(el('div',p.title+' · '+p.category));
       if(data.role!=='writer')card.append(button('Sunting metadata',()=>editPublication(p)));
       list.append(card);
+      if(data.role)recordActions(card,p);
     }
     if(!list.children.length)list.append(el('p','Belum ada publikasi yang cocok.'));
     return;
@@ -293,7 +294,7 @@ const labels={title:'Judul',slug:'URL slug permanen',seoTitle:'Judul SEO (opsion
   author:'Penulis',authorType:'Jenis penulis',bio:'Profil penulis',reviewer:'Peninjau (opsional)',datePublished:'Terbit',dateModified:'Perubahan',
   excerpt:'Ringkasan',coverImage:'Jalur WebP sampul',imageAlt:'Teks alternatif',imageCredit:'Kredit',caption:'Takarir',
   body:'Isi Markdown',
-  downloadUrl:'PDF lokal (opsional)',featured:'Sorotan',illustration:'Foto ilustrasi'};
+  downloadUrl:'PDF lokal (opsional)',featured:'Sorotan',illustration:'Gambar stok (penanda internal)'};
 function seoPreview(){
   const slug=fields.slug.value.trim();
   const url=slug?'https://oxygengeneration.github.io/insights/'+slug+'.html':'';
@@ -316,7 +317,13 @@ function seoPreview(){
   if(!photo.alt||!media)issues.push('Periksa foto dan teks alternatif');
   $('#seoStatus').textContent=title.length+' karakter judul · '+desc.length+' karakter deskripsi '+issues.join(' · ');
 }
+let saveTimer;
 function changed(){
+  clearTimeout(saveTimer);
+  const target=current;
+  if(data.role&&current?.phase==='draft')saveTimer=setTimeout(()=>{
+    if(current===target&&dirty&&!$('#save').disabled&&!$('#editor').hidden)submit('save');
+  },20000);
   if(fields.canonical)seoPreview();
   current.version=(current.version||0)+1;
   dirty=true;
@@ -411,6 +418,11 @@ function download(blob,name){
   return a;
 }
 async function submit(action){
+  if(action==='save'){
+    if($('#save').disabled)return;
+    $('#save').disabled=true;
+    clearTimeout(saveTimer);
+  }
   try{
     const payload=collect();
     const editing=current;
@@ -431,6 +443,7 @@ async function submit(action){
     }
     if(action==='save'){
       current.revision=result.revision;
+      current.phase=result.phase;
       fields.slug.readOnly=true;
       dirty=false;
       await load();
@@ -444,6 +457,7 @@ async function submit(action){
       say('Ekspor disiapkan. Periksa berkas unduhan sebelum menyalin ke articles/.');
     }
   }catch(err){say(err.message);}
+  finally{if(action==='save')$('#save').disabled=false;}
 }
 async function convert(){
   const file=$('#upload').files[0], name=$('#basename').value;
@@ -482,6 +496,16 @@ async function convert(){
 }
 const phases={draft:'Draf',review:'Menunggu tinjauan',approved:'Disetujui',ready:'Siap rilis'};
 function online(){
+  if(data.role==='admin'&&data.mode){
+    const toggle=button('',async()=>{
+      const mode=data.mode==='team'?'solo':'team';
+      if(!confirm(mode==='solo'?'Izinkan Super Admin menyiapkan berita dan esai foto tanpa persetujuan editor lain?':'Wajibkan persetujuan editor lain?'))return;
+      try{data.mode=(await request('mode',{mode,confirm:true})).mode;update();say('Mode diperbarui. Buka ulang artikel.');}
+      catch(e){say(e.message);}
+    });
+    const update=()=>toggle.textContent=data.mode==='team'?'Mode tim · Ubah':'Mode tunggal · Ubah';
+    update();$('#logout').before(toggle);
+  }
   $('header small').textContent='RUANG REDAKSI · '+({writer:'Penulis',editor:'Editor',admin:'Super Admin'})[data.role];
   $('#catalogTab').hidden=false;
   $('#logout').hidden=false;
@@ -512,7 +536,7 @@ function visualEditor(){
     area.setSelectionRange(start+prefix.length,area.selectionEnd-suffix.length);
     area.focus();area.dispatchEvent(new Event('input'));
   };
-  for(const [label,prefix,end] of [['Subjudul','## '],['Tebal','**','**'],['Miring','*','*'],['Kutipan','> '],['Daftar','- ']])
+  for(const [label,prefix,end] of [['Subjudul','## '],['Tebal','**','**'],['Miring','*','*'],['Kutipan','> '],['Daftar','- '],['Nomor','1. '],['Garis bawah','++','++'],['Tautan','[','](https://)'],['Tabel','\n| Kolom A | Kolom B |\n| --- | --- |\n| ',' | Isi |\n']])
     toolbar.append(button(label,()=>format(prefix,end)));
   const update=()=>{
     live.replaceChildren();
@@ -556,7 +580,37 @@ function visualEditor(){
     fields.tags.parentElement.after(picks);
   }
 }
+let historyTimer;
+async function publicationHistory(row,box){
+  if(!box.isConnected)return;
+  try{
+    const items=await request('history',{slug:row.meta.slug});
+    if(!box.isConnected)return;
+    const labels={queued:'Menunggu deployment',running:'Sedang dipublikasikan',published:'Berhasil dipublikasikan',failed:'Gagal dipublikasikan'};
+    box.replaceChildren(el('summary','Riwayat publikasi · '+(items.length?labels[items[0].state]:'Kosong')));
+    const link=(text,url)=>{const a=el('a',text);a.target='_blank';a.rel='noopener noreferrer';a.href=url;return a;};
+    const site='https://oxygengeneration.github.io/';
+    box.append(link('Lihat Website',site));
+    if(row.catalog&&items.some(i=>i.state==='published')){
+      const r=row.catalog,kind=({portfolio:'projects',agenda:'events'})[r.kind]||r.kind;
+      box.append(' · ',link('Lihat entri',site+'hub.html?section='+kind+'&item='+r.slug));
+    }else if(items.some(i=>i.state==='published'))box.append(' · ',link('Lihat Artikel',site+'insights/'+row.meta.slug+'.html'));
+    for(const item of items){
+      const line=el('p',new Date(item.started).toLocaleString('id-ID')+' · '+labels[item.state]);
+      if(item.run)line.append(' · ',link('GitHub Actions','https://github.com/oxygengeneration/oxygengeneration.github.io/actions/runs/'+item.run));
+      box.append(line);
+    }
+    const active=['queued','running'].includes(items[0]?.state);
+    const publish=row.catalog?null:$('#publish');
+    if(publish){
+      publish.disabled=active||items.some(i=>i.revision===row.revision&&i.state==='published');
+      if(items[0]?.state==='failed')publish.textContent='Coba publikasikan lagi';
+    }
+    if(active)historyTimer=setTimeout(()=>publicationHistory(row,box),10000);
+  }catch(e){box.replaceChildren(el('summary',e.message));}
+}
 function workflow(row){
+  clearTimeout(historyTimer);
   if(!data.role)return;
   const bar=$('#workflow'),phase=row.phase||'draft';
   $('#save').hidden=phase!=='draft';
@@ -564,24 +618,70 @@ function workflow(row){
   $('#approve').parentElement.hidden=!['review','approved'].includes(phase)||data.role==='writer';
   bar.hidden=false;bar.replaceChildren(el('strong',phases[phase]));
   if(!row.revision)return;
-  const add=(label,path)=>bar.append(button(label,async()=>{
+  const box=el('details');
+  const add=(label,path)=>bar.append(button(label,async event=>{
+    const control=event.currentTarget;
     if(dirty)return say('Gunakan revisi tersimpan. Simpan perubahan atau buka kembali naskah.');
     try{
-      const result=await request(path,{slug:row.meta.slug,revision:row.revision,confirm:$('#approve').checked});
+      if(path==='actions/publish'&&!confirm('Terbitkan revisi yang disetujui ke website publik?'))return;
+      if(path==='direct'&&!confirm('Siapkan artikel kegiatan ini untuk publikasi tanpa persetujuan editor lain?'))return;
+      control.disabled=true;
+      const result=await request(path,{slug:row.meta.slug,revision:row.revision,confirm:path==='direct'||$('#approve').checked});
+      if(path==='actions/publish'){say(result.message);box.open=true;return;}
       if(path==='package'){
         download(new Blob([JSON.stringify(result)],{type:'application/json'}),row.meta.slug+'.studio.json').click();
         return say('Paket bertanda tangan berlaku 15 menit. Lanjutkan pemeriksaan rilis di komputer pengelola.');
       }
       await load();edit(data.local.find(r=>r.meta.slug===row.meta.slug));say(phases[result.phase]);
     }catch(err){say(err.message);}
+    finally{
+      control.disabled=false;
+      if(path==='actions/publish'){clearTimeout(historyTimer);publicationHistory(row,box);}
+    }
   }));
+  if(phase==='draft'&&data.role==='admin'&&data.mode==='solo'&&['news','field'].includes(row.meta.template))add('Siapkan langsung','direct');
   if(phase==='draft')add('Ajukan tinjauan','submit');
   if(data.role!=='writer'&&['review','approved'].includes(phase))add('Kembalikan ke draf','return');
   if(data.role!=='writer'&&phase==='review')add('Setujui revisi','approve');
   if(data.role==='admin'&&phase==='approved')add('Siapkan rilis','release');
   if(data.role==='admin'&&phase==='ready'){
+    if(data.canPublish){add('Publikasikan','actions/publish');bar.lastChild.id='publish';}
+    else bar.append(el('small','Publikasi otomatis belum dikonfigurasi.'));
     add('Unduh paket rilis','package');
     add('Buka siklus baru','return');
+  }
+  if(data.canPublish){bar.append(box);publicationHistory(row,box);}
+}
+function recordActions(line,r){
+  if(data.role==='writer'||!r.version)return;
+  const key=r.kind+':'+r.slug;
+  const pending=data.queue?.find(x=>x.key===key);
+  const phase=pending?.phase||'draft';
+  const controls=el('div',null,'actions');
+  line.append(controls);
+  const refresh=async()=>{await load();if(tab==='Katalog')catalog();else render();};
+  const action=(text,path,lifecycle)=>controls.append(button(text,async e=>{
+    if(!confirm(text+' · '+r.title+'?'))return;
+    const b=e.currentTarget;b.disabled=true;
+    try{
+      const result=await request(path,{slug:key,revision:pending?.revision,version:r.version,kind:r.kind,meta:r,lifecycle,confirm:true});
+      await refresh();say(result.message||'Status diperbarui.');
+    }catch(err){say(err.message);}finally{b.disabled=false;}
+  }));
+  controls.append(el('small',r.lifecycle==='deleted'?'Sampah':r.lifecycle?'Arsip':phases[phase]));
+  if(phase==='draft'&&data.role==='admin'){
+    if(r.lifecycle)action('Pulihkan','record');
+    else {action('Arsipkan draf','record','archived');action('Hapus draf','record','deleted');}
+  }
+  if(r.lifecycle||!['programs','services','expertise','agenda','portfolio','publications'].includes(r.kind)||r.category==='Artikel ilmiah')return;
+  if(phase==='draft')action('Ajukan tinjauan','nominate');
+  if(phase==='review')action('Setujui','approve');
+  if(phase==='approved'&&data.role==='admin')action('Siapkan rilis','release');
+  if(phase!=='draft'&&(phase!=='ready'||data.role==='admin'))action('Kembali ke draf','return');
+  if(phase==='ready'&&data.canPublish){
+    action('Publikasikan','actions/publish');
+    const box=el('details');controls.append(box);
+    publicationHistory({meta:{slug:key},revision:pending.revision,catalog:r},box);
   }
 }
 function catalog(){
@@ -593,12 +693,14 @@ function catalog(){
     form.replaceChildren();form.hidden=false;
     const inputs={};
     for(const [name,label] of Object.entries({slug:'Slug',title:'Nama',...(kind==='agenda'?{date:'Tanggal'}:{}),
-      ...(['programs','agenda'].includes(kind)?{summary:'Ringkasan',body:'Keterangan'}:{})})){
+      ...(!['categories','tags'].includes(kind)?{summary:'Ringkasan',body:'Keterangan'}:{})})){
       const l=el('label',label),i=el(name==='body'?'textarea':'input');
       if(name==='date')i.type='date';
       i.value=entry[name]||'';i.readOnly=name==='slug'&&!!entry.slug;
       inputs[name]=i;l.append(i);form.append(l);
     }
+    const preview=el('div',null,'box');
+    form.append(button('Pratinjau',()=>preview.replaceChildren(...Object.values(inputs).map(i=>el('p',i.value)))),preview);
     form.append(button('Simpan entri',async()=>{
       try{
         const meta=Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value.trim()]));
@@ -614,6 +716,7 @@ function catalog(){
     line.append(el('div',[r.title,r.date,r.summary].filter(Boolean).join(' · ')));
     if(canEdit)line.append(button('Sunting',()=>open(r)));
     container.append(line);
+    recordActions(line,r);
   }
   if(!container.children.length)container.append(el('p','Belum ada entri.'));
 }

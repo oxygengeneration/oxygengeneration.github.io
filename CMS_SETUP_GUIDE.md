@@ -1,4 +1,9 @@
-# Rencana CMS daring
+# OxyGen V2.6 · Persiapan Editorial Studio daring
+
+## Acuan V2.7
+
+Untuk konfigurasi aktif ikuti [panduan publikasi otomatis](AUTOMATIC_PUBLICATION_GUIDE.md) dan [laporan deployment](CMS_DEPLOYMENT_REPORT.md). Catatan persiapan versi sebelumnya di bawah bersifat historis.
+
 
 ## Pemeriksaan sebelum integrasi daring
 

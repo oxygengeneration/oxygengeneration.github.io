@@ -1,5 +1,10 @@
 # Pengujian OxyGen
 
+## V2.7 · Rilis otomatis
+
+Kemas dari development bersih dengan node cms/pack.mjs. Jalankan node tests/cms.mjs, node tests/cms-browser.mjs serta dry-run dan Miniflare di bawah. Bandingkan node tools/pages-tree.mjs dengan tree main. Uji penolakan akses, 401 GitHub, retry setelah push, paket kedaluwarsa, konflik versi dan dua rilis berturut-turut. Setelah aktivasi gunakan hanya perubahan nyata yang disetujui dan cocokkan halaman publik serta riwayat Actions. Jangan masukkan data simulasi ke D1 produksi.
+
+
 ## Verifikasi akhir e2d4ab3
 
 Suite di bawah lulus dalam mode normal dan reduced-motion. Uji lebar beranda, program dan Tentang mencakup dua tema pada 360, 390, 768, 1024, 1366, 1440 dan 1920 px. Setelah deployment, periksa ulang beranda, pencarian, publikasi dan satu artikel pada matriks yang sama dengan profil baru tanpa menerima Analytics.

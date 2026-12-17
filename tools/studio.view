@@ -16,7 +16,7 @@
 <p id="scienceHelp"></p><div id="scienceList"></div>
 <label>Kode naskah <input id="reviewCode" list="reviewCodes" maxlength="31" placeholder="MS-001"></label>
 <datalist id="reviewCodes"></datalist>
-<details><summary>Title &amp; Authors</summary><label>Judul<input data-ms="title" maxlength="300"></label><label>Penulis<input data-ms="authors" maxlength="300"></label></details>
+<details><summary>Title &amp; Authors</summary><label>Judul<input data-ms="title" maxlength="300"></label><label>Penulis<input data-ms="authors" maxlength="300"></label><label>Afiliasi<textarea data-ms="affiliation" maxlength="300"></textarea></label><label>Tahun<textarea data-ms="year" maxlength="300"></textarea></label><label>Referensi<textarea data-ms="references" maxlength="4000"></textarea></label><label>Sitasi<textarea data-ms="citation" maxlength="300"></textarea></label><label>Lisensi<textarea data-ms="license" maxlength="300"></textarea></label></details>
 <details><summary>Abstract &amp; Keywords</summary><label>Abstrak<textarea data-ms="abstract" maxlength="4000"></textarea></label><label>Kata kunci<input data-ms="keywords" maxlength="300"></label></details>
 <details><summary>Manuscript &amp; PDF</summary><label>Kode dokumen privat (unggahan ditutup)<input data-ms="document" maxlength="300"></label></details>
 <details><summary>Review &amp; Revision</summary>
@@ -31,7 +31,7 @@
 <div id="controls"><input aria-label="Pencarian" placeholder="Cari judul, topik atau nama berkas…" type="search" id="query"><select aria-label="Status artikel" id="status"><option value="">Semua status</option><option value="draft">Draf lokal</option><option value="published">Terbit</option></select></div>
 <section id="list"></section>
 <section id="catalog" hidden>
-<div class="actions"><label>Kelola <select id="kind"><option value="programs">Program</option><option value="agenda">Agenda</option><option value="categories">Kategori</option><option value="tags">Tag</option></select></label><button id="addRecord">+ Entri baru</button></div>
+<div class="actions"><label>Kelola <select id="kind"><option value="programs">Program</option><option value="services">Layanan</option><option value="expertise">Keahlian</option><option value="portfolio">Portofolio</option><option value="profile">Profil</option><option value="contact">Kontak</option><option value="seo">SEO</option><option value="agenda">Agenda</option><option value="categories">Kategori</option><option value="tags">Tag</option></select></label><button id="addRecord">+ Entri baru</button></div>
 <p>Perubahan tersimpan di ruang redaksi. Situs publik tetap menggunakan katalog yang telah diterbitkan.</p>
 <div id="recordFields" class="box" hidden></div><div id="records"></div></section>
 <section id="publication" hidden>

@@ -83,7 +83,7 @@ try{
   await run("document.querySelector('#approve').click();document.querySelector('#workflow button:last-child').click()");
   await wait("document.querySelector('#workflow strong').textContent==='Disetujui'");
   await run("document.querySelector('#catalogTab').click();document.querySelector('#addRecord').click()");
-  await run("const inputs=document.querySelectorAll('#recordFields input');inputs[0].value='contoh';inputs[1].value='Contoh';document.querySelector('#recordFields button').click()");
+  await run("const inputs=document.querySelectorAll('#recordFields input');inputs[0].value='contoh';inputs[1].value='Contoh';document.querySelector('#recordFields button').click();document.querySelector('#recordFields button:last-child').click()");
   await wait("document.querySelector('#records').innerText.includes('Contoh')");
   await run("show('Artikel');document.querySelectorAll('#list button')[2].click();document.querySelector('#editCover').click()");
   await wait("!document.querySelector('#photoApply').disabled");

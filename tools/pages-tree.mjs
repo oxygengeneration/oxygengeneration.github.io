@@ -32,6 +32,11 @@ try {
     }
     return row;
   });
+  const workflow=entries.get('.github/workflows/oxygen-publish.yml');
+  if(workflow){
+    assert(workflow.startsWith('100644 blob '));
+    records.push(workflow);
+  }
   git(['read-tree','--empty']);
   git(['update-index','-z','--index-info'],records.join('\0')+'\0');
   console.log(git(['write-tree']));

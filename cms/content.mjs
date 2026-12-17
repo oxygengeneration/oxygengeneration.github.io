@@ -45,21 +45,25 @@ export function preview({meta,body}){
   const lines=body.split('\n').map(line=>{
     const [,prefix='',value]=/^(## |### |> |- )?(.*)$/.exec(line.replaceAll('\r',''));
     const tag=({'## ':'h2','### ':'h3','> ':'blockquote','- ':'li'})[prefix]||'p';
-    return '<'+tag+'>'+escape(value).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')+'</'+tag+'>';
+    return '<'+tag+'>'+escape(value).replace(/\+\+([^+]+)\+\+/g,'<u>$1</u>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')+'</'+tag+'>';
   });
   return '<!doctype html><html lang="id"><style>body{max-width:44rem;margin:auto;padding:1rem;font:18px/1.7 system-ui;overflow-wrap:anywhere}html[data-theme=dark]{color:#eff;background:#11312c}img{width:100%}</style><h1>'+escape(meta.title)+'</h1><p>'+escape(meta.excerpt)+'</p><img src="/'+meta.coverImage+'" alt=""><p>'+escape(meta.caption)+'</p>'+lines.join('');
 }
 export async function record(env,session,data,seed){
   requireThat(session.role!=='writer');
   const kind=data.kind, meta=data.meta;
-  check(['programs','agenda','categories','tags','publications'].includes(kind)&&slugOK(meta?.slug));
+  check(['programs','agenda','categories','tags','publications','services','expertise','portfolio','profile','contact','seo'].includes(kind)&&slugOK(meta?.slug));
   const item=pick(meta,'slug title category summary body date topic year program author abstract doi sourceUrl url');
   check(item.title&&(!item.sourceUrl||https(item.sourceUrl))&&(!item.url||seed.documents.includes(item.url)));
   if(kind==='agenda')check(/^\d{4}-\d\d-\d\d$/.test(item.date)&&Number.isFinite(Date.parse(item.date)));
   if(kind==='publications')check(item.summary&&seed.publicationTypes.includes(item.category));
+  if(data.lifecycle){
+    requireThat(session.role==='admin'&&['archived','deleted'].includes(data.lifecycle));
+    item.lifecycle=data.lifecycle;
+  }
   const version=crypto.randomUUID();
   const result=await sql(env,'INSERT INTO records VALUES(?,?,?,?) ON CONFLICT(kind,slug) DO UPDATE SET version=excluded.version, content=excluded.content WHERE version=? RETURNING version',
-    kind,item.slug,version,JSON.stringify(item),data.version||'').first();
+    kind,item.slug,version,JSON.stringify({...item,_author:session.uid}),data.version||'').first();
   requireThat(result,409,'Data berubah. Muat ulang.');
   return {record:item,version};
 }

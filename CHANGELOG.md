@@ -1,5 +1,10 @@
 # Riwayat perubahan OxyGen
 
+## V2.7 · Integrasi CMS
+
+Menambahkan alur publikasi bertanda tangan, migrasi antrean, riwayat, mode tim dan tunggal, kontrol editor, autosave, metadata jurnal serta penyuntingan katalog. Pengujian menggunakan D1 sementara, OAuth dan Actions simulasi. Publikasi nyata, kuota dan rotasi token belum diuji. Lihat [catatan rilis](FINAL_RELEASE_V2.7.md).
+
+
 ## 16 Desember 2026 - Login Redaksi di footer
 
 Dua belas halaman publik memakai satu tautan Login Redaksi berikon gembok. Tautan membuka Studio melalui pemeriksaan sesi di server. Pemeriksaan anonim produksi menghasilkan 401 untuk state, skrip dan metadata. Pengujian akun tanpa peran menggunakan simulasi. Pengujian Chrome, generator dan simulasi GA4 lulus.
