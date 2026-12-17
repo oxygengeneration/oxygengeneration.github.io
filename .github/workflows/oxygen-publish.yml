@@ -4,6 +4,9 @@ concurrency:
   group: oxygen-publication
   cancel-in-progress: false
 on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/oxygen-publish.yml']
   workflow_dispatch:
     inputs:
       ticket:
@@ -12,20 +15,85 @@ on:
 permissions:
   contents: read
 jobs:
+  check:
+    if: github.event_name == 'push' && github.repository == 'oxygengeneration/oxygengeneration.github.io' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    timeout-minutes: 12
+    steps:
+      - name: Uji identitas sementara dan simulasi rilis di klon runner
+        run: |
+          set -eu
+          git clone --quiet --branch development "https://github.com/$GITHUB_REPOSITORY.git" source
+          cd source
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const r=await fetch(process.env.ACTIONS_ID_TOKEN_REQUEST_URL+'&audience=oxygen:check',{headers:{Authorization:'Bearer '+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}});
+          assert(r.ok);
+          const token=(await r.json()).value;
+          const {probe}=await import('./cms/actions/identity.mjs');
+          const ok=await probe(new Request('https://studio.invalid',{headers:{Authorization:'Bearer '+token}}),process.env.GITHUB_RUN_ID);
+          assert(ok,'Identitas sementara ditolak');
+          const claims=JSON.parse(Buffer.from(token.split('.')[1],'base64url'));
+          assert(claims.aud==='oxygen:check'&&claims.repository_visibility==='public'&&claims.nbf&&claims.workflow_ref.endsWith('oxygen-publish.yml@refs/heads/development'));
+          JS
+          git config user.email actions@users.noreply.github.com
+          git config user.name OxyGen-Test
+          git branch main "$(git commit-tree "$(node tools/pages-tree.mjs)" -p origin/main -p development -m Test)"
+          node cms/pack.mjs
+          node tests/cms.mjs
+      - &build
+        name: Verifikasi build Pages baru untuk commit main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          sha=$(gh api "$repo/git/ref/heads/main" --jq .object.sha)
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            test "$sha" = "$(git -C source rev-parse refs/oxygen/main)"
+          fi
+          latest() {
+            gh api "$repo/actions/runs?head_sha=$sha&per_page=50" --jq '[.workflow_runs[] | select(.path=="dynamic/pages/pages-build-deployment" and .head_branch=="main")] | max_by(.id) | [.id // 0,.status // "none",.conclusion // "none"] | @tsv'
+          }
+          before=$(latest)
+          read -r previous _ <<< "$before"
+          gh api -X POST "$repo/pages/builds" --silent
+          for i in {1..55}; do
+            sleep 10
+            current=$(latest)
+            read -r id status result <<< "$current"
+            if [[ "$id" -gt "$previous" && "$status" == completed ]]; then
+              test "$result" = success
+              echo "Build Pages $id berhasil untuk $sha"
+              exit 0
+            fi
+          done
+          exit 1
   publish:
-    if: github.repository == 'oxygengeneration/oxygengeneration.github.io' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    permissions:
+      contents: write
+      actions: read
+      pages: write
+      id-token: write
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'oxygengeneration/oxygengeneration.github.io' && github.ref == 'refs/heads/main' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 14
     steps:
       - name: Ambil paket privat satu kali
         env:
           TICKET: ${{ inputs.ticket }}
-          PICKUP: ${{ secrets.ACTIONS_PICKUP_KEY }}
-          TRUSTED_KEY: ${{ vars.OXYGEN_PUBLIC_JWK }}
+          TRUSTED_KEY: '{"kty":"EC","x":"zxNJSZ-vKY-aYbW18tebhQKI1CFwvJSj_IvWRQX2SxI","y":"3rLZDHfpVPwR-OyzzmqiFq1nfbkrwXn2LNiJs4pofE0","crv":"P-256"}'
         run: |
           set -eu
           umask 077
           [[ "$TICKET" =~ ^[a-f0-9-]{36}$ ]]
+          PICKUP=$(curl -fsS --max-time 20 -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=oxygen:$TICKET" | jq -er .value)
           test -n "$PICKUP" && test -n "$TRUSTED_KEY"
           printf '%s' "$TRUSTED_KEY" > "$RUNNER_TEMP/public.jwk"
           curl -H "X-Oxygen-Run: $GITHUB_RUN_ID" -H "X-Oxygen-Mode: publish" --silent --show-error --fail --max-time 40 --request POST \
@@ -46,7 +114,7 @@ jobs:
           node cms/release.mjs "$RUNNER_TEMP/release.studio.json" --prepare > "$RUNNER_TEMP/result" 2>"$RUNNER_TEMP/build.log"
       - name: Terbitkan secara atomik
         env:
-          PUSH_TOKEN: ${{ secrets.OXYGEN_PUSH_TOKEN }}
+          PUSH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           test -n "$PUSH_TOKEN"
@@ -54,6 +122,7 @@ jobs:
           [[ "$expires" =~ ^[0-9]{13}$ ]]
           test "$(date +%s%3N)" -lt "$expires"
           git -C source -c 'credential.helper=!f() { echo username=x-access-token; echo "password=$PUSH_TOKEN"; }; f' push --atomic https://github.com/oxygengeneration/oxygengeneration.github.io.git refs/oxygen/development:refs/heads/development refs/oxygen/main:refs/heads/main
+      - *build
       - name: Cocokkan halaman dan indeks artikel dengan hasil rilis
         run: |
           set -eu
