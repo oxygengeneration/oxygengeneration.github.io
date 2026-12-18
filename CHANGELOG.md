@@ -1,5 +1,13 @@
 # Riwayat perubahan OxyGen
 
+## 18 Desember 2026 · Publikasikan perubahan
+
+Saat Super Admin menyunting berita atau esai foto yang sudah siap rilis, tombol Publikasikan perubahan membuka siklus baru setelah konfirmasi dan pemeriksaan riwayat. Uji Chrome lokal lulus untuk publikasi yang masih berjalan dan pengiriman ulang judul setelah tayang. Riwayat dan dispatch disimulasikan. Belum ada deployment atau verifikasi Pages untuk perubahan ini.
+
+## 18 Desember 2026 · Penarikan dari tinjauan
+
+Super Admin dapat menarik berita atau esai foto dari tinjauan dan melanjutkan publikasi dengan konfirmasi. Jika penyimpanan gagal setelah penarikan, artikel tetap berstatus draf. Uji CMS dengan SQLite dalam memori, klon sementara dan Chrome lulus, termasuk pembatalan dan klik ganda. Dispatch disimulasikan. Belum diuji di produksi atau dengan Miniflare untuk perubahan ini.
+
 ## 18 Desember 2026 · Publikasi langsung Super Admin
 
 Uji produksi 50294984278 dan workflow_dispatch 50295176534 lulus tanpa mengirim isi artikel. Uji awal koneksi mendeteksi opsi redirect yang tidak didukung workerd. Pengambilan JWKS kini memakai mode manual dengan penolakan respons non-2xx dan uji regresi Miniflare. Satu konfirmasi untuk validasi, simpan draf, persiapan rilis dan dispatch berita atau esai foto. Mode tunggal memerlukan persetujuan eksplisit. Uji Chrome menangani klik ganda. Pengujian koneksi OIDC memakai job verify tanpa konten. Perubahan artikel produksi dan sesi pemilik sebenarnya tidak disimulasikan di produksi.

@@ -327,6 +327,7 @@ function changed(){
   if(fields.canonical)seoPreview();
   current.version=(current.version||0)+1;
   dirty=true;
+  if(data.role&&current.phase==='ready')quickControl();
   $('#approve').checked=false;
   previewHTML='';
   frame.hidden=true;
@@ -390,8 +391,8 @@ function edit(row,fresh=false){
     changed();
   };
   visualEditor();
-  workflow(row);
   dirty=false;frame.hidden=true;previewHTML='';$('#approve').checked=false;
+  workflow(row);
   show('Editor');
   fields.title.focus();
   return true;
@@ -612,28 +613,42 @@ async function publicationHistory(row,box){
 }
 function quickControl(){
   const b=$('#quickPublish');
-  b.hidden=data.role!=='admin'||(current.phase||'draft')!=='draft'||!['news','field'].includes(fields.template.value);
+  const update=current.phase==='ready'&&dirty;
+  b.hidden=data.role!=='admin'||!(update||['draft','review'].includes(current.phase||'draft'))||!['news','field'].includes(fields.template.value);
+  b.textContent=current.phase==='review'?'Tarik dari tinjauan & publikasikan':update||current.original?'Publikasikan perubahan':'Simpan & Publikasikan';
   b.disabled=!data.canPublish;
   b.title=data.canPublish?'Terbitkan artikel kegiatan setelah konfirmasi':'Periksa pengaturan publikasi Worker';
 }
 $('#quickPublish').onclick=async()=>{
   const b=$('#quickPublish'),save=$('#save');
-  if(b.disabled||save.disabled||data.role!=='admin'||!data.canPublish)return;
+  if(b.hidden||b.disabled||save.disabled||data.role!=='admin'||!data.canPublish)return;
+  const reviewing=current.phase==='review';
+  const updating=current.phase==='ready';
   const payload=collect(),target=current,version=current.version;
   const slug=payload.meta.slug;
+  if((reviewing||updating)&&slug!==target.meta.slug)return say('Pertahankan slug artikel untuk memperbarui revisi ini.');
   if(!['news','field'].includes(payload.meta.template))return;
   const solo=data.mode==='solo';
   if(!confirm((solo?'':'Aktifkan mode tunggal untuk redaksi? Mode ini mengizinkan Super Admin menerbitkan berita dan esai foto tanpa persetujuan editor lain.\n\n')+
+      (reviewing?'Tarik artikel dari tinjauan tanpa persetujuan editor lain?\n\n':'')+
       'Simpan dan publikasikan “'+payload.meta.title+'” ke website sekarang?'))return;
   clearTimeout(saveTimer);
   save.disabled=b.disabled=true;
   const editor=$('#editor');
   editor.inert=true;
-  let saved,ready,message;
+  let returned,saved,ready,message;
   try{
     say('Memeriksa naskah…');
     await request('preview',payload);
     if(current!==target||current.version!==version)return;
+    if(updating){
+      const history=await request('history',{slug});
+      if(history.some(item=>['queued','running'].includes(item.state)))throw Error('Publikasi sebelumnya masih berjalan. Tunggu hingga selesai lalu coba lagi.');
+    }
+    if(reviewing||updating){
+      returned=await request('return',{slug,revision:payload.revision});
+      payload.revision=returned.revision;
+    }
     saved=await request('save',payload);
     if(current!==target||current.version!==version)return;
     current.revision=saved.revision;
@@ -645,7 +660,14 @@ $('#quickPublish').onclick=async()=>{
     ready=await request('direct',{slug,revision:saved.revision,confirm:true});
     say('Mengirim revisi ke GitHub…');
     message=(await request('actions/publish',{slug,revision:ready.revision,confirm:true})).message;
-  }catch(e){message=(saved?'Draf tersimpan. ':'')+e.message;}
+  }catch(e){
+    if(returned&&!saved&&current===target){
+      current.phase='draft';
+      current.revision=returned.revision;
+      workflow(current);
+    }
+    message=(saved?'Draf tersimpan. ':returned?'Kembali ke draf. Perubahan belum tersimpan. ':'')+e.message;
+  }
   finally{
     editor.inert=false;
     save.disabled=b.disabled=false;

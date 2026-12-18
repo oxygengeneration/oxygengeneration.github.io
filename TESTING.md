@@ -1,5 +1,9 @@
 # Pengujian OxyGen
 
+## Penyuntingan setelah publikasi
+
+Jalankan `node cms/pack.mjs` dan `node tests/cms-browser.mjs`. Uji Chrome menyimulasikan pembatalan penarikan tinjauan, klik ganda, pemblokiran saat rilis masih berjalan dan pengiriman judul baru setelah rilis selesai. Gunakan riwayat simulasi agar pengujian tidak mengirim artikel ke produksi.
+
 ## 18 Desember 2026 · Simpan dan publikasikan
 
 Dari cms jalankan node ../tests/cms-oidc.cjs untuk memastikan workerd memverifikasi tanda tangan dan menolak redirect JWKS. Uji Chrome mengirim dua klik dengan satu dispatch simulasi. Jalankan node tests/cms-browser.mjs setelah node cms/pack.mjs. Uji perubahan mode di D1 simulasi. Untuk uji koneksi produksi tanpa naskah, perubahan TESTING.md pada development dengan pesan commit berawalan Uji koneksi Studio memicu autentikasi OIDC, build Pages main, lalu permintaan Worker ke job verify. Pastikan kedua run sukses. Job verify hanya menguji identitas dan kunci. Jika terjadi kegagalan, tinjau anotasi fase dan kode HTTP tanpa mencetak header. Uji rilis artikel nyata tetap memerlukan materi yang disetujui.

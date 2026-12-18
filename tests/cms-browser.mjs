@@ -133,6 +133,32 @@ try{
   await run("$('#quickPublish').click();$('#quickPublish').click()");
   await wait("window.sent===1&&current.phase==='ready'");
   assert(await run("$('#quickPublish').hidden&&window.sent===1"));
+  await run(`(async()=>{
+    const slug=current.meta.slug;
+    const draft=await request('return',{slug,revision:current.revision});
+    await request('submit',{slug,revision:draft.revision});
+    await load();
+    data.canPublish=true;
+    edit(data.local.find(r=>r.meta.slug===slug));
+  })()`);
+  await wait("current.phase==='review'&&!$('#quickPublish').hidden");
+  await run("window.confirm=()=>false;$('#quickPublish').click()");
+  assert(await run("current.phase==='review'&&window.sent===1"));
+  await run("window.confirm=()=>true;$('#quickPublish').click();$('#quickPublish').click()");
+  await wait("window.sent===2&&current.phase==='ready'");
+  await run(`data.canPublish=true;
+    const previousRequest=request;
+    window.releaseState='running';
+    request=(path,payload)=>path==='history'?Promise.resolve([{state:window.releaseState,revision:current.revision,started:Date.now()}]):previousRequest(path,payload);
+    fields.title.value='Perubahan setelah tayang';
+    fields.title.dispatchEvent(new Event('input'));`);
+  assert(await run("!$('#quickPublish').hidden&&$('#quickPublish').textContent==='Publikasikan perubahan'"));
+  await run("$('#quickPublish').click()");
+  await wait("!$('#quickPublish').disabled&&$('#feedback').textContent.includes('masih berjalan')");
+  assert(await run("dirty&&window.sent===2&&current.phase==='ready'"));
+  await run("window.releaseState='published';$('#quickPublish').click()");
+  await wait("window.sent===3&&current.phase==='ready'&&!dirty");
+  assert(await run("current.meta.title==='Perubahan setelah tayang'"));
   assert.deepEqual(errors,[]);
   console.log('OK Chrome V2.7, tujuh lebar, dua tema, pratinjau, tinjauan, katalog, editor visual, crop dan resize');
 }finally{
