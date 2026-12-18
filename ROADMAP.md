@@ -1,5 +1,9 @@
 # Roadmap pengembangan OxyGen
 
+## 18 Desember 2026 · Penyuntingan langsung
+
+Super Admin dapat menyimpan dan mengirim berita serta esai foto melalui satu konfirmasi. Token dispatch sudah terdaftar. Periksa laporan deployment untuk hasil uji tanpa konten. Verifikasi penerbitan substansi baru menunggu materi yang diizinkan.
+
 ## V2.7 · Rilis produksi 17 Desember 2026
 
 Workflow OIDC, build Pages melalui token bawaan dan Worker sudah tayang. Tersisa token dispatch pemilik serta uji pertama melalui Studio memakai materi yang disetujui. Lihat [rilis akhir](FINAL_RELEASE_V2.7.md).

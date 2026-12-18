@@ -1,5 +1,9 @@
 # Riwayat perubahan OxyGen
 
+## 18 Desember 2026 · Publikasi langsung Super Admin
+
+Satu konfirmasi untuk validasi, simpan draf, persiapan rilis dan dispatch berita atau esai foto. Mode tunggal memerlukan persetujuan eksplisit. Uji Chrome menangani klik ganda. Pengujian koneksi OIDC memakai job verify tanpa konten. Perubahan artikel produksi dan sesi pemilik sebenarnya tidak disimulasikan di produksi.
+
 ## V2.7 · Verifikasi deployment produksi
 
 Pengambilan paket memakai OIDC khusus tiket. GITHUB_TOKEN meminta build Pages baru dan memeriksa SHA sebelum verifikasi isi. Uji Actions 50074064932 dan deployment 50074360268 lulus. Dua belas berkas publik cocok dengan Git. Login pemilik serta publikasi konten daring masih menunggu token. Lihat [laporan](CMS_DEPLOYMENT_REPORT.md).

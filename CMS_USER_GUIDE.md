@@ -1,5 +1,14 @@
 # Menggunakan OxyGen Editorial Studio
 
+## Super Admin · Sunting dan langsung terbitkan
+
+1. [Masuk dengan GitHub](https://oxygen-cms.oxygenreactiono2.workers.dev/), pilih Artikel lalu Sunting. Bila ada draf untuk artikel itu, buka drafnya. Untuk rilis lama yang sudah selesai, pilih Buka siklus baru.
+2. Perbarui teks, gambar atau SEO. Periksa Validasi & pratinjau. Pilih Simpan draf bila belum ingin tayang.
+3. Untuk berita atau esai foto gunakan **Simpan & Publikasikan**. Periksa judul pada dialog. Bila masih dalam mode tim, menyetujui dialog juga mengaktifkan mode tunggal untuk seluruh redaksi. Batalkan bila ingin mempertahankan persetujuan editor lain.
+4. Riwayat publikasi terbuka setelah pengiriman. Tunggu Berhasil dipublikasikan lalu pilih Lihat Artikel. Bila gagal, buka tautan Actions dan gunakan Coba publikasikan lagi untuk revisi yang sama. Jangan menyimpan ulang hanya karena deployment belum selesai.
+
+Tombol ini khusus Super Admin. Format penelitian dan naskah jurnal tetap mengikuti alur peninjauan. Bila tombol dinonaktifkan, periksa koneksi Worker mengikuti [panduan teknis](AUTOMATIC_PUBLICATION_GUIDE.md).
+
 ## V2.7 · Simpan, pratinjau dan publikasikan
 
 Masuk melalui GitHub, pilih Artikel, buat artikel atau sunting draf. Isi slug, penulis, tanggal, metadata SEO, tag, isi dan kredit. Tekan **Simpan draf** pertama kali. Setelah itu perubahan draf dicoba simpan otomatis setelah 20 detik tanpa input di editor. Pastikan pesan tersimpan muncul. Periksa **Validasi & pratinjau** pada desktop dan ponsel. Pilih **Ajukan tinjauan**, minta editor lain menyetujui, lalu Super Admin memilih **Siapkan rilis**. Dalam mode tunggal, Super Admin dapat memilih **Siapkan langsung** untuk berita atau esai foto setelah konfirmasi.

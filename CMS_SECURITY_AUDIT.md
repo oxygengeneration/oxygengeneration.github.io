@@ -1,5 +1,9 @@
 # Audit keamanan CMS V2.7
 
+## Uji koneksi terpisah
+
+Endpoint /actions/diagnostic hanya menerima identitas sementara dari workflow yang ditetapkan. Identitas push development dapat meminta satu jenis tiket tetap, verify, dengan pembatasan per run. Job verify di main hanya memeriksa autentikasi dan tanda tangan tantangan acak di Worker. Job ini tidak bisa mengambil draf atau melakukan push. Permintaan langsung tetap melalui sesi, CSRF, validasi, konfirmasi Super Admin dan pemeriksaan format berita atau esai foto. Audit mode disimpan di editorial_modes.
+
 Studio menggunakan OAuth GitHub untuk identitas, daftar peran server, cookie sesi HttpOnly Secure, validasi Origin dan CSRF, batas permintaan dan respons no-store serta noindex. Penulis dibatasi ke revisi dan media privat miliknya. Naskah ilmiah hanya tersedia bagi editor dan administrator. Catatan telaah tidak memiliki jalur dispatch. Mode tunggal hanya untuk format news dan field. Identitas penulis, editor dan pengelola diverifikasi di Worker.
 
 Paket ECDSA P-256 berlaku 15 menit. Batas otomatis 1.500.000 byte termasuk media base64. GitHub menerima tiket sekali pakai. Riwayat releases mencatat aktor, revisi, waktu, status dan run. Status mutakhir disimpan per percobaan. Riwayat ini bukan log antiubah. Periksa juga log Actions dan riwayat Git. Paket kedaluwarsa dibersihkan saat dispatch berikutnya. Cabut akses anggota yang keluar melalui ROLES.

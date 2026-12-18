@@ -1,5 +1,9 @@
 # Pengujian OxyGen
 
+## 18 Desember 2026 · Simpan dan publikasikan
+
+Uji Chrome mengirim dua klik dengan satu dispatch simulasi. Jalankan node tests/cms-browser.mjs setelah node cms/pack.mjs. Uji perubahan mode di D1 simulasi. Untuk uji koneksi produksi tanpa naskah, perubahan TESTING.md pada development dengan pesan commit berawalan Uji koneksi Studio memicu autentikasi OIDC, build Pages main, lalu permintaan Worker ke job verify. Pastikan kedua run sukses. Job verify hanya menguji identitas dan kunci. Uji rilis artikel nyata tetap memerlukan materi yang disetujui.
+
 ## V2.7 · Verifikasi runner
 
 Uji token OIDC salah audience, event, branch, waktu dan run dengan node tests/cms.mjs. Perubahan workflow di development menguji OIDC asli dan build Pages untuk SHA main yang sedang tayang. Periksa run baru, bukan hanya respons API. Verifikasi byte hasil online serta penolakan akses privat. Uji rollback menggunakan tiga revisi dalam memori. Jangan menerbitkan materi sintetis.
