@@ -158,7 +158,8 @@ try{
   assert.equal((await pickup('invalid','publish')).status,403);
   const pair=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
   const jwk=await crypto.subtle.exportKey('jwk',pair.publicKey);
-  global.fetch=async url=>{
+  global.fetch=async (url,options)=>{
+    assert.equal(options.redirect,'manual');
     assert.equal(url,'https://token.actions.githubusercontent.com/.well-known/jwks');
     return Response.json({keys:[{...jwk,kid:'test'}]});
   };

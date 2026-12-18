@@ -18,7 +18,7 @@ async function verify(req,run,ticket,branch,event){
        claims.ref!=='refs/heads/'+branch||claims.event_name!==event||
        claims.workflow_ref!==repo+'/.github/workflows/oxygen-publish.yml@refs/heads/'+branch||
        String(claims.run_id)!==run||!(claims.exp>now&&claims.nbf<=now+30&&claims.iat>=now-600&&claims.iat<=now+30))return false;
-    const res=await fetch(issuer+'/.well-known/jwks',{redirect:'error'});
+    const res=await fetch(issuer+'/.well-known/jwks',{redirect:'manual'});
     if(!res.ok)return false;
     const jwk=(await res.json()).keys.find(k=>k.kid===kid&&k.kty==='RSA');
     const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
