@@ -87,7 +87,7 @@
 <p id="seoStatus" role="status"></p></details>
 <section class="box"><h2>Galeri</h2><div id="galleryRows"></div><button id="addPhoto">+ Pilih foto di Media</button></section>
 <section class="box"><h2>Referensi</h2><div id="refRows"></div><button id="addRef">+ Tambah referensi</button></section>
-<div class="actions"><button id="save">Simpan draf</button><button id="preview">Validasi & pratinjau</button><button id="size">Desktop / ponsel</button><button id="shade">Terang / gelap</button></div>
+<div class="actions"><button id="save">Simpan draf</button><button id="quickPublish" hidden>Simpan &amp; Publikasikan</button><button id="preview">Validasi & pratinjau</button><button id="size">Desktop / ponsel</button><button id="shade">Terang / gelap</button></div>
 <p id="feedback" role="status"></p>
 <iframe sandbox="allow-same-origin" title="Pratinjau artikel" hidden></iframe>
 <label><input id="approve" type="checkbox"> Redaksi menyetujui versi ini, hak foto dan publikasi seluruh data.</label>

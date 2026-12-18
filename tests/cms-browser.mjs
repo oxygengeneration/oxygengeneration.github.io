@@ -121,6 +121,18 @@ try{
   assert(await run("document.querySelector('[name=body]').value.includes('## Sunting langsung')"));
   await run("document.querySelector('#fields .actions.wide button:nth-child(2)').click()");
   assert(await run("!!document.querySelector('.live strong')"));
+  await run(`dirty=false;data.canPublish=true;data.mode='solo';edit(data.rows.find(r=>r.meta.template==='field'));
+    window.confirm=()=>true;window.sent=0;
+    const actualRequest=request;
+    request=async (path,payload)=>{
+      if(path==='actions/publish'){window.sent++;return {message:'Antrean simulasi'};}
+      return actualRequest(path,payload);
+    };`);
+  await call('/mode',admin,{mode:'solo',confirm:true});
+  assert(await run("!$('#quickPublish').hidden"));
+  await run("$('#quickPublish').click();$('#quickPublish').click()");
+  await wait("window.sent===1&&current.phase==='ready'");
+  assert(await run("$('#quickPublish').hidden&&window.sent===1"));
   assert.deepEqual(errors,[]);
   console.log('OK Chrome V2.7, tujuh lebar, dua tema, pratinjau, tinjauan, katalog, editor visual, crop dan resize');
 }finally{

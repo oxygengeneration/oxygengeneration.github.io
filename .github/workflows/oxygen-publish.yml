@@ -6,7 +6,7 @@ concurrency:
 on:
   push:
     branches: [development]
-    paths: ['.github/workflows/oxygen-publish.yml']
+    paths: ['.github/workflows/oxygen-publish.yml', 'TESTING.md']
   workflow_dispatch:
     inputs:
       ticket:
@@ -75,13 +75,29 @@ jobs:
             fi
           done
           exit 1
+      - name: Minta uji dispatch tanpa konten
+        if: startsWith(github.event.head_commit.message, 'Uji koneksi Studio')
+        run: node source/tests/cms-production-check.mjs
+  verify:
+    if: github.event_name == 'workflow_dispatch' && inputs.ticket == 'verify' && github.ref == 'refs/heads/main' && github.repository == 'oxygengeneration/oxygengeneration.github.io' && github.event.repository.private == false
+    permissions:
+      id-token: write
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Periksa kunci dan identitas tanpa mengambil paket
+        run: |
+          set -euo pipefail
+          proof=$(curl -fsS --max-time 20 -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=oxygen:verify" | jq -er .value)
+          curl -fsS --max-time 30 -X POST -H "X-Oxygen-Run: $GITHUB_RUN_ID" -H "X-Oxygen-Mode: verify" -H "Authorization: Bearer $proof" https://oxygen-cms.oxygenreactiono2.workers.dev/actions/diagnostic -o /dev/null
   publish:
     permissions:
       contents: write
       actions: read
       pages: write
       id-token: write
-    if: github.event_name == 'workflow_dispatch' && github.repository == 'oxygengeneration/oxygengeneration.github.io' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    if: github.event_name == 'workflow_dispatch' && inputs.ticket != 'verify' && github.repository == 'oxygengeneration/oxygengeneration.github.io' && github.ref == 'refs/heads/main' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 14
     steps:

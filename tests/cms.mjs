@@ -174,7 +174,12 @@ try{
   };
   for(const invalid of [{aud:'wrong'},{exp:now-1},{run_id:'124'},{ref:'refs/heads/development'},{event_name:'push'}])
     assert.equal((await pickup(await jwt(invalid),'publish')).status,403);
+  const diagnostic=async token=>bridge.fetch(new Request(env.ORIGIN+'/actions/diagnostic',{
+    method:'POST',headers:{Authorization:'Bearer '+token,'X-Oxygen-Run':'123','X-Oxygen-Mode':'verify'}
+  }),env);
+  assert.equal((await diagnostic(await jwt({aud:'oxygen:verify'}))).status,200);
   const proof=await jwt({});
+  assert.equal((await diagnostic(proof)).status,403);
   const release=await pickup(proof,'publish');
   assert.equal((await verifyBundle(await release.json(),pub)).revision,doc.revision);
   assert.equal((await pickup(proof,'publish')).status,410);

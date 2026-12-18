@@ -1,8 +1,8 @@
 import verification from './verification.mjs';
-import {runner} from './identity.mjs';
+import {runner,probe} from './identity.mjs';
 // No dispatch without explicit configuration. Review and publish are mutually exclusive.
 import worker from '../worker.mjs';
-import {hash,sql} from '../auth.mjs';
+import {hash,sql,limit} from '../auth.mjs';
 const api='https://api.github.com/repos/oxygengeneration/oxygengeneration.github.io/actions/workflows/oxygen-review.yml/dispatches';
 function keyReady(env){
   try{
@@ -13,10 +13,36 @@ function keyReady(env){
 const publishing=env=>env.ACTIONS_PUBLISH==='enabled'&&env.ACTIONS_REVIEW!=='enabled'&&!!env.ACTIONS_DISPATCH_TOKEN&&keyReady(env);
 const headers={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','Content-Type':'application/json','X-Content-Type-Options':'nosniff'};
 const reply=(status,message)=>new Response(JSON.stringify({message}),{status,headers});
+async function dispatch(env,publish,ticket){
+  return fetch(publish?api.replace('oxygen-review.yml','oxygen-publish.yml'):api,{method:'POST',redirect:'manual',
+    headers:{'User-Agent':'OxyGen-Studio',Authorization:'Bearer '+env.ACTIONS_DISPATCH_TOKEN,
+      Accept:'application/vnd.github+json','Content-Type':'application/json'},
+    body:JSON.stringify({ref:'main',inputs:{ticket}})});
+}
+async function diagnostic(req,env){
+  const run=req.headers.get('X-Oxygen-Run');
+  if(req.method!=='POST'||new URL(req.url).origin!==env.ORIGIN||!publishing(env)||!/^\d{1,20}$/.test(run||''))return reply(404,'Nonaktif');
+  const check=req.headers.get('X-Oxygen-Mode')==='verify';
+  if(!(check?await runner(req,run,'verify'):await probe(req,run)))return reply(403,'Identitas ditolak');
+  if(check){
+    const key=await crypto.subtle.importKey('jwk',JSON.parse(env.SIGNING_KEY),{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+    const pub=await crypto.subtle.importKey('jwk',verification,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    const alg={name:'ECDSA',hash:'SHA-256'},bytes=crypto.getRandomValues(new Uint8Array(32));
+    const sig=await crypto.subtle.sign(alg,key,bytes);
+    if(!await crypto.subtle.verify(alg,pub,sig,bytes))return reply(503,'Verifikasi gagal');
+    return reply(200,'Identitas dan kunci terverifikasi');
+  }
+  await limit(env,'probe:'+run,1);
+  const job=await dispatch(env,true,'verify');
+  return job.ok?reply(202,'Pemeriksaan diterima'):reply(502,'Periksa izin Actions');
+}
 export default {
   async fetch(req,env){
     const url=new URL(req.url);
     const publish=publishing(env);
+    if(url.pathname==='/actions/diagnostic'){
+      try{return await diagnostic(req,env);}catch{return reply(503,'Pemeriksaan gagal');}
+    }
     if(!['/actions/dispatch','/actions/publish','/actions/pickup'].includes(url.pathname))
       return worker.fetch(req,{...env,canPublish:publish});
     if((url.pathname==='/actions/publish'&&!publish)||(url.pathname==='/actions/dispatch'&&publish))
@@ -65,10 +91,7 @@ export default {
         if(publish)await sql(env,"UPDATE releases SET state='failed' WHERE ticket=?",ticket).run();
         return reply(409,'Revisi sedang diperiksa');
       }
-      const job=await fetch(publish?api.replace('oxygen-review.yml','oxygen-publish.yml'):api,{method:'POST',redirect:'manual',
-        headers:{'User-Agent':'OxyGen-Studio',Authorization:'Bearer '+env.ACTIONS_DISPATCH_TOKEN,
-          Accept:'application/vnd.github+json','Content-Type':'application/json'},
-        body:JSON.stringify({ref:'main',inputs:{ticket}})});
+      const job=await dispatch(env,publish,ticket);
       if(!job.ok){
         if(publish)await sql(env,"UPDATE releases SET state='failed' WHERE ticket=? AND state='queued'",ticket).run();
         await sql(env,'DELETE FROM action_jobs WHERE ticket=?',key).run();

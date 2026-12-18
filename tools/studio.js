@@ -381,6 +381,7 @@ function edit(row,fresh=false){
   fields.metaDescription.maxLength=200;
   seoPreview();
   fields.template.onchange=()=>{
+    if(data.role)quickControl();
     const model=data.templates[fields.template.value];
     if(confirm('Gunakan kerangka format ini untuk mengganti isi dan kategori?')){
       fields.body.value=model.body;
@@ -504,7 +505,7 @@ function online(){
       catch(e){say(e.message);}
     });
     const update=()=>toggle.textContent=data.mode==='team'?'Mode tim · Ubah':'Mode tunggal · Ubah';
-    update();$('#logout').before(toggle);
+    toggle.id='modeToggle';update();$('#logout').before(toggle);
   }
   $('header small').textContent='RUANG REDAKSI · '+({writer:'Penulis',editor:'Editor',admin:'Super Admin'})[data.role];
   $('#catalogTab').hidden=false;
@@ -609,14 +610,68 @@ async function publicationHistory(row,box){
     if(active)historyTimer=setTimeout(()=>publicationHistory(row,box),10000);
   }catch(e){box.replaceChildren(el('summary',e.message));}
 }
+function quickControl(){
+  const b=$('#quickPublish');
+  b.hidden=data.role!=='admin'||(current.phase||'draft')!=='draft'||!['news','field'].includes(fields.template.value);
+  b.disabled=!data.canPublish;
+  b.title=data.canPublish?'Terbitkan artikel kegiatan setelah konfirmasi':'Periksa pengaturan publikasi Worker';
+}
+$('#quickPublish').onclick=async()=>{
+  const b=$('#quickPublish'),save=$('#save');
+  if(b.disabled||save.disabled||data.role!=='admin'||!data.canPublish)return;
+  const payload=collect(),target=current,version=current.version;
+  const slug=payload.meta.slug;
+  if(!['news','field'].includes(payload.meta.template))return;
+  const solo=data.mode==='solo';
+  if(!confirm((solo?'':'Aktifkan mode tunggal untuk redaksi? Mode ini mengizinkan Super Admin menerbitkan berita dan esai foto tanpa persetujuan editor lain.\n\n')+
+      'Simpan dan publikasikan “'+payload.meta.title+'” ke website sekarang?'))return;
+  clearTimeout(saveTimer);
+  save.disabled=b.disabled=true;
+  const editor=$('#editor');
+  editor.inert=true;
+  let saved,ready,message;
+  try{
+    say('Memeriksa naskah…');
+    await request('preview',payload);
+    if(current!==target||current.version!==version)return;
+    saved=await request('save',payload);
+    if(current!==target||current.version!==version)return;
+    current.revision=saved.revision;
+    dirty=false;
+    if(!solo){
+      data.mode=(await request('mode',{mode:'solo',confirm:true})).mode;
+      $('#modeToggle').textContent='Mode tunggal · Ubah';
+    }
+    ready=await request('direct',{slug,revision:saved.revision,confirm:true});
+    say('Mengirim revisi ke GitHub…');
+    message=(await request('actions/publish',{slug,revision:ready.revision,confirm:true})).message;
+  }catch(e){message=(saved?'Draf tersimpan. ':'')+e.message;}
+  finally{
+    editor.inert=false;
+    save.disabled=b.disabled=false;
+    if(saved&&current===target){
+      try{
+        await load();
+        if(current===target){
+          edit(data.local.find(r=>r.meta.slug===slug));
+          const box=$('#workflow details');
+          if(box)box.open=true;
+        }
+      }catch{message='Revisi tersimpan. Muat ulang dan periksa riwayat sebelum mencoba lagi.';}
+    }
+    if(message)say(message);
+  }
+};
 function workflow(row){
   clearTimeout(historyTimer);
   if(!data.role)return;
+  quickControl();
   const bar=$('#workflow'),phase=row.phase||'draft';
   $('#save').hidden=phase!=='draft';
   $('#export').hidden=true;
   $('#approve').parentElement.hidden=!['review','approved'].includes(phase)||data.role==='writer';
   bar.hidden=false;bar.replaceChildren(el('strong',phases[phase]));
+  if(data.role==='admin'&&!data.canPublish)bar.append(el('small','Publikasi terkunci. Periksa token dispatch dan kunci Worker.'));
   if(!row.revision)return;
   const box=el('details');
   const add=(label,path)=>bar.append(button(label,async event=>{
