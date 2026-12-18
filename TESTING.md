@@ -2,7 +2,7 @@
 
 ## 18 Desember 2026 · Simpan dan publikasikan
 
-Uji Chrome mengirim dua klik dengan satu dispatch simulasi. Jalankan node tests/cms-browser.mjs setelah node cms/pack.mjs. Uji perubahan mode di D1 simulasi. Untuk uji koneksi produksi tanpa naskah, perubahan TESTING.md pada development dengan pesan commit berawalan Uji koneksi Studio memicu autentikasi OIDC, build Pages main, lalu permintaan Worker ke job verify. Pastikan kedua run sukses. Job verify hanya menguji identitas dan kunci. Jika terjadi kegagalan, tinjau anotasi fase dan kode HTTP tanpa mencetak header. Uji rilis artikel nyata tetap memerlukan materi yang disetujui.
+Dari cms jalankan node ../tests/cms-oidc.cjs untuk memastikan workerd memverifikasi tanda tangan dan menolak redirect JWKS. Uji Chrome mengirim dua klik dengan satu dispatch simulasi. Jalankan node tests/cms-browser.mjs setelah node cms/pack.mjs. Uji perubahan mode di D1 simulasi. Untuk uji koneksi produksi tanpa naskah, perubahan TESTING.md pada development dengan pesan commit berawalan Uji koneksi Studio memicu autentikasi OIDC, build Pages main, lalu permintaan Worker ke job verify. Pastikan kedua run sukses. Job verify hanya menguji identitas dan kunci. Jika terjadi kegagalan, tinjau anotasi fase dan kode HTTP tanpa mencetak header. Uji rilis artikel nyata tetap memerlukan materi yang disetujui.
 
 ## V2.7 · Verifikasi runner
 
