@@ -1,6 +1,14 @@
 # Laporan deployment CMS V2.7
 
-## Rilis akhir 17 Desember 2026
+[Uji koneksi 50294984278](https://github.com/oxygengeneration/oxygengeneration.github.io/actions/runs/50294984278) berhasil. Worker produksi menggunakan token dispatch dan memicu [job verify 50295176534](https://github.com/oxygengeneration/oxygengeneration.github.io/actions/runs/50295176534) pada main. Identitas OIDC serta tanda tangan tantangan acak terverifikasi. Job publish dilewati. [Build Pages 50295029446](https://github.com/oxygengeneration/oxygengeneration.github.io/actions/runs/50295029446) berhasil untuk SHA 6368c30. Pengujian ini tidak mengirim isi draf atau mengubah artikel. Login pemilik dan push artikel nyata dari tombol Studio belum diuji.
+
+## Rilis 18 Desember 2026 · Super Admin
+
+[Studio](https://oxygen-cms.oxygenreactiono2.workers.dev/) memakai Worker 49e30c39-8cd5-4a57-b541-6ff3a6aeb429 dari c57c06c. Trafik 100%. Situs publik tetap di [main 6368c30](https://github.com/oxygengeneration/oxygengeneration.github.io/commit/6368c30) dengan perubahan workflow saja terhadap a60d1a9. [Deployment Pages](https://github.com/oxygengeneration/oxygengeneration.github.io/actions/runs/50288305403) berhasil. Dua belas berkas cocok byte demi byte termasuk kelima artikel. Salinan sebelum integrasi tombol tersimpan sebagai tag oxygen-before-direct-dev dan oxygen-before-direct-main. Worker sebelumnya 7e9ff8bc-682b-4216-8c98-82713cf68ad8.
+
+Pengujian Chrome dengan draf lokal memeriksa tombol Simpan & Publikasikan dalam mode tunggal, perpindahan dari mode tim, dan pencegahan klik ganda. Endpoint tanpa sesi untuk state, aset Studio dan permintaan publikasi mengembalikan 401. Secret dispatch tersedia. Percobaan awal OIDC ditolak dengan 403 karena workerd menolak opsi redirect error. Uji terpisah di Miniflare mereproduksi kegagalan dan memverifikasi perbaikan mode manual dengan penolakan redirect. Generator, validasi CMS dan uji pengiriman di klon sementara lulus setelah pengemasan ulang.
+
+## Riwayat 17 Desember 2026
 
 Sumber teruji e9faf09, main e5862e3 dan Worker 326047ae-4228-4878-aa94-fd998498b144. [Hasil Actions](https://github.com/oxygengeneration/oxygengeneration.github.io/actions/runs/50074064932) membuktikan identitas OIDC asli dan akses permintaan build Pages memakai GITHUB_TOKEN. [Deployment Pages](https://github.com/oxygengeneration/oxygengeneration.github.io/actions/runs/50074360268) berhasil. Versi Worker baru menerima 100% trafik.
 

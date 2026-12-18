@@ -2,7 +2,11 @@
 
 Gunakan [Studio](https://oxygen-cms.oxygenreactiono2.workers.dev/) dan [repositori OxyGen](https://github.com/oxygengeneration/oxygengeneration.github.io). Jangan kirim token, kunci privat atau kredensial melalui chat, log, Git maupun dokumen.
 
-## Aktivasi oleh pemilik akun
+## Operasi harian
+
+Token sudah terdaftar di Worker. Super Admin dapat membuka Artikel → Sunting → Simpan & Publikasikan. Untuk berita dan esai foto, periksa judul dan konfirmasi mode tunggal bila diminta. Status berhasil hanya muncul setelah pemeriksaan GitHub dan hasil publik. Pilih Simpan draf untuk menunda publikasi.
+
+## Aktivasi ulang atau rotasi oleh pemilik akun
 
 1. Buka [Fine-grained personal access token](https://github.com/settings/personal-access-tokens/new). Isi nama OxyGen Studio dispatch. Pilih pemilik oxygengeneration, masa berlaku terbatas dan **Only select repositories**. Pilih hanya **oxygengeneration.github.io**.
 2. Di Repository permissions pilih **Actions → Read and write**. Biarkan Metadata baca bawaan. Jangan tambahkan izin Contents, Pages, Administration, Workflows atau akses akun. Jika ada persetujuan organisasi, tunggu hingga status aktif.

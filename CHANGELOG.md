@@ -2,7 +2,7 @@
 
 ## 18 Desember 2026 · Publikasi langsung Super Admin
 
-Uji awal koneksi mendeteksi opsi redirect yang tidak didukung workerd. Pengambilan JWKS kini memakai mode manual dengan penolakan respons non-2xx dan uji regresi Miniflare. Satu konfirmasi untuk validasi, simpan draf, persiapan rilis dan dispatch berita atau esai foto. Mode tunggal memerlukan persetujuan eksplisit. Uji Chrome menangani klik ganda. Pengujian koneksi OIDC memakai job verify tanpa konten. Perubahan artikel produksi dan sesi pemilik sebenarnya tidak disimulasikan di produksi.
+Uji produksi 50294984278 dan workflow_dispatch 50295176534 lulus tanpa mengirim isi artikel. Uji awal koneksi mendeteksi opsi redirect yang tidak didukung workerd. Pengambilan JWKS kini memakai mode manual dengan penolakan respons non-2xx dan uji regresi Miniflare. Satu konfirmasi untuk validasi, simpan draf, persiapan rilis dan dispatch berita atau esai foto. Mode tunggal memerlukan persetujuan eksplisit. Uji Chrome menangani klik ganda. Pengujian koneksi OIDC memakai job verify tanpa konten. Perubahan artikel produksi dan sesi pemilik sebenarnya tidak disimulasikan di produksi.
 
 ## V2.7 · Verifikasi deployment produksi
 
